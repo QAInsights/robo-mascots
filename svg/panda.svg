@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="panda" data-robo-motion="off" role="img">
+        <title>Panda robot</title>
+        <defs>
+            <linearGradient id="robo-panda-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f4f3f0"/><stop offset="0.55" stop-color="#F1F0EC"/><stop offset="1" stop-color="#c1c0bd"/></linearGradient>
+            <linearGradient id="robo-panda-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-panda-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-panda-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-panda-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-panda-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-panda-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-panda-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4b4c53"/><stop offset="1" stop-color="#1e1e25"/></linearGradient>
+            <clipPath id="robo-panda-clip"><circle cx="100" cy="114" r="58"/></clipPath>
+            <clipPath id="robo-panda-eyeclip"><rect x="80.4" y="101.4" width="18.0" height="19.2" rx="5.8"/><rect x="101.6" y="101.4" width="18.0" height="19.2" rx="5.8"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-panda-shadow)"><circle cx="52" cy="62" r="20"/><circle cx="148" cy="62" r="20"/><circle cx="100" cy="114" r="58"/></g>
+            <g fill="url(#robo-panda-alt)" stroke="url(#robo-panda-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="52" cy="62" r="20"/><circle cx="148" cy="62" r="20"/></g>
+            <g fill="url(#robo-panda-body)" stroke="url(#robo-panda-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="114" r="58"/></g>
+            <g fill="none" stroke="#a4a3a0" stroke-width="2.4" opacity="0.55" transform="translate(100 114) scale(0.88) translate(-100 -114)"><circle cx="100" cy="114" r="58"/></g>
+            <g fill="none" stroke="#f7f7f5" stroke-width="1.6" opacity="0.6" transform="translate(100 115.6) scale(0.88) translate(-100 -114)"><circle cx="100" cy="114" r="58"/></g>
+            <g clip-path="url(#robo-panda-clip)"><ellipse cx="70" cy="44" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <ellipse cx="72" cy="112" rx="27" ry="21" transform="rotate(-22 72 112)" fill="#24252D"/><ellipse cx="128" cy="112" rx="27" ry="21" transform="rotate(22 128 112)" fill="#24252D"/><ellipse cx="100" cy="142" rx="9" ry="6" fill="#24252D"/><path d="M100,147 L100,152 M93,154 Q100,159 107,154" fill="none" stroke="#24252D" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="rb-light"></g>
+            <rect x="62" y="90" width="76" height="42" rx="20" fill="#a9a8a5"/>
+            <rect x="62" y="90" width="76" height="42" rx="20" fill="none" stroke="#f6f5f3" stroke-width="1.4" opacity="0.7"/>
+            <rect x="68" y="96" width="64" height="30" rx="14" fill="url(#robo-panda-visor)"/>
+            <rect x="76.4" y="100" width="28.8" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-panda-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="80.4" y="101.4" width="18.0" height="19.2" rx="5.8"/><rect x="101.6" y="101.4" width="18.0" height="19.2" rx="5.8"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-panda-eye)"><rect x="80.4" y="101.4" width="18.0" height="19.2" rx="5.8"/><rect x="101.6" y="101.4" width="18.0" height="19.2" rx="5.8"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-panda-eyeclip)"><rect x="68" y="96" width="64" height="30" fill="url(#robo-panda-dots)"/></g>
+            </g>
+    </svg>

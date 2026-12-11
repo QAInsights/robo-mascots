@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="telly" data-robo-motion="off" role="img">
+        <title>Telly robot</title>
+        <defs>
+            <linearGradient id="robo-telly-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffa44e"/><stop offset="0.55" stop-color="#FF8A1C"/><stop offset="1" stop-color="#cc6e16"/></linearGradient>
+            <linearGradient id="robo-telly-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-telly-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-telly-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-telly-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-telly-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-telly-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-telly-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c17d3e"/><stop offset="1" stop-color="#935010"/></linearGradient>
+            <clipPath id="robo-telly-clip"><rect x="30" y="62" width="140" height="100" rx="22"/><path d="M80,64 L60,30" stroke-width="7"/><path d="M120,64 L144,26" stroke-width="7"/><circle cx="60" cy="28" r="8"/><circle cx="144" cy="24" r="8"/><rect x="52" y="158" width="22" height="14" rx="5"/><rect x="126" y="158" width="22" height="14" rx="5"/></clipPath>
+            <clipPath id="robo-telly-eyeclip"><rect x="58.7" y="87.5" width="38.5" height="41.0" rx="12.3"/><rect x="102.8" y="87.5" width="38.5" height="41.0" rx="12.3"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-telly-shadow)"><rect x="30" y="62" width="140" height="100" rx="22"/><path d="M80,64 L60,30" stroke-width="7"/><path d="M120,64 L144,26" stroke-width="7"/><circle cx="60" cy="28" r="8"/><circle cx="144" cy="24" r="8"/><rect x="52" y="158" width="22" height="14" rx="5"/><rect x="126" y="158" width="22" height="14" rx="5"/></g>
+
+            <g fill="url(#robo-telly-body)" stroke="url(#robo-telly-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="62" width="140" height="100" rx="22"/><path d="M80,64 L60,30" stroke-width="7"/><path d="M120,64 L144,26" stroke-width="7"/><circle cx="60" cy="28" r="8"/><circle cx="144" cy="24" r="8"/><rect x="52" y="158" width="22" height="14" rx="5"/><rect x="126" y="158" width="22" height="14" rx="5"/></g>
+            <g fill="none" stroke="#ad5e13" stroke-width="2.4" opacity="0.55" transform="translate(100 112) scale(0.88) translate(-100 -112)"><rect x="30" y="62" width="140" height="100" rx="22"/></g>
+            <g fill="none" stroke="#ffbf82" stroke-width="1.6" opacity="0.6" transform="translate(100 113.6) scale(0.88) translate(-100 -112)"><rect x="30" y="62" width="140" height="100" rx="22"/></g>
+            <g clip-path="url(#robo-telly-clip)"><ellipse cx="70" cy="42" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="152" r="2.6" fill="#8c4c0f"/><circle cx="100" cy="152" r="2.6" fill="#8c4c0f"/><circle cx="109" cy="152" r="2.6" fill="#8c4c0f"/></g>
+            <rect x="38" y="70" width="124" height="76" rx="24" fill="#b36114"/>
+            <rect x="38" y="70" width="124" height="76" rx="24" fill="none" stroke="#ffb36b" stroke-width="1.4" opacity="0.7"/>
+            <rect x="44" y="76" width="112" height="64" rx="18" fill="url(#robo-telly-visor)"/>
+            <rect x="54.8" y="80" width="50.4" height="6.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-telly-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="58.7" y="87.5" width="38.5" height="41.0" rx="12.3"/><rect x="102.8" y="87.5" width="38.5" height="41.0" rx="12.3"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-telly-eye)"><rect x="58.7" y="87.5" width="38.5" height="41.0" rx="12.3"/><rect x="102.8" y="87.5" width="38.5" height="41.0" rx="12.3"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-telly-eyeclip)"><rect x="44" y="76" width="112" height="64" fill="url(#robo-telly-dots)"/></g>
+            </g>
+    </svg>

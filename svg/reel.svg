@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="reel" data-robo-motion="off" role="img">
+        <title>Reel robot</title>
+        <defs>
+            <linearGradient id="robo-reel-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a4b066"/><stop offset="0.55" stop-color="#8A9A3B"/><stop offset="1" stop-color="#6e7b2f"/></linearGradient>
+            <linearGradient id="robo-reel-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-reel-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-reel-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-reel-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-reel-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-reel-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-reel-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#7d8650"/><stop offset="1" stop-color="#505922"/></linearGradient>
+            <clipPath id="robo-reel-clip"><polygon points="26,52 146,40 148,78 180,54 176,150 148,124 150,160 30,166"/></clipPath>
+            <clipPath id="robo-reel-eyeclip"><rect x="48.7" y="84.4" width="34.9" height="37.1" rx="11.2"/><rect x="88.4" y="84.4" width="34.9" height="37.1" rx="11.2"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-reel-shadow)"><polygon points="26,52 146,40 148,78 180,54 176,150 148,124 150,160 30,166"/></g>
+
+            <g fill="url(#robo-reel-body)" stroke="url(#robo-reel-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="26,52 146,40 148,78 180,54 176,150 148,124 150,160 30,166"/></g>
+            <g fill="none" stroke="#5e6928" stroke-width="2.4" opacity="0.55" transform="translate(96 104) scale(0.88) translate(-96 -104)"><polygon points="26,52 146,40 148,78 180,54 176,150 148,124 150,160 30,166"/></g>
+            <g fill="none" stroke="#bfc793" stroke-width="1.6" opacity="0.6" transform="translate(96 105.6) scale(0.88) translate(-96 -104)"><polygon points="26,52 146,40 148,78 180,54 176,150 148,124 150,160 30,166"/></g>
+            <g clip-path="url(#robo-reel-clip)"><ellipse cx="66" cy="34" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="36" cy="64" r="3.6" fill="#3e451b"/><circle cx="35.2" cy="63.2" r="1.2" fill="#adb876" opacity="0.7"/><rect x="140" y="86" width="7" height="34" rx="3.5" fill="#FFFFFF" filter="url(#robo-reel-soft)"/></g>
+            <rect x="32" y="68" width="108" height="70" rx="26" fill="#616c29"/>
+            <rect x="32" y="68" width="108" height="70" rx="26" fill="none" stroke="#b3bd80" stroke-width="1.4" opacity="0.7"/>
+            <rect x="38" y="74" width="96" height="58" rx="20" fill="url(#robo-reel-visor)"/>
+            <rect x="50" y="78" width="43.2" height="5.800000000000001" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-reel-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="48.7" y="84.4" width="34.9" height="37.1" rx="11.2"/><rect x="88.4" y="84.4" width="34.9" height="37.1" rx="11.2"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-reel-eye)"><rect x="48.7" y="84.4" width="34.9" height="37.1" rx="11.2"/><rect x="88.4" y="84.4" width="34.9" height="37.1" rx="11.2"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-reel-eyeclip)"><rect x="38" y="74" width="96" height="58" fill="url(#robo-reel-dots)"/></g>
+            </g>
+    </svg>

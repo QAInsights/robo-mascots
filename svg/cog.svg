@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="cog" data-robo-motion="off" role="img">
+        <title>Cog robot</title>
+        <defs>
+            <linearGradient id="robo-cog-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8b97b2"/><stop offset="0.55" stop-color="#6A7A9C"/><stop offset="1" stop-color="#55627d"/></linearGradient>
+            <linearGradient id="robo-cog-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-cog-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-cog-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-cog-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-cog-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-cog-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-cog-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6b7487"/><stop offset="1" stop-color="#3d4659"/></linearGradient>
+            <clipPath id="robo-cog-clip"><circle cx="100" cy="102" r="60"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(0 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(45 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(90 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(135 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(180 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(225 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(270 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(315 100 102)"/></clipPath>
+            <clipPath id="robo-cog-eyeclip"><path d="M70.12,99.712 A11.440000000000001,11.440000000000001 0 0 0 93,99.712 Z"/><path d="M107,99.712 A11.440000000000001,11.440000000000001 0 0 0 129.88,99.712 Z"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-cog-shadow)"><circle cx="100" cy="102" r="60"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(0 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(45 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(90 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(135 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(180 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(225 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(270 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(315 100 102)"/></g>
+
+            <g fill="url(#robo-cog-body)" stroke="url(#robo-cog-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="102" r="60"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(0 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(45 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(90 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(135 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(180 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(225 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(270 100 102)"/><rect x="87" y="30" width="26" height="26" rx="6" transform="rotate(315 100 102)"/></g>
+            <g fill="none" stroke="#48536a" stroke-width="2.4" opacity="0.55" transform="translate(100 102) scale(0.88) translate(-100 -102)"><circle cx="100" cy="102" r="60"/></g>
+            <g fill="none" stroke="#adb6c9" stroke-width="1.6" opacity="0.6" transform="translate(100 103.6) scale(0.88) translate(-100 -102)"><circle cx="100" cy="102" r="60"/></g>
+            <g clip-path="url(#robo-cog-clip)"><ellipse cx="70" cy="32" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="138" r="2.6" fill="#3a4356"/><circle cx="100" cy="138" r="2.6" fill="#3a4356"/><circle cx="109" cy="138" r="2.6" fill="#3a4356"/></g>
+            <rect x="50" y="74" width="100" height="56" rx="26" fill="#4a556d"/>
+            <rect x="50" y="74" width="100" height="56" rx="26" fill="none" stroke="#9ea9bf" stroke-width="1.4" opacity="0.7"/>
+            <rect x="56" y="80" width="88" height="44" rx="20" fill="url(#robo-cog-visor)"/>
+            <rect x="68" y="84" width="39.6" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-cog-glow)" opacity="0.9"><g fill="#32BFFF"><path d="M70.12,99.712 A11.440000000000001,11.440000000000001 0 0 0 93,99.712 Z"/><path d="M107,99.712 A11.440000000000001,11.440000000000001 0 0 0 129.88,99.712 Z"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-cog-eye)"><path d="M70.12,99.712 A11.440000000000001,11.440000000000001 0 0 0 93,99.712 Z"/><path d="M107,99.712 A11.440000000000001,11.440000000000001 0 0 0 129.88,99.712 Z"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-cog-eyeclip)"><rect x="56" y="80" width="88" height="44" fill="url(#robo-cog-dots)"/></g>
+            </g>
+    </svg>

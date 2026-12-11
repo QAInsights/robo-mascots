@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="pebble" data-robo-motion="off" role="img">
+        <title>Pebble robot</title>
+        <defs>
+            <linearGradient id="robo-pebble-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b5a59a"/><stop offset="0.55" stop-color="#A08C7D"/><stop offset="1" stop-color="#807064"/></linearGradient>
+            <linearGradient id="robo-pebble-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-pebble-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-pebble-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-pebble-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-pebble-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-pebble-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-pebble-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8a7e76"/><stop offset="1" stop-color="#5c5048"/></linearGradient>
+            <clipPath id="robo-pebble-clip"><path d="M40,84 C40,52 70,44 110,44 C150,44 172,60 172,98 C172,138 154,162 110,163 C64,164 38,142 40,84 Z"/></clipPath>
+            <clipPath id="robo-pebble-eyeclip"><rect x="68.6" y="92.4" width="34.9" height="37.1" rx="11.2"/><rect x="108.5" y="92.4" width="34.9" height="37.1" rx="11.2"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-pebble-shadow)"><path d="M40,84 C40,52 70,44 110,44 C150,44 172,60 172,98 C172,138 154,162 110,163 C64,164 38,142 40,84 Z"/></g>
+
+            <g fill="url(#robo-pebble-body)" stroke="url(#robo-pebble-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M40,84 C40,52 70,44 110,44 C150,44 172,60 172,98 C172,138 154,162 110,163 C64,164 38,142 40,84 Z"/></g>
+            <g fill="none" stroke="#6d5f55" stroke-width="2.4" opacity="0.55" transform="translate(106 104) scale(0.88) translate(-106 -104)"><path d="M40,84 C40,52 70,44 110,44 C150,44 172,60 172,98 C172,138 154,162 110,163 C64,164 38,142 40,84 Z"/></g>
+            <g fill="none" stroke="#cbc0b8" stroke-width="1.6" opacity="0.6" transform="translate(106 105.6) scale(0.88) translate(-106 -104)"><path d="M40,84 C40,52 70,44 110,44 C150,44 172,60 172,98 C172,138 154,162 110,163 C64,164 38,142 40,84 Z"/></g>
+            <g clip-path="url(#robo-pebble-clip)"><ellipse cx="76" cy="34" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="50" cy="128" r="3.6" fill="#483f38"/><circle cx="49.2" cy="127.2" r="1.2" fill="#bdafa4" opacity="0.7"/><circle cx="162" cy="112" r="3.6" fill="#483f38"/><circle cx="161.2" cy="111.2" r="1.2" fill="#bdafa4" opacity="0.7"/><rect x="78" y="62" width="46" height="7" rx="3.5" fill="#FFFFFF" filter="url(#robo-pebble-soft)" transform="rotate(-6 101 62)"/></g>
+            <rect x="50" y="76" width="112" height="70" rx="26" fill="#706258"/>
+            <rect x="50" y="76" width="112" height="70" rx="26" fill="none" stroke="#c1b4ab" stroke-width="1.4" opacity="0.7"/>
+            <rect x="56" y="82" width="100" height="58" rx="20" fill="url(#robo-pebble-visor)"/>
+            <rect x="68" y="86" width="45" height="5.800000000000001" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-pebble-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="68.6" y="92.4" width="34.9" height="37.1" rx="11.2"/><rect x="108.5" y="92.4" width="34.9" height="37.1" rx="11.2"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-pebble-eye)"><rect x="68.6" y="92.4" width="34.9" height="37.1" rx="11.2"/><rect x="108.5" y="92.4" width="34.9" height="37.1" rx="11.2"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-pebble-eyeclip)"><rect x="56" y="82" width="100" height="58" fill="url(#robo-pebble-dots)"/></g>
+            </g>
+    </svg>

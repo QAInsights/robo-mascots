@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="cloud" data-robo-motion="off" role="img">
+        <title>Cloud robot</title>
+        <defs>
+            <linearGradient id="robo-cloud-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f39bad"/><stop offset="0.55" stop-color="#F07F96"/><stop offset="1" stop-color="#c06678"/></linearGradient>
+            <linearGradient id="robo-cloud-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-cloud-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-cloud-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-cloud-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-cloud-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-cloud-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-cloud-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b87784"/><stop offset="1" stop-color="#8a4956"/></linearGradient>
+            <clipPath id="robo-cloud-clip"><circle cx="70" cy="112" r="40"/><circle cx="110" cy="90" r="46"/><circle cx="148" cy="118" r="32"/><rect x="36" y="112" width="128" height="52" rx="26"/></clipPath>
+            <clipPath id="robo-cloud-eyeclip"><circle cx="86" cy="116" r="8.16"/><circle cx="126" cy="116" r="8.16"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-cloud-shadow)"><circle cx="70" cy="112" r="40"/><circle cx="110" cy="90" r="46"/><circle cx="148" cy="118" r="32"/><rect x="36" y="112" width="128" height="52" rx="26"/></g>
+
+            <g fill="url(#robo-cloud-body)" stroke="url(#robo-cloud-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="70" cy="112" r="40"/><circle cx="110" cy="90" r="46"/><circle cx="148" cy="118" r="32"/><rect x="36" y="112" width="128" height="52" rx="26"/></g>
+            <g fill="none" stroke="#a35666" stroke-width="2.4" opacity="0.55" transform="translate(100 120) scale(0.88) translate(-100 -120)"><rect x="36" y="100" width="128" height="64" rx="30"/></g>
+            <g fill="none" stroke="#f7b9c5" stroke-width="1.6" opacity="0.6" transform="translate(100 121.6) scale(0.88) translate(-100 -120)"><rect x="36" y="100" width="128" height="64" rx="30"/></g>
+            <g clip-path="url(#robo-cloud-clip)"><ellipse cx="70" cy="50" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="152" r="2.6" fill="#844653"/><circle cx="100" cy="152" r="2.6" fill="#844653"/><circle cx="109" cy="152" r="2.6" fill="#844653"/></g>
+            <rect x="54" y="86" width="104" height="60" rx="26" fill="#a85969"/>
+            <rect x="54" y="86" width="104" height="60" rx="26" fill="none" stroke="#f5acbb" stroke-width="1.4" opacity="0.7"/>
+            <rect x="60" y="92" width="92" height="48" rx="20" fill="url(#robo-cloud-visor)"/>
+            <rect x="72" y="96" width="41.4" height="4.800000000000001" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-cloud-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="86" cy="116" r="8.16"/><circle cx="126" cy="116" r="8.16"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-cloud-eye)"><circle cx="86" cy="116" r="8.16"/><circle cx="126" cy="116" r="8.16"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-cloud-eyeclip)"><rect x="60" y="92" width="92" height="48" fill="url(#robo-cloud-dots)"/></g>
+            </g>
+    </svg>

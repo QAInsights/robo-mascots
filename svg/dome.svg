@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="dome" data-robo-motion="off" role="img">
+        <title>Dome robot</title>
+        <defs>
+            <linearGradient id="robo-dome-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a598f5"/><stop offset="0.55" stop-color="#8C7BF2"/><stop offset="1" stop-color="#7062c2"/></linearGradient>
+            <linearGradient id="robo-dome-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-dome-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-dome-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-dome-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-dome-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-dome-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-dome-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#7e74b8"/><stop offset="1" stop-color="#50478b"/></linearGradient>
+            <clipPath id="robo-dome-clip"><path d="M22,112 A78,72 0 0 1 178,112 Z"/><rect x="56" y="100" width="88" height="66" rx="22"/></clipPath>
+            <clipPath id="robo-dome-eyeclip"><rect x="69.6" y="78.3" width="27.7" height="29.4" rx="8.9"/><rect x="102.7" y="78.3" width="27.7" height="29.4" rx="8.9"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-dome-shadow)"><path d="M22,112 A78,72 0 0 1 178,112 Z"/><rect x="56" y="100" width="88" height="66" rx="22"/></g>
+
+            <g fill="url(#robo-dome-body)" stroke="url(#robo-dome-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M22,112 A78,72 0 0 1 178,112 Z"/><rect x="56" y="100" width="88" height="66" rx="22"/></g>
+            <g fill="none" stroke="#5f54a5" stroke-width="2.4" opacity="0.55" transform="translate(100 90) scale(0.88) translate(-100 -90)"><path d="M22,112 A78,72 0 0 1 178,112 Z"/></g>
+            <g fill="none" stroke="#c0b6f8" stroke-width="1.6" opacity="0.6" transform="translate(100 91.6) scale(0.88) translate(-100 -90)"><path d="M22,112 A78,72 0 0 1 178,112 Z"/></g>
+            <g clip-path="url(#robo-dome-clip)"><ellipse cx="70" cy="20" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="140" r="2.6" fill="#4d4485"/><circle cx="100" cy="140" r="2.6" fill="#4d4485"/><circle cx="109" cy="140" r="2.6" fill="#4d4485"/></g>
+            <rect x="40" y="64" width="120" height="58" rx="26" fill="#6256a9"/>
+            <rect x="40" y="64" width="120" height="58" rx="26" fill="none" stroke="#b4a9f7" stroke-width="1.4" opacity="0.7"/>
+            <rect x="46" y="70" width="108" height="46" rx="20" fill="url(#robo-dome-visor)"/>
+            <rect x="58" y="74" width="48.6" height="4.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-dome-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="69.6" y="78.3" width="27.7" height="29.4" rx="8.9"/><rect x="102.7" y="78.3" width="27.7" height="29.4" rx="8.9"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-dome-eye)"><rect x="69.6" y="78.3" width="27.7" height="29.4" rx="8.9"/><rect x="102.7" y="78.3" width="27.7" height="29.4" rx="8.9"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-dome-eyeclip)"><rect x="46" y="70" width="108" height="46" fill="url(#robo-dome-dots)"/></g>
+            </g>
+    </svg>

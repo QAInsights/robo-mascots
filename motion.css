@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+    [data-robo-motion="hover"]:is(:hover, :focus-visible, [data-robo-active="true"]) .rb-body {
+        animation: robo-mascots-bob 2.4s ease-in-out infinite;
+    }
+
+    [data-robo-motion="hover"]:is(:hover, :focus-visible, [data-robo-active="true"]) .rb-eyes {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: robo-mascots-blink 2.4s infinite, robo-mascots-bob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes robo-mascots-bob {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -6px; }
+    }
+
+    @keyframes robo-mascots-blink {
+        0%, 44%, 52%, 100% { transform: scaleY(1); }
+        48% { transform: scaleY(0.1); }
+    }
+}

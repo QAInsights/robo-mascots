@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="bear" data-robo-motion="off" role="img">
+        <title>Bear robot</title>
+        <defs>
+            <linearGradient id="robo-bear-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8c7261"/><stop offset="0.55" stop-color="#6B4A35"/><stop offset="1" stop-color="#563b2a"/></linearGradient>
+            <linearGradient id="robo-bear-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-bear-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-bear-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-bear-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-bear-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-bear-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-bear-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6b594c"/><stop offset="1" stop-color="#3e2b1e"/></linearGradient>
+            <clipPath id="robo-bear-clip"><circle cx="100" cy="112" r="58"/><circle cx="50" cy="62" r="21"/><circle cx="150" cy="62" r="21"/></clipPath>
+            <clipPath id="robo-bear-eyeclip"><circle cx="82.66" cy="105" r="11.34"/><circle cx="117.34" cy="105" r="11.34"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-bear-shadow)"><circle cx="100" cy="112" r="58"/><circle cx="50" cy="62" r="21"/><circle cx="150" cy="62" r="21"/></g>
+
+            <g fill="url(#robo-bear-body)" stroke="url(#robo-bear-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="112" r="58"/><circle cx="50" cy="62" r="21"/><circle cx="150" cy="62" r="21"/></g>
+            <g fill="none" stroke="#493224" stroke-width="2.4" opacity="0.55" transform="translate(100 112) scale(0.88) translate(-100 -112)"><circle cx="100" cy="112" r="58"/></g>
+            <g fill="none" stroke="#ae9b90" stroke-width="1.6" opacity="0.6" transform="translate(100 113.6) scale(0.88) translate(-100 -112)"><circle cx="100" cy="112" r="58"/></g>
+            <g clip-path="url(#robo-bear-clip)"><ellipse cx="70" cy="42" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <circle cx="50" cy="62" r="10" fill="#9f897c"/><circle cx="150" cy="62" r="10" fill="#9f897c"/><ellipse cx="100" cy="146" rx="27" ry="18" fill="#ae9b90"/><ellipse cx="100" cy="139" rx="10" ry="6.5" fill="#1C1D24"/><path d="M100,145 L100,152 M92,153 Q100,158 108,153" fill="none" stroke="#1C1D24" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="rb-light"></g>
+            <rect x="52" y="78" width="96" height="54" rx="24" fill="#4b3425"/>
+            <rect x="52" y="78" width="96" height="54" rx="24" fill="none" stroke="#9f897c" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="84" width="84" height="42" rx="18" fill="url(#robo-bear-visor)"/>
+            <rect x="68.8" y="88" width="37.800000000000004" height="4.2" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-bear-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="82.66" cy="105" r="11.34"/><circle cx="117.34" cy="105" r="11.34"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-bear-eye)"><circle cx="82.66" cy="105" r="11.34"/><circle cx="117.34" cy="105" r="11.34"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-bear-eyeclip)"><rect x="58" y="84" width="84" height="42" fill="url(#robo-bear-dots)"/></g>
+            </g>
+    </svg>

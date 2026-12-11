@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="arch" data-robo-motion="off" role="img">
+        <title>Arch robot</title>
+        <defs>
+            <linearGradient id="robo-arch-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#81ddc1"/><stop offset="0.55" stop-color="#5ED3B0"/><stop offset="1" stop-color="#4ba98d"/></linearGradient>
+            <linearGradient id="robo-arch-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-arch-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-arch-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-arch-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-arch-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-arch-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-arch-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#64a793"/><stop offset="1" stop-color="#367965"/></linearGradient>
+            <clipPath id="robo-arch-clip"><path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/></clipPath>
+            <clipPath id="robo-arch-eyeclip"><rect x="93.6" y="87.6" width="34.8" height="34.8" rx="11.1"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-arch-shadow)"><path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/></g>
+
+            <g fill="url(#robo-arch-body)" stroke="url(#robo-arch-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/></g>
+            <g fill="none" stroke="#408f78" stroke-width="2.4" opacity="0.55" transform="translate(104 110) scale(0.88) translate(-104 -110)"><path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/></g>
+            <g fill="none" stroke="#a6e7d4" stroke-width="1.6" opacity="0.6" transform="translate(104 111.6) scale(0.88) translate(-104 -110)"><path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/></g>
+            <g clip-path="url(#robo-arch-clip)"><ellipse cx="74" cy="40" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="36" cy="148" r="3.6" fill="#2a5f4f"/><circle cx="35.2" cy="147.2" r="1.2" fill="#8ee0c8" opacity="0.7"/><circle cx="158" cy="116" r="3.6" fill="#2a5f4f"/><circle cx="157.2" cy="115.2" r="1.2" fill="#8ee0c8" opacity="0.7"/><rect x="93" y="60" width="36" height="7" rx="3.5" fill="#FFFFFF" filter="url(#robo-arch-soft)"/></g>
+            <rect x="74" y="70" width="74" height="70" rx="24" fill="#42947b"/>
+            <rect x="74" y="70" width="74" height="70" rx="24" fill="none" stroke="#96e2cc" stroke-width="1.4" opacity="0.7"/>
+            <rect x="80" y="76" width="62" height="58" rx="18" fill="url(#robo-arch-visor)"/>
+            <rect x="90.8" y="80" width="27.900000000000002" height="5.800000000000001" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-arch-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="93.6" y="87.6" width="34.8" height="34.8" rx="11.1"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-arch-eye)"><rect x="93.6" y="87.6" width="34.8" height="34.8" rx="11.1"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-arch-eyeclip)"><rect x="80" y="76" width="62" height="58" fill="url(#robo-arch-dots)"/></g>
+            </g>
+    </svg>
