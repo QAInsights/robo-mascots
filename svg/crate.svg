@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="crate" data-robo-motion="off" role="img">
+        <title>Crate robot</title>
+        <defs>
+            <linearGradient id="robo-crate-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9768a7"/><stop offset="0.55" stop-color="#7A3E8E"/><stop offset="1" stop-color="#623272"/></linearGradient>
+            <linearGradient id="robo-crate-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-crate-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-crate-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-crate-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-crate-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-crate-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-crate-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#74517f"/><stop offset="1" stop-color="#462351"/></linearGradient>
+            <clipPath id="robo-crate-clip"><rect x="36" y="50" width="128" height="112" rx="18"/><rect x="20" y="86" width="20" height="38" rx="7"/><rect x="160" y="86" width="20" height="38" rx="7"/></clipPath>
+            <clipPath id="robo-crate-eyeclip"><circle cx="78.88" cy="104" r="15.120000000000001"/><circle cx="121.12" cy="104" r="15.120000000000001"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-crate-shadow)"><rect x="36" y="50" width="128" height="112" rx="18"/><rect x="20" y="86" width="20" height="38" rx="7"/><rect x="160" y="86" width="20" height="38" rx="7"/></g>
+
+            <g fill="url(#robo-crate-body)" stroke="url(#robo-crate-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="50" width="128" height="112" rx="18"/><rect x="20" y="86" width="20" height="38" rx="7"/><rect x="160" y="86" width="20" height="38" rx="7"/></g>
+            <g fill="none" stroke="#532a61" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><rect x="36" y="50" width="128" height="112" rx="18"/></g>
+            <g fill="none" stroke="#b695c1" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><rect x="36" y="50" width="128" height="112" rx="18"/></g>
+            <g clip-path="url(#robo-crate-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="50" cy="148" r="3.2" fill="#492555"/><circle cx="49.2" cy="147.2" r="1.2" fill="#af8bbb"/><circle cx="150" cy="148" r="3.2" fill="#492555"/><circle cx="149.2" cy="147.2" r="1.2" fill="#af8bbb"/><rect x="78" y="60" width="44" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="46" y="70" width="108" height="68" rx="24" fill="#552b63"/>
+            <rect x="46" y="70" width="108" height="68" rx="24" fill="none" stroke="#a982b6" stroke-width="1.4" opacity="0.7"/>
+            <rect x="52" y="76" width="96" height="56" rx="18" fill="url(#robo-crate-visor)"/>
+            <rect x="62.8" y="80" width="43.2" height="5.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-crate-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="78.88" cy="104" r="15.120000000000001"/><circle cx="121.12" cy="104" r="15.120000000000001"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-crate-eye)"><circle cx="78.88" cy="104" r="15.120000000000001"/><circle cx="121.12" cy="104" r="15.120000000000001"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-crate-eyeclip)"><rect x="52" y="76" width="96" height="56" fill="url(#robo-crate-dots)"/></g>
+            </g>
+    </svg>

@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="cat" data-robo-motion="off" role="img">
+        <title>Cat robot</title>
+        <defs>
+            <linearGradient id="robo-cat-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5c5e6a"/><stop offset="0.55" stop-color="#2E3140"/><stop offset="1" stop-color="#252733"/></linearGradient>
+            <linearGradient id="robo-cat-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-cat-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-cat-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-cat-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-cat-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-cat-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-cat-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#484a53"/><stop offset="1" stop-color="#1a1c25"/></linearGradient>
+            <clipPath id="robo-cat-clip"><rect x="42" y="70" width="116" height="96" rx="44"/><polygon points="46,96 52,32 94,66"/><polygon points="154,96 148,32 106,66"/></clipPath>
+            <clipPath id="robo-cat-eyeclip"><rect x="73.8" y="99.2" width="24.1" height="25.6" rx="7.7"/><rect x="102.1" y="99.2" width="24.1" height="25.6" rx="7.7"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-cat-shadow)"><rect x="42" y="70" width="116" height="96" rx="44"/><polygon points="46,96 52,32 94,66"/><polygon points="154,96 148,32 106,66"/></g>
+
+            <g fill="url(#robo-cat-body)" stroke="url(#robo-cat-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="42" y="70" width="116" height="96" rx="44"/><polygon points="46,96 52,32 94,66"/><polygon points="154,96 148,32 106,66"/></g>
+            <g fill="none" stroke="#1f212c" stroke-width="2.4" opacity="0.55" transform="translate(100 118) scale(0.88) translate(-100 -118)"><rect x="42" y="70" width="116" height="96" rx="44"/></g>
+            <g fill="none" stroke="#8c8e96" stroke-width="1.6" opacity="0.6" transform="translate(100 119.6) scale(0.88) translate(-100 -118)"><rect x="42" y="70" width="116" height="96" rx="44"/></g>
+            <g clip-path="url(#robo-cat-clip)"><ellipse cx="70" cy="48" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <polygon points="60,80 60,50 82,68" fill="#F28FB0" stroke="#F28FB0" stroke-width="4" stroke-linejoin="round" opacity="0.9"/><polygon points="140,80 140,50 118,68" fill="#F28FB0" stroke="#F28FB0" stroke-width="4" stroke-linejoin="round" opacity="0.9"/><path d="M94,142 L106,142 L100,149 Z" fill="#F28FB0" stroke="#F28FB0" stroke-width="3" stroke-linejoin="round"/><path d="M70,146 L32,140" stroke="#C9CCD8" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><path d="M70,153 L34,158" stroke="#C9CCD8" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><path d="M130,146 L168,140" stroke="#C9CCD8" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><path d="M130,153 L166,158" stroke="#C9CCD8" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            <g class="rb-light"></g>
+            <rect x="52" y="86" width="96" height="52" rx="24" fill="#20222d"/>
+            <rect x="52" y="86" width="96" height="52" rx="24" fill="none" stroke="#777983" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="92" width="84" height="40" rx="18" fill="url(#robo-cat-visor)"/>
+            <rect x="68.8" y="96" width="37.800000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-cat-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="73.8" y="99.2" width="24.1" height="25.6" rx="7.7"/><rect x="102.1" y="99.2" width="24.1" height="25.6" rx="7.7"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-cat-eye)"><rect x="73.8" y="99.2" width="24.1" height="25.6" rx="7.7"/><rect x="102.1" y="99.2" width="24.1" height="25.6" rx="7.7"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-cat-eyeclip)"><rect x="58" y="92" width="84" height="40" fill="url(#robo-cat-dots)"/></g>
+            </g>
+    </svg>

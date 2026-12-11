@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="bean" data-robo-motion="off" role="img">
+        <title>Bean robot</title>
+        <defs>
+            <linearGradient id="robo-bean-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#e1c5a4"/><stop offset="0.55" stop-color="#D8B48A"/><stop offset="1" stop-color="#ad906e"/></linearGradient>
+            <linearGradient id="robo-bean-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-bean-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-bean-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-bean-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-bean-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-bean-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-bean-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#aa957d"/><stop offset="1" stop-color="#7c6750"/></linearGradient>
+            <clipPath id="robo-bean-clip"><path d="M40,98 C40,52 84,40 104,62 C124,40 168,52 166,100 C164,148 128,166 102,166 C72,166 40,146 40,98 Z"/></clipPath>
+            <clipPath id="robo-bean-eyeclip"><path d="M70,110.4 A13,13 0 0 0 96,110.4 Z"/><path d="M110,110.4 A13,13 0 0 0 136,110.4 Z"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-bean-shadow)"><path d="M40,98 C40,52 84,40 104,62 C124,40 168,52 166,100 C164,148 128,166 102,166 C72,166 40,146 40,98 Z"/></g>
+
+            <g fill="url(#robo-bean-body)" stroke="url(#robo-bean-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M40,98 C40,52 84,40 104,62 C124,40 168,52 166,100 C164,148 128,166 102,166 C72,166 40,146 40,98 Z"/></g>
+            <g fill="none" stroke="#937a5e" stroke-width="2.4" opacity="0.55" transform="translate(103 108) scale(0.88) translate(-103 -108)"><path d="M40,98 C40,52 84,40 104,62 C124,40 168,52 166,100 C164,148 128,166 102,166 C72,166 40,146 40,98 Z"/></g>
+            <g fill="none" stroke="#ead6bf" stroke-width="1.6" opacity="0.6" transform="translate(103 109.6) scale(0.88) translate(-103 -108)"><path d="M40,98 C40,52 84,40 104,62 C124,40 168,52 166,100 C164,148 128,166 102,166 C72,166 40,146 40,98 Z"/></g>
+            <g clip-path="url(#robo-bean-clip)"><ellipse cx="73" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="62" cy="152" r="3.2" fill="#826c53"/><circle cx="61.2" cy="151.2" r="1.2" fill="#e8d2b9"/><circle cx="144" cy="152" r="3.2" fill="#826c53"/><circle cx="143.2" cy="151.2" r="1.2" fill="#e8d2b9"/></g>
+            <rect x="50" y="82" width="106" height="62" rx="26" fill="#977e61"/>
+            <rect x="50" y="82" width="106" height="62" rx="26" fill="none" stroke="#e6ceb3" stroke-width="1.4" opacity="0.7"/>
+            <rect x="56" y="88" width="94" height="50" rx="20" fill="url(#robo-bean-visor)"/>
+            <rect x="68" y="92" width="42.300000000000004" height="5" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-bean-glow)" opacity="0.9"><g fill="#32BFFF"><path d="M70,110.4 A13,13 0 0 0 96,110.4 Z"/><path d="M110,110.4 A13,13 0 0 0 136,110.4 Z"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-bean-eye)"><path d="M70,110.4 A13,13 0 0 0 96,110.4 Z"/><path d="M110,110.4 A13,13 0 0 0 136,110.4 Z"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-bean-eyeclip)"><rect x="56" y="88" width="94" height="50" fill="url(#robo-bean-dots)"/></g>
+            </g>
+    </svg>

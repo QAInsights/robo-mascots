@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="arc" data-robo-motion="off" role="img">
+        <title>Arc robot</title>
+        <defs>
+            <linearGradient id="robo-arc-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#76c4f3"/><stop offset="0.55" stop-color="#4FB3F0"/><stop offset="1" stop-color="#3f8fc0"/></linearGradient>
+            <linearGradient id="robo-arc-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-arc-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-arc-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-arc-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-arc-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-arc-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-arc-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5b94b8"/><stop offset="1" stop-color="#2d678a"/></linearGradient>
+            <clipPath id="robo-arc-clip"><path d="M30,170 L30,100 A70,70 0 0 1 170,100 L170,170 L132,170 L132,124 A32,32 0 0 0 68,124 L68,170 Z"/></clipPath>
+            <clipPath id="robo-arc-eyeclip"><rect x="75.3" y="52.8" width="22.9" height="24.3" rx="7.3"/><rect x="101.8" y="52.8" width="22.9" height="24.3" rx="7.3"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-arc-shadow)"><path d="M30,170 L30,100 A70,70 0 0 1 170,100 L170,170 L132,170 L132,124 A32,32 0 0 0 68,124 L68,170 Z"/></g>
+
+            <g fill="url(#robo-arc-body)" stroke="url(#robo-arc-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M30,170 L30,100 A70,70 0 0 1 170,100 L170,170 L132,170 L132,124 A32,32 0 0 0 68,124 L68,170 Z"/></g>
+            <g fill="none" stroke="#367aa3" stroke-width="2.4" opacity="0.55" transform="translate(100 100) scale(0.88) translate(-100 -100)"><path d="M30,170 L30,100 A70,70 0 0 1 170,100 L170,170 L132,170 L132,124 A32,32 0 0 0 68,124 L68,170 Z"/></g>
+            <g fill="none" stroke="#9ed5f7" stroke-width="1.6" opacity="0.6" transform="translate(100 101.6) scale(0.88) translate(-100 -100)"><path d="M30,170 L30,100 A70,70 0 0 1 170,100 L170,170 L132,170 L132,124 A32,32 0 0 0 68,124 L68,170 Z"/></g>
+            <g clip-path="url(#robo-arc-clip)"><ellipse cx="70" cy="30" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="49" cy="156" r="3.2" fill="#2f6b90"/><circle cx="48.2" cy="155.2" r="1.2" fill="#95d1f6"/><circle cx="151" cy="156" r="3.2" fill="#2f6b90"/><circle cx="150.2" cy="155.2" r="1.2" fill="#95d1f6"/></g>
+            <rect x="58" y="40" width="84" height="50" rx="23" fill="#377da8"/>
+            <rect x="58" y="40" width="84" height="50" rx="23" fill="none" stroke="#8dcef5" stroke-width="1.4" opacity="0.7"/>
+            <rect x="64" y="46" width="72" height="38" rx="17" fill="url(#robo-arc-visor)"/>
+            <rect x="74.2" y="50" width="32.4" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-arc-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="75.3" y="52.8" width="22.9" height="24.3" rx="7.3"/><rect x="101.8" y="52.8" width="22.9" height="24.3" rx="7.3"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-arc-eye)"><rect x="75.3" y="52.8" width="22.9" height="24.3" rx="7.3"/><rect x="101.8" y="52.8" width="22.9" height="24.3" rx="7.3"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-arc-eyeclip)"><rect x="64" y="46" width="72" height="38" fill="url(#robo-arc-dots)"/></g>
+            </g>
+    </svg>

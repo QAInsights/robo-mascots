@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="fox" data-robo-motion="off" role="img">
+        <title>Fox robot</title>
+        <defs>
+            <linearGradient id="robo-fox-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#eb875c"/><stop offset="0.55" stop-color="#E5652E"/><stop offset="1" stop-color="#b75125"/></linearGradient>
+            <linearGradient id="robo-fox-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-fox-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-fox-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-fox-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-fox-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-fox-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-fox-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b16848"/><stop offset="1" stop-color="#833a1a"/></linearGradient>
+            <clipPath id="robo-fox-clip"><path d="M40,66 L60,26 L86,62 L114,62 L140,26 L160,66 C166,106 138,146 100,170 C62,146 34,106 40,66 Z"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-fox-shadow)"><path d="M40,66 L60,26 L86,62 L114,62 L140,26 L160,66 C166,106 138,146 100,170 C62,146 34,106 40,66 Z"/></g>
+
+            <g fill="url(#robo-fox-body)" stroke="url(#robo-fox-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M40,66 L60,26 L86,62 L114,62 L140,26 L160,66 C166,106 138,146 100,170 C62,146 34,106 40,66 Z"/></g>
+            <g fill="none" stroke="#9c451f" stroke-width="2.4" opacity="0.55" transform="translate(100 98) scale(0.88) translate(-100 -98)"><path d="M40,66 L60,26 L86,62 L114,62 L140,26 L160,66 C166,106 138,146 100,170 C62,146 34,106 40,66 Z"/></g>
+            <g fill="none" stroke="#f1aa8c" stroke-width="1.6" opacity="0.6" transform="translate(100 99.6) scale(0.88) translate(-100 -98)"><path d="M40,66 L60,26 L86,62 L114,62 L140,26 L160,66 C166,106 138,146 100,170 C62,146 34,106 40,66 Z"/></g>
+            <g clip-path="url(#robo-fox-clip)"><ellipse cx="70" cy="28" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <polygon points="54,62 61,40 74,58" fill="#733317" stroke="#733317" stroke-width="4" stroke-linejoin="round"/><polygon points="146,62 139,40 126,58" fill="#733317" stroke="#733317" stroke-width="4" stroke-linejoin="round"/><path d="M46,108 C70,114 90,128 100,166 C110,128 130,114 154,108 C148,136 126,158 100,170 C74,158 52,136 46,108 Z" fill="#FFF4EA"/><ellipse cx="100" cy="160" rx="7" ry="5" fill="#1C1D24"/>
+            <g class="rb-light"></g>
+            <rect x="52" y="66" width="96" height="52" rx="24" fill="#a04720"/>
+            <rect x="52" y="66" width="96" height="52" rx="24" fill="none" stroke="#ee9b77" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="72" width="84" height="40" rx="18" fill="url(#robo-fox-visor)"/>
+            <rect x="68.8" y="76" width="37.800000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-fox-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M72.80000000000001,97.36 Q82.4,83.92 92,97.36" fill="none" stroke-linecap="round" stroke-width="5.2"/><path d="M108,97.36 Q117.6,83.92 127.19999999999999,97.36" fill="none" stroke-linecap="round" stroke-width="5.2"/></g></g>
+                <g fill="url(#robo-fox-eye)"></g><g stroke="#D4F7FF"><path d="M72.80000000000001,97.36 Q82.4,83.92 92,97.36" fill="none" stroke-linecap="round" stroke-width="5.2"/><path d="M108,97.36 Q117.6,83.92 127.19999999999999,97.36" fill="none" stroke-linecap="round" stroke-width="5.2"/></g>
+
+            </g>
+    </svg>

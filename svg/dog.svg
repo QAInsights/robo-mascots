@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="dog" data-robo-motion="off" role="img">
+        <title>Dog robot</title>
+        <defs>
+            <linearGradient id="robo-dog-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#d3a478"/><stop offset="0.55" stop-color="#C68A52"/><stop offset="1" stop-color="#9e6e42"/></linearGradient>
+            <linearGradient id="robo-dog-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-dog-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-dog-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-dog-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-dog-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-dog-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-dog-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#957157"/><stop offset="1" stop-color="#674329"/></linearGradient>
+            <clipPath id="robo-dog-clip"><rect x="50" y="52" width="100" height="114" rx="44"/></clipPath>
+            <clipPath id="robo-dog-eyeclip"><circle cx="82.12" cy="98" r="11.88"/><circle cx="117.88" cy="98" r="11.88"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-dog-shadow)"><path d="M60,58 C32,56 22,100 30,132 C36,150 58,146 64,124 Z"/><path d="M140,58 C168,56 178,100 170,132 C164,150 142,146 136,124 Z"/><rect x="50" y="52" width="100" height="114" rx="44"/></g>
+            <g fill="url(#robo-dog-alt)" stroke="url(#robo-dog-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M60,58 C32,56 22,100 30,132 C36,150 58,146 64,124 Z"/><path d="M140,58 C168,56 178,100 170,132 C164,150 142,146 136,124 Z"/></g>
+            <g fill="url(#robo-dog-body)" stroke="url(#robo-dog-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="52" width="100" height="114" rx="44"/></g>
+            <g fill="none" stroke="#875e38" stroke-width="2.4" opacity="0.55" transform="translate(100 108) scale(0.88) translate(-100 -108)"><rect x="50" y="52" width="100" height="114" rx="44"/></g>
+            <g fill="none" stroke="#e0bfa0" stroke-width="1.6" opacity="0.6" transform="translate(100 109.6) scale(0.88) translate(-100 -108)"><rect x="50" y="52" width="100" height="114" rx="44"/></g>
+            <g clip-path="url(#robo-dog-clip)"><ellipse cx="70" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <ellipse cx="100" cy="146" rx="30" ry="20" fill="#e0bfa0"/><rect x="89" y="129" width="22" height="14" rx="7" fill="#1C1D24"/><rect x="93" y="131" width="8" height="4" rx="2" fill="#FFFFFF" opacity="0.35"/><path d="M92,152 Q100,158 108,152" fill="none" stroke="#1C1D24" stroke-width="3" stroke-linecap="round"/>
+            <g class="rb-light"></g>
+            <rect x="54" y="70" width="92" height="56" rx="24" fill="#8b6139"/>
+            <rect x="54" y="70" width="92" height="56" rx="24" fill="none" stroke="#dab38f" stroke-width="1.4" opacity="0.7"/>
+            <rect x="60" y="76" width="80" height="44" rx="18" fill="url(#robo-dog-visor)"/>
+            <rect x="70.8" y="80" width="36" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-dog-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="82.12" cy="98" r="11.88"/><circle cx="117.88" cy="98" r="11.88"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-dog-eye)"><circle cx="82.12" cy="98" r="11.88"/><circle cx="117.88" cy="98" r="11.88"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-dog-eyeclip)"><rect x="60" y="76" width="80" height="44" fill="url(#robo-dog-dots)"/></g>
+            </g>
+    </svg>

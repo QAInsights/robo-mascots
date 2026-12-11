@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="drop" data-robo-motion="off" role="img">
+        <title>Drop robot</title>
+        <defs>
+            <linearGradient id="robo-drop-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f0785e"/><stop offset="0.55" stop-color="#EC5230"/><stop offset="1" stop-color="#bd4226"/></linearGradient>
+            <linearGradient id="robo-drop-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-drop-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-drop-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-drop-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-drop-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-drop-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-drop-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b55d4a"/><stop offset="1" stop-color="#872f1c"/></linearGradient>
+            <clipPath id="robo-drop-clip"><path d="M100,28 C130,68 162,98 162,124 A62,62 0 0 1 38,124 C38,98 70,68 100,28 Z"/></clipPath>
+            <clipPath id="robo-drop-eyeclip"><rect x="74.8" y="128.0" width="42.0" height="6.0" rx="1.9"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-drop-shadow)"><path d="M100,28 C130,68 162,98 162,124 A62,62 0 0 1 38,124 C38,98 70,68 100,28 Z"/></g>
+
+            <g fill="url(#robo-drop-body)" stroke="url(#robo-drop-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M100,28 C130,68 162,98 162,124 A62,62 0 0 1 38,124 C38,98 70,68 100,28 Z"/></g>
+            <g fill="none" stroke="#a03821" stroke-width="2.4" opacity="0.55" transform="translate(100 120) scale(0.88) translate(-100 -120)"><path d="M100,28 C130,68 162,98 162,124 A62,62 0 0 1 38,124 C38,98 70,68 100,28 Z"/></g>
+            <g fill="none" stroke="#f5a08d" stroke-width="1.6" opacity="0.6" transform="translate(100 121.6) scale(0.88) translate(-100 -120)"><path d="M100,28 C130,68 162,98 162,124 A62,62 0 0 1 38,124 C38,98 70,68 100,28 Z"/></g>
+            <g clip-path="url(#robo-drop-clip)"><ellipse cx="70" cy="50" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="166" r="2.6" fill="#822d1a"/><circle cx="100" cy="166" r="2.6" fill="#822d1a"/><circle cx="109" cy="166" r="2.6" fill="#822d1a"/></g>
+            <rect x="52" y="94" width="96" height="62" rx="28" fill="#a53922"/>
+            <rect x="52" y="94" width="96" height="62" rx="28" fill="none" stroke="#f38f78" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="100" width="84" height="50" rx="22" fill="url(#robo-drop-visor)"/>
+            <rect x="71.2" y="104" width="37.800000000000004" height="5" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-drop-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="74.8" y="128.0" width="42.0" height="6.0" rx="1.9"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-drop-eye)"><rect x="74.8" y="128.0" width="42.0" height="6.0" rx="1.9"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-drop-eyeclip)"><rect x="58" y="100" width="84" height="50" fill="url(#robo-drop-dots)"/></g>
+            </g>
+    </svg>

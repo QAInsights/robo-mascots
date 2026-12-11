@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="bell" data-robo-motion="off" role="img">
+        <title>Bell robot</title>
+        <defs>
+            <linearGradient id="robo-bell-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f7cd67"/><stop offset="0.55" stop-color="#F5BF3C"/><stop offset="1" stop-color="#c49930"/></linearGradient>
+            <linearGradient id="robo-bell-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-bell-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-bell-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-bell-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-bell-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-bell-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-bell-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#bb9c50"/><stop offset="1" stop-color="#8d6e22"/></linearGradient>
+            <clipPath id="robo-bell-clip"><path d="M60,150 C60,92 70,50 100,46 C130,50 140,92 140,150 L162,162 L38,162 Z"/><circle cx="100" cy="38" r="9"/></clipPath>
+            <clipPath id="robo-bell-eyeclip"><rect x="86.2" y="95.2" width="27.6" height="27.6" rx="8.8"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-bell-shadow)"><path d="M60,150 C60,92 70,50 100,46 C130,50 140,92 140,150 L162,162 L38,162 Z"/><circle cx="100" cy="38" r="9"/></g>
+
+            <g fill="url(#robo-bell-body)" stroke="url(#robo-bell-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M60,150 C60,92 70,50 100,46 C130,50 140,92 140,150 L162,162 L38,162 Z"/><circle cx="100" cy="38" r="9"/></g>
+            <g fill="none" stroke="#a78229" stroke-width="2.4" opacity="0.55" transform="translate(100 108) scale(0.88) translate(-100 -108)"><path d="M60,150 C60,92 70,50 100,46 C130,50 140,92 140,150 L162,162 L38,162 Z"/></g>
+            <g fill="none" stroke="#fadc94" stroke-width="1.6" opacity="0.6" transform="translate(100 109.6) scale(0.88) translate(-100 -108)"><path d="M60,150 C60,92 70,50 100,46 C130,50 140,92 140,150 L162,162 L38,162 Z"/></g>
+            <g clip-path="url(#robo-bell-clip)"><ellipse cx="70" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="146" r="2.6" fill="#876921"/><circle cx="100" cy="146" r="2.6" fill="#876921"/><circle cx="109" cy="146" r="2.6" fill="#876921"/></g>
+            <rect x="62" y="80" width="76" height="58" rx="24" fill="#ac862a"/>
+            <rect x="62" y="80" width="76" height="58" rx="24" fill="none" stroke="#f9d580" stroke-width="1.4" opacity="0.7"/>
+            <rect x="68" y="86" width="64" height="46" rx="18" fill="url(#robo-bell-visor)"/>
+            <rect x="78.8" y="90" width="28.8" height="4.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-bell-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="86.2" y="95.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-bell-eye)"><rect x="86.2" y="95.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-bell-eyeclip)"><rect x="68" y="86" width="64" height="46" fill="url(#robo-bell-dots)"/></g>
+            </g>
+    </svg>

@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="kettle" data-robo-motion="off" role="img">
+        <title>Kettle robot</title>
+        <defs>
+            <linearGradient id="robo-kettle-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ff977e"/><stop offset="0.55" stop-color="#FF7A59"/><stop offset="1" stop-color="#cc6247"/></linearGradient>
+            <linearGradient id="robo-kettle-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-kettle-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-kettle-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-kettle-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-kettle-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-kettle-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-kettle-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c17461"/><stop offset="1" stop-color="#934633"/></linearGradient>
+            <clipPath id="robo-kettle-clip"><path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/></clipPath>
+            <clipPath id="robo-kettle-eyeclip"><rect x="56.8" y="104.3" width="37.0" height="8.6" rx="2.8"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-kettle-shadow)"><path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/></g>
+
+            <g fill="url(#robo-kettle-body)" stroke="url(#robo-kettle-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/></g>
+            <g fill="none" stroke="#ad533d" stroke-width="2.4" opacity="0.55" transform="translate(96 100) scale(0.88) translate(-96 -100)"><path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/></g>
+            <g fill="none" stroke="#ffb6a4" stroke-width="1.6" opacity="0.6" transform="translate(96 101.6) scale(0.88) translate(-96 -100)"><path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/></g>
+            <g clip-path="url(#robo-kettle-clip)"><ellipse cx="66" cy="30" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="176" cy="100" r="3.6" fill="#733728"/><circle cx="175.2" cy="99.2" r="1.2" fill="#ffa28b" opacity="0.7"/><rect x="122" y="95" width="46" height="7" rx="3.5" fill="#FFFFFF" filter="url(#robo-kettle-soft)" transform="rotate(-8 122 95)"/></g>
+            <rect x="36" y="58" width="86" height="84" rx="34" fill="#b3553e"/>
+            <rect x="36" y="58" width="86" height="84" rx="34" fill="none" stroke="#ffa993" stroke-width="1.4" opacity="0.7"/>
+            <rect x="42" y="64" width="74" height="72" rx="28" fill="url(#robo-kettle-visor)"/>
+            <rect x="58.8" y="68" width="33.300000000000004" height="7.2" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-kettle-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="56.8" y="104.3" width="37.0" height="8.6" rx="2.8"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-kettle-eye)"><rect x="56.8" y="104.3" width="37.0" height="8.6" rx="2.8"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-kettle-eyeclip)"><rect x="42" y="64" width="74" height="72" fill="url(#robo-kettle-dots)"/></g>
+            </g>
+    </svg>

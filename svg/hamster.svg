@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="hamster" data-robo-motion="off" role="img">
+        <title>Hamster robot</title>
+        <defs>
+            <linearGradient id="robo-hamster-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#efcea4"/><stop offset="0.55" stop-color="#EBC08A"/><stop offset="1" stop-color="#bc9a6e"/></linearGradient>
+            <linearGradient id="robo-hamster-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-hamster-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-hamster-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-hamster-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-hamster-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-hamster-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-hamster-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b59c7d"/><stop offset="1" stop-color="#876e50"/></linearGradient>
+            <clipPath id="robo-hamster-clip"><circle cx="100" cy="112" r="62"/><circle cx="52" cy="60" r="17"/><circle cx="148" cy="60" r="17"/></clipPath>
+            <clipPath id="robo-hamster-eyeclip"><circle cx="80" cy="106" r="6.800000000000001"/><circle cx="120" cy="106" r="6.800000000000001"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-hamster-shadow)"><circle cx="100" cy="112" r="62"/><circle cx="52" cy="60" r="17"/><circle cx="148" cy="60" r="17"/></g>
+
+            <g fill="url(#robo-hamster-body)" stroke="url(#robo-hamster-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="112" r="62"/><circle cx="52" cy="60" r="17"/><circle cx="148" cy="60" r="17"/></g>
+            <g fill="none" stroke="#a0835e" stroke-width="2.4" opacity="0.55" transform="translate(100 112) scale(0.88) translate(-100 -112)"><circle cx="100" cy="112" r="62"/></g>
+            <g fill="none" stroke="#f4dcbf" stroke-width="1.6" opacity="0.6" transform="translate(100 113.6) scale(0.88) translate(-100 -112)"><circle cx="100" cy="112" r="62"/></g>
+            <g clip-path="url(#robo-hamster-clip)"><ellipse cx="70" cy="42" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <circle cx="52" cy="60" r="9" fill="#F2A7B5"/><circle cx="148" cy="60" r="9" fill="#F2A7B5"/><ellipse cx="100" cy="150" rx="40" ry="22" fill="#FFF3E2"/><ellipse cx="62" cy="138" rx="12" ry="8" fill="#F49CAE" opacity="0.6"/><ellipse cx="138" cy="138" rx="12" ry="8" fill="#F49CAE" opacity="0.6"/><circle cx="100" cy="140" r="5" fill="#E06A90"/><path d="M92,148 Q100,154 108,148" fill="none" stroke="#1C1D24" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="rb-light"></g>
+            <rect x="56" y="80" width="88" height="52" rx="24" fill="#a58661"/>
+            <rect x="56" y="80" width="88" height="52" rx="24" fill="none" stroke="#f2d6b3" stroke-width="1.4" opacity="0.7"/>
+            <rect x="62" y="86" width="76" height="40" rx="18" fill="url(#robo-hamster-visor)"/>
+            <rect x="72.8" y="90" width="34.2" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-hamster-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="80" cy="106" r="6.800000000000001"/><circle cx="120" cy="106" r="6.800000000000001"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-hamster-eye)"><circle cx="80" cy="106" r="6.800000000000001"/><circle cx="120" cy="106" r="6.800000000000001"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-hamster-eyeclip)"><rect x="62" y="86" width="76" height="40" fill="url(#robo-hamster-dots)"/></g>
+            </g>
+    </svg>
