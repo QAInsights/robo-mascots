@@ -1,10 +1,10 @@
 import { zipSync } from 'fflate';
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
-import type { Mascot } from './emoji.ts';
+import type { Robot } from '../../src/index.ts';
 import { hasMotion, mascotSvg, slug, type Look } from './render.ts';
 
 export type Format = 'svg' | 'png' | 'webp' | 'gif' | 'ico';
-export type Job = { robot: Mascot; look: Look };
+export type Job = { robot: Robot; look: Look };
 export type OutFile = { name: string; data: Uint8Array };
 
 const GIF_FPS = 15;
@@ -19,7 +19,7 @@ export function fileCount(formats: readonly Format[], sizes: readonly number[]):
 
 export function exportSvg({ robot, look }: Job): string {
     const name = slug(robot.name);
-    return `${mascotSvg(robot, look, { size: 200, id: `robo-${name}`, title: `${robot.name} ${robot.art ? 'emoji' : 'robot'}`, animate: true })}\n`;
+    return `${mascotSvg(robot, look, { size: 200, id: `robo-${name}`, title: `${robot.name} robot`, animate: true })}\n`;
 }
 
 async function draw(svg: string, size: number): Promise<CanvasRenderingContext2D> {
@@ -46,7 +46,7 @@ async function raster(job: Job, size: number, type: 'image/png' | 'image/webp'):
 }
 
 async function gif(job: Job, size: number): Promise<Uint8Array> {
-    const frames = hasMotion(job.look, job.robot) ? Math.max(2, Math.round(job.look.speed * GIF_FPS)) : 1;
+    const frames = hasMotion(job.look) ? Math.max(2, Math.round(job.look.speed * GIF_FPS)) : 1;
     const encoder = GIFEncoder();
     let palette: number[][] | undefined;
     let transparentIndex = -1;

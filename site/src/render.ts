@@ -1,5 +1,5 @@
 import { robotSvg, type Robot } from '../../src/index.ts';
-import type { Mascot } from './emoji.ts';
+import { ICONS } from './icons.ts';
 import { withParts } from './parts.ts';
 
 export type EyeKind = Robot['eyes'];
@@ -12,6 +12,8 @@ export type Look = {
     color: string;
     eyes: EyeKind;
     eyeColor: string;
+    /** Name of an icon shown on the face screen in place of the eyes. */
+    icon: string | null;
     screws: boolean;
     dots: boolean;
     light: boolean;
@@ -42,8 +44,7 @@ const BOB = 6;
 
 export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const isHex = (value: string) => /^#[0-9a-f]{6}$/i.test(value);
-/** An emoji has no eyes, so only the bob moves it. */
-export const hasMotion = (look: Look, mascot?: Mascot) => look.bob || (!mascot?.art && (look.blink || look.look));
+export const hasMotion = (look: Look) => look.blink || look.bob || look.look;
 
 export function mix(hex: string, t: number): string {
     const n = Number.parseInt(hex.slice(1), 16);
@@ -124,25 +125,29 @@ function motionCss(id: string, look: Look, robot: Robot): string {
     return `<style>@media (prefers-reduced-motion:no-preference){${rules.join('')}}</style>`;
 }
 
-/** Same outer shape as `robotSvg` output, so backdrop, padding and bob apply to it unchanged. */
-function emojiSvg(art: string, { size, title }: RenderOptions): string {
-    const label = title ? ` role="img"><title>${title}</title>` : ' aria-hidden="true">';
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"${label}
-        <defs></defs>
-        <g class="rb-body"><svg x="22" y="22" width="156" height="156" viewBox="0 0 36 36">${art}</svg></g>
-</svg>`;
+/** The eyes group with an icon in it, built like the package's eyes so glow, eye colour and motion apply unchanged. */
+function iconFace(art: string, [vx, vy, vw, vh]: Robot['visor'], id: string): string {
+    const side = Math.min(vw * 0.8, vh * 0.82);
+    const scale = side / 24;
+    const place = `transform="translate(${(vx + vw / 2 - side / 2).toFixed(1)} ${(vy + vh / 2 - side / 2).toFixed(1)}) scale(${scale.toFixed(3)})" fill="none" stroke-width="${(Math.max(5, side * 0.09) / scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
+    return `<g class="rb-eyes">
+                <g filter="url(#${id}-glow)" opacity="0.9"><g ${place} stroke="#32BFFF">${art}</g></g>
+                <g ${place} stroke="#D4F7FF">${art}</g>
+            </g>`;
 }
 
-export function mascotSvg(robot: Mascot, look: Look, opts: RenderOptions): string {
+export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string {
     const { id } = opts;
     const [, vy, , vh] = robot.visor;
-    if (robot.art) look = { ...look, blink: false, look: false };
-    let svg = robot.art ? emojiSvg(robot.art, opts) : robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
+    let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
 
     const dropped = [look.shadow ? '' : `filter="url(#${id}-shadow)"`, look.glow ? '' : `filter="url(#${id}-glow)"`].filter(Boolean);
     if (dropped.length) {
         svg = svg.split('\n').filter((line) => !dropped.some((marker) => line.includes(marker))).join('\n');
     }
+
+    const icon = ICONS.find((candidate) => candidate.name === look.icon);
+    if (icon) svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => iconFace(icon.art, robot.visor, id));
 
     if (look.eyeColor.toLowerCase() !== DEFAULT_EYE_COLOR.toLowerCase()) {
         const c = look.eyeColor;
@@ -162,20 +167,18 @@ export function mascotSvg(robot: Mascot, look: Look, opts: RenderOptions): strin
         svg = svg.replace('<g class="rb-body">', `<rect x="${-pad}" y="${-pad}" width="${side}" height="${side}" rx="${radius}" fill="${look.backdrop}"/>\n        <g class="rb-body">`);
     }
 
-    const moving = hasMotion(look) && (opts.animate || opts.frame !== undefined);
-    if (moving && !robot.art) {
-        svg = svg
-            .replace('<g class="rb-eyes">', '<g class="rb-bob"><g class="rb-look"><g class="rb-eyes">')
-            .replace(/<\/svg>\s*$/, '</g></g></svg>');
-    }
-    if (!moving) return svg;
+    if (!hasMotion(look) || (!opts.animate && opts.frame === undefined)) return svg;
+
+    svg = svg
+        .replace('<g class="rb-eyes">', '<g class="rb-bob"><g class="rb-look"><g class="rb-eyes">')
+        .replace(/<\/svg>\s*$/, '</g></g></svg>');
 
     if (opts.frame === undefined) {
         return svg.replace('<svg ', `<svg id="${id}" `).replace('<defs>', `${motionCss(id, look, robot)}\n        <defs>`);
     }
 
     const at = pose(look, robot, opts.frame);
-    const eyeY = vy + vh * (look.eyes === 'line' ? 0.62 : 0.5);
+    const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5);
     return svg
         .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(0 ${at.y.toFixed(2)})">`)
         .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)

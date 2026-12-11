@@ -4,7 +4,7 @@
 
 ## What it does
 
-- Customizer: change a mascot's body colour, eye style and eye colour, toggle details (screws, speaker, light strip, shadow, eye glow), add a backdrop and padding, and add motion (blink, bob, look around).
+- Customizer: change a mascot's body colour, eye style or a face icon and eye colour, toggle details (screws, speaker, light strip, shadow, eye glow), add a backdrop and padding, and add motion (blink, bob, look around).
 - Downloads: SVG, PNG, WebP, GIF and ICO, at 16 to 2048 px. One file downloads directly; several formats or sizes download as a zip. Motion is saved in SVG and GIF.
 - Privacy and cost: free, no account, and files are generated in the browser. Nothing is uploaded.
 - Licence: MIT. Commercial use is allowed.
