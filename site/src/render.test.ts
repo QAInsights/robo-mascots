@@ -71,3 +71,13 @@ test('grey keeps lightness order', () => {
     expect(grey('#FFFFFF')).toBe('#ffffff');
     expect(grey('#000000')).toBe('#000000');
 });
+
+test('a grey body greys the parts that have their own colour', () => {
+    for (const name of ['Dog', 'Lion', 'Peacock']) {
+        const r = robot(name);
+        const svg = mascotSvg(r, { ...base(name), color: grey(r.color) }, { size: 100, id: 'g' });
+        expect(svg.toLowerCase()).not.toContain(r.alt!.toLowerCase());
+        expect(svg.toLowerCase()).not.toContain(mix(r.alt!, 0.18));
+        expect(svg.toLowerCase()).toContain(mix(grey(r.alt!), 0.18));
+    }
+});

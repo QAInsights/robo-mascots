@@ -65,13 +65,20 @@ function retint(markup: string | undefined, from: string, to: string): string | 
     return markup.replace(/#[0-9a-f]{6}\b/gi, (hex) => map.get(hex.toLowerCase()) ?? hex);
 }
 
+const isGrey = (hex: string) => hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7);
+const greyAll = (markup: string | undefined) => markup?.replace(/#[0-9a-f]{6}\b/gi, grey);
+
 function styled(robot: Robot, look: Look): Robot {
     const recolor = look.color.toLowerCase() !== robot.color.toLowerCase();
+    // A grey body means a monochrome mascot: ears, manes and tails lose their own colours too.
+    const mono = recolor && isGrey(look.color.toLowerCase());
     return {
         ...robot,
         color: look.color,
         eyes: look.eyes,
-        deco: recolor ? retint(robot.deco, robot.color, look.color) : robot.deco,
+        alt: mono && robot.alt ? grey(robot.alt) : robot.alt,
+        backDeco: mono ? greyAll(robot.backDeco) : robot.backDeco,
+        deco: mono ? greyAll(robot.deco) : recolor ? retint(robot.deco, robot.color, look.color) : robot.deco,
         screws: look.screws ? robot.screws : undefined,
         dots: look.dots ? robot.dots : undefined,
         pill: look.light ? robot.pill : undefined,
