@@ -114,7 +114,14 @@ const PARTS: readonly [field: string, label: string, has: (robot: Robot) => bool
 ];
 
 function renderDetails() {
-    const missing = PARTS.filter(([name, , has]) => field(name).closest('.chip')!.classList.toggle('absent', !has(selected)));
+    const missing = PARTS.filter(([name, , has]) => {
+        const input = field(name);
+        const absent = !has(selected);
+        input.closest('.chip')!.classList.toggle('absent', absent);
+        if (absent) input.setAttribute('aria-describedby', 'details-note');
+        else input.removeAttribute('aria-describedby');
+        return absent;
+    });
     const labels = missing.map(([, label]) => label);
     const list = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} or ${labels.at(-1)}` : labels[0];
     const example = ROBOTS.find((robot) => missing.every(([, , has]) => has(robot)));
