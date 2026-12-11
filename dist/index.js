@@ -134,10 +134,20 @@ export function robotFor(name) {
 function eyes(kind, [vx, vy, vw, vh], id) {
     const cx = vx + vw / 2;
     const cy = vy + vh / 2;
+    const reach = kind === 'single' ? vh * 0.3
+        : kind === 'tall' ? vh * 0.26 + 5
+            : kind === 'round' ? vh * 0.54 + 6
+                : kind === 'dots' ? vh * 0.17 + 20
+                    : kind === 'sleepy' ? vh * 0.52 + 7
+                        : kind === 'happy' ? vh * 0.545 + 8
+                            : kind === 'wink' ? Math.max(vh * 0.56 + 6, vh * 0.505 + 8)
+                                : 0;
+    const k = reach === 0 ? 1 : Math.min(1, (vw * 0.43) / reach);
+    const scaledH = vh * k;
     let shapes = '';
     let strokes = '';
     const sq = (x, y, w, h) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(w, h) * 0.32).toFixed(1)}"/>`;
-    const arc = (x, y, r) => `<path d="M${x - r},${y + r * 0.35} Q${x},${y - r * 1.05} ${x + r},${y + r * 0.35}" fill="none" stroke-linecap="round" stroke-width="${(vh * 0.13).toFixed(1)}"/>`;
+    const arc = (x, y, r) => `<path d="M${x - r},${y + r * 0.35} Q${x},${y - r * 1.05} ${x + r},${y + r * 0.35}" fill="none" stroke-linecap="round" stroke-width="${(scaledH * 0.13).toFixed(1)}"/>`;
     if (kind === 'pair') {
         let eh = vh * 0.64;
         let ew = eh * 0.94;
@@ -152,38 +162,38 @@ function eyes(kind, [vx, vy, vw, vh], id) {
         shapes = sq(cx - gap / 2 - ew, cy - eh / 2, ew, eh) + sq(cx + gap / 2, cy - eh / 2, ew, eh);
     }
     if (kind === 'single') {
-        const e = vh * 0.6;
+        const e = scaledH * 0.6;
         shapes = sq(cx - e / 2, cy - e / 2, e, e);
     }
     if (kind === 'tall') {
-        const w = vh * 0.26;
-        const h = vh * 0.58;
-        shapes = sq(cx - w - 5, cy - h / 2, w, h) + sq(cx + 5, cy - h / 2, w, h);
+        const w = scaledH * 0.26;
+        const eh = scaledH * 0.58;
+        shapes = sq(cx - w - 5 * k, cy - eh / 2, w, eh) + sq(cx + 5 * k, cy - eh / 2, w, eh);
     }
     if (kind === 'round') {
-        const r = vh * 0.27;
-        shapes = circ(cx - r - 6, cy, r) + circ(cx + r + 6, cy, r);
+        const r = scaledH * 0.27;
+        shapes = circ(cx - r - 6 * k, cy, r) + circ(cx + r + 6 * k, cy, r);
     }
     if (kind === 'dots') {
-        const r = vh * 0.17;
-        shapes = circ(cx - 20, cy, r) + circ(cx + 20, cy, r);
+        const r = scaledH * 0.17;
+        shapes = circ(cx - 20 * k, cy, r) + circ(cx + 20 * k, cy, r);
     }
     if (kind === 'line')
         shapes = sq(cx - vw * 0.3, cy + vh * 0.06, vw * 0.5, vh * 0.12);
     if (kind === 'sleepy') {
-        const r = vh * 0.26;
-        const h = (x) => `<path d="M${x - r},${cy - r * 0.2} A${r},${r} 0 0 0 ${x + r},${cy - r * 0.2} Z"/>`;
-        shapes = h(cx - r - 7) + h(cx + r + 7);
+        const r = scaledH * 0.26;
+        const sleepyEye = (x) => `<path d="M${x - r},${cy - r * 0.2} A${r},${r} 0 0 0 ${x + r},${cy - r * 0.2} Z"/>`;
+        shapes = sleepyEye(cx - r - 7 * k) + sleepyEye(cx + r + 7 * k);
     }
     if (kind === 'happy') {
-        const r = vh * 0.24;
-        strokes = arc(cx - r - 8, cy + 2, r) + arc(cx + r + 8, cy + 2, r);
+        const r = scaledH * 0.24;
+        strokes = arc(cx - r - 8 * k, cy + 2 * k, r) + arc(cx + r + 8 * k, cy + 2 * k, r);
     }
     if (kind === 'wink') {
-        const e = vh * 0.56;
-        const r = vh * 0.22;
-        shapes = sq(cx - e - 6, cy - e / 2, e, e);
-        strokes = arc(cx + r + 8, cy + 3, r);
+        const e = scaledH * 0.56;
+        const r = scaledH * 0.22;
+        shapes = sq(cx - e - 6 * k, cy - e / 2, e, e);
+        strokes = arc(cx + r + 8 * k, cy + 3 * k, r);
     }
     return {
         markup: `

@@ -52,6 +52,39 @@ describe('robo mascots', () => {
         }
     });
 
+    test('keeps every eye style within every robot visor', () => {
+        const kinds = ['single', 'pair', 'line', 'happy', 'round', 'wink', 'tall', 'sleepy', 'dots'] as const;
+
+        for (const robot of ROBOTS) {
+            const [vx, , vw] = robot.visor;
+            for (const eyes of kinds) {
+                const svg = robotSvg({ ...robot, eyes }, { idPrefix: `fit-${robot.name.toLowerCase()}-${eyes}` });
+                const markup = svg.match(/<g class="rb-eyes">([\s\S]*)<\/g>\s*<\/svg>/)?.[1] ?? '';
+                const extents: number[] = [];
+
+                for (const match of markup.matchAll(/<rect\b[^>]*\bx="([^"]+)"[^>]*\bwidth="([^"]+)"/g)) {
+                    extents.push(Number(match[1]), Number(match[1]) + Number(match[2]));
+                }
+                for (const match of markup.matchAll(/<circle\b[^>]*\bcx="([^"]+)"[^>]*\br="([^"]+)"/g)) {
+                    extents.push(Number(match[1]) - Number(match[2]), Number(match[1]) + Number(match[2]));
+                }
+                for (const match of markup.matchAll(/<path\b[^>]*\bd="([^"]+)"[^>]*>/g)) {
+                    const arc = match[1]!.match(/^M(-?[\d.]+),[-\d.]+ Q[-\d.]+,[-\d.]+ (-?[\d.]+),[-\d.]+$/);
+                    if (!arc) continue;
+                    const strokeWidth = Number(match[0].match(/\bstroke-width="([^"]+)"/)?.[1]);
+                    extents.push(
+                        Number(arc[1]) - strokeWidth / 2,
+                        Number(arc[2]) + strokeWidth / 2,
+                    );
+                }
+
+                expect(extents.length, `${robot.name} ${eyes} should render horizontal geometry`).toBeGreaterThan(0);
+                expect(Math.min(...extents), `${robot.name} ${eyes} left extent`).toBeGreaterThanOrEqual(vx);
+                expect(Math.max(...extents), `${robot.name} ${eyes} right extent`).toBeLessThanOrEqual(vx + vw);
+            }
+        }
+    });
+
     test('renders classic pill, slot, bar, and screw details inside the light group', () => {
         for (const robot of ORIGINALS) {
             const prefix = `test-${robot.name.toLowerCase()}`;
