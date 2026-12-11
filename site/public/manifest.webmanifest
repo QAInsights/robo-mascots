@@ -1,0 +1,19 @@
+{
+    "name": "Robo Mascots",
+    "short_name": "Robo Mascots",
+    "description": "32 free robot mascots. Change the colour, eyes and motion, then download as SVG, PNG, WebP, GIF or ICO.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#111214",
+    "theme_color": "#111214",
+    "lang": "en",
+    "categories": ["design", "graphics", "developer tools"],
+    "icons": [
+        { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

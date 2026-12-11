@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="64" height="64" xmlns="http://www.w3.org/2000/svg" data-robo="hex" data-robo-motion="off" role="img">
+        <title>Robo Mascots</title>
+        <defs>
+            <linearGradient id="fav-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4ac1ba"/><stop offset="0.55" stop-color="#17AFA6"/><stop offset="1" stop-color="#128c85"/></linearGradient>
+            <linearGradient id="fav-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="fav-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="fav-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="fav-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="fav-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="fav-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="fav-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#3b928d"/><stop offset="1" stop-color="#0d645f"/></linearGradient>
+            <clipPath id="fav-clip"><polygon points="100,30 162,66 162,138 100,174 38,138 38,66"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#fav-shadow)"><polygon points="100,30 162,66 162,138 100,174 38,138 38,66"/></g>
+
+            <g fill="url(#fav-body)" stroke="url(#fav-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="100,30 162,66 162,138 100,174 38,138 38,66"/></g>
+            <g fill="none" stroke="#107771" stroke-width="2.4" opacity="0.55" transform="translate(100 102) scale(0.88) translate(-100 -102)"><polygon points="100,30 162,66 162,138 100,174 38,138 38,66"/></g>
+            <g fill="none" stroke="#7fd3ce" stroke-width="1.6" opacity="0.6" transform="translate(100 103.6) scale(0.88) translate(-100 -102)"><polygon points="100,30 162,66 162,138 100,174 38,138 38,66"/></g>
+            <g clip-path="url(#fav-clip)"><ellipse cx="70" cy="32" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+
+            <g class="rb-light"><circle cx="91" cy="146" r="2.6" fill="#0d605b"/><circle cx="100" cy="146" r="2.6" fill="#0d605b"/><circle cx="109" cy="146" r="2.6" fill="#0d605b"/></g>
+            <rect x="46" y="74" width="108" height="62" rx="24" fill="#107a74"/>
+            <rect x="46" y="74" width="108" height="62" rx="24" fill="none" stroke="#68cbc5" stroke-width="1.4" opacity="0.7"/>
+            <rect x="52" y="80" width="96" height="50" rx="18" fill="url(#fav-visor)"/>
+            <rect x="62.8" y="84" width="43.2" height="5" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#fav-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M68,111.2 Q80,94.4 92,111.2" fill="none" stroke-linecap="round" stroke-width="6.5"/><path d="M108,111.2 Q120,94.4 132,111.2" fill="none" stroke-linecap="round" stroke-width="6.5"/></g></g>
+                <g fill="url(#fav-eye)"></g><g stroke="#D4F7FF"><path d="M68,111.2 Q80,94.4 92,111.2" fill="none" stroke-linecap="round" stroke-width="6.5"/><path d="M108,111.2 Q120,94.4 132,111.2" fill="none" stroke-linecap="round" stroke-width="6.5"/></g>
+
+            </g>
+    </svg>

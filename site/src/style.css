@@ -148,6 +148,12 @@ legend + * { clear: both; }
 .snippet pre { padding: 18px 20px; overflow-x: auto; font: 13.5px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 .snippet .link { position: absolute; top: 10px; right: 10px; padding: 4px 8px; border-radius: 6px; background: var(--well); }
 
+.faq { padding-block: 48px 24px; }
+.faq h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 650; }
+.faq dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; margin-top: 22px; }
+.faq dt { font-weight: 600; }
+.faq dd { color: var(--muted); margin-top: 6px; max-width: 52ch; }
+
 footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--muted); font-size: 13.5px; }
 
 @media (width < 980px) {
