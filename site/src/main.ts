@@ -2,6 +2,7 @@ import '@fontsource-variable/onest';
 import './style.css';
 import { ROBOTS, robotFor, type Robot } from '../../src/index.ts';
 import { buildFiles, canEncodeWebp, exportSvg, fileCount, save, type Format, type Job } from './export.ts';
+import { ICONS } from './icons.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
@@ -14,7 +15,7 @@ const field = (name: string) => form.elements.namedItem(name) as HTMLInputElemen
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
-const edits = new Map<string, { color?: string; eyes?: EyeKind }>();
+const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = ROBOTS.find((robot) => robot.name === 'Hex') ?? ROBOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
@@ -36,6 +37,7 @@ function lookFor(robot: Robot): Look {
         color: edit?.color ?? paletteColor(robot),
         eyes: edit?.eyes ?? robot.eyes,
         eyeColor,
+        icon: edit?.icon ?? null,
         screws: field('screws').checked,
         dots: field('dots').checked,
         light: field('light').checked,
@@ -72,7 +74,7 @@ function swatches(host: HTMLElement, group: string, colors: readonly string[], c
 function eyeIcon(kind: EyeKind): string {
     const sample = { ...ROBOTS.find((robot) => robot.name === 'Crate')!, eyes: kind };
     const [x, y, w, h] = sample.visor;
-    const look = { ...lookFor(sample), color: '#3A3D47', eyes: kind, eyeColor, backdrop: null, padding: 0 };
+    const look = { ...lookFor(sample), color: '#3A3D47', eyes: kind, eyeColor, icon: null, backdrop: null, padding: 0 };
     return mascotSvg(sample, look, { size: 40, id: `m${serial++}` })
         .replace('viewBox="0 0 200 200"', `viewBox="${x - 8} ${y - 8} ${w + 16} ${h + 16}"`);
 }
@@ -102,7 +104,10 @@ function renderEditor() {
     swatches($('colors'), 'color', [paletteColor(selected), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
-        `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
+        `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes && !look.icon ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
+    ).join('');
+    $('icons').innerHTML = ICONS.map(({ name, art }) =>
+        `<label class="eye" title="${name}"><input type="radio" name="icon" value="${name}"${name === look.icon ? ' checked' : ''}><span class="sr">${name}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg></label>`,
     ).join('');
 }
 
@@ -164,7 +169,7 @@ function select(robot: Robot) {
     renderAll();
 }
 
-function edit(change: { color?: string; eyes?: EyeKind }) {
+function edit(change: { color?: string; eyes?: EyeKind; icon?: string | null }) {
     edits.set(selected.name, { ...edits.get(selected.name), ...change });
 }
 
@@ -173,7 +178,8 @@ form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
-    else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind });
+    else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
+    else if (input.name === 'icon') edit({ icon: input.value });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
     else if (input.name === 'palette' || input.name === 'oneColor') edits.forEach((value) => delete value.color);
 
@@ -192,7 +198,7 @@ form.addEventListener('input', (event) => {
     } else {
         renderEditor();
         // The radio that fired was replaced; keep focus in its group so arrow keys keep working.
-        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor') {
+        if (input.name === 'color' || input.name === 'eyes' || input.name === 'icon' || input.name === 'eyeColor') {
             form.querySelector<HTMLInputElement>(`input[name="${input.name}"]:checked`)?.focus();
         }
     }

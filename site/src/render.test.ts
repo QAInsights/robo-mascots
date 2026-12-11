@@ -4,7 +4,7 @@ import { DEFAULT_EYE_COLOR, grey, mascotSvg, mix, pose, type Look } from './rend
 
 const robot = (name: string) => ROBOTS.find((r) => r.name === name)!;
 const base = (name: string): Look => ({
-    color: robot(name).color, eyes: robot(name).eyes, eyeColor: DEFAULT_EYE_COLOR,
+    color: robot(name).color, eyes: robot(name).eyes, eyeColor: DEFAULT_EYE_COLOR, icon: null,
     screws: true, dots: true, light: true, shadow: true, glow: true,
     blink: false, bob: false, look: false, speed: 2.4, backdrop: null, shape: 'square', padding: 0,
 });
@@ -94,5 +94,20 @@ test('every detail switch changes every mascot', () => {
         for (const key of ['screws', 'dots', 'light', 'shadow', 'glow'] as const) {
             expect(mascotSvg(r, { ...base(r.name), [key]: false }, { size: 64, id: 'a' }), `${r.name} ${key}`).not.toBe(on);
         }
+    }
+});
+
+test('an icon takes the place of the eyes on every mascot', () => {
+    for (const r of ROBOTS) {
+        const eyes = mascotSvg(r, base(r.name), { size: 64, id: 'a' });
+        const svg = mascotSvg(r, { ...base(r.name), icon: 'rocket', eyeColor: '#FF5A4D' }, { size: 64, id: 'a' });
+        expect(count(svg, 'class="rb-eyes"'), r.name).toBe(1);
+        expect(svg, r.name).not.toContain('url(#a-eye)');
+        expect(svg, r.name).toContain('stroke="#FF5A4D"');
+        expect(count(svg, '<g'), r.name).toBe(count(svg, '</g>'));
+        expect(mascotSvg(r, { ...base(r.name), icon: 'no-such-icon' }, { size: 64, id: 'a' }), r.name).toBe(eyes);
+        expect(mascotSvg(r, { ...base(r.name), icon: 'rocket', glow: false }, { size: 64, id: 'a' }), r.name).not.toContain('filter="url(#a-glow)"');
+        const frame = mascotSvg(r, { ...base(r.name), icon: 'rocket', blink: true }, { size: 64, id: 'a', frame: 0.48 });
+        expect(frame, r.name).toContain('scale(1 0.100)');
     }
 });

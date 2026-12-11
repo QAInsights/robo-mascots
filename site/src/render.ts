@@ -1,4 +1,5 @@
 import { robotSvg, type Robot } from '../../src/index.ts';
+import { ICONS } from './icons.ts';
 import { withParts } from './parts.ts';
 
 export type EyeKind = Robot['eyes'];
@@ -11,6 +12,8 @@ export type Look = {
     color: string;
     eyes: EyeKind;
     eyeColor: string;
+    /** Name of an icon shown on the face screen in place of the eyes. */
+    icon: string | null;
     screws: boolean;
     dots: boolean;
     light: boolean;
@@ -122,10 +125,24 @@ function motionCss(id: string, look: Look, robot: Robot): string {
     return `<style>@media (prefers-reduced-motion:no-preference){${rules.join('')}}</style>`;
 }
 
+/** The eyes group with an icon in it, built like the package's eyes so glow, eye colour and motion apply unchanged. */
+function iconFace(art: string, [vx, vy, vw, vh]: Robot['visor'], id: string): string {
+    const side = Math.min(vw * 0.8, vh * 0.82);
+    const scale = side / 24;
+    const place = `transform="translate(${(vx + vw / 2 - side / 2).toFixed(1)} ${(vy + vh / 2 - side / 2).toFixed(1)}) scale(${scale.toFixed(3)})" fill="none" stroke-width="${(Math.max(5, side * 0.09) / scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
+    return `<g class="rb-eyes">
+                <g filter="url(#${id}-glow)" opacity="0.9"><g ${place} stroke="#32BFFF">${art}</g></g>
+                <g ${place} stroke="#D4F7FF">${art}</g>
+            </g>`;
+}
+
 export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string {
     const { id } = opts;
     const [, vy, , vh] = robot.visor;
     let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
+
+    const icon = ICONS.find((candidate) => candidate.name === look.icon);
+    if (icon) svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => iconFace(icon.art, robot.visor, id));
 
     const dropped = [look.shadow ? '' : `filter="url(#${id}-shadow)"`, look.glow ? '' : `filter="url(#${id}-glow)"`].filter(Boolean);
     if (dropped.length) {
@@ -161,7 +178,7 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     }
 
     const at = pose(look, robot, opts.frame);
-    const eyeY = vy + vh * (look.eyes === 'line' ? 0.62 : 0.5);
+    const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5);
     return svg
         .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(0 ${at.y.toFixed(2)})">`)
         .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)
