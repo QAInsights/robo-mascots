@@ -162,6 +162,12 @@ footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--m
     h3 { margin-left: 20px; }
 }
 
+/* Too short for a pinned editor: the preview and download bar would squeeze the controls out. */
+@media (width >= 980px) and (height < 760px) {
+    .editor { position: static; max-height: none; }
+    .controls { overflow: visible; }
+}
+
 @media (forced-colors: active) {
     .chip:has(:checked) span { background: Highlight; color: HighlightText; border-color: Highlight; }
     .tile[aria-pressed='true'], .eye:has(:checked), .swatch:has(:checked) { outline-color: Highlight; }
