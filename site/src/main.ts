@@ -191,6 +191,10 @@ form.addEventListener('input', (event) => {
         input.closest('.swatches')?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => { radio.checked = false; });
     } else {
         renderEditor();
+        // The radio that fired was replaced; keep focus in its group so arrow keys keep working.
+        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor') {
+            form.querySelector<HTMLInputElement>(`input[name="${input.name}"]:checked`)?.focus();
+        }
     }
     renderPreview();
     renderDownload();
