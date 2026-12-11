@@ -87,3 +87,12 @@ test('trim follows a custom grey body', () => {
     expect(svg).toContain(mix('#333333', -0.5));
     expect(svg).not.toContain(grey(mix(robot('Fox').color, -0.5)));
 });
+
+test('every detail switch changes every mascot', () => {
+    for (const r of ROBOTS) {
+        const on = mascotSvg(r, base(r.name), { size: 64, id: 'a' });
+        for (const key of ['screws', 'dots', 'light', 'shadow', 'glow'] as const) {
+            expect(mascotSvg(r, { ...base(r.name), [key]: false }, { size: 64, id: 'a' }), `${r.name} ${key}`).not.toBe(on);
+        }
+    }
+});

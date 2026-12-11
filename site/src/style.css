@@ -82,8 +82,6 @@ h3:first-child { margin-top: 4px; }
 .chips.even { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
 .chips.even .chip span { padding: 0; }
 .chips.even .text { width: auto; grid-column: span 2; }
-.chip.absent span { border-style: dashed; opacity: 0.55; }
-.note { grid-column: 2; margin-top: -4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .chip:has(:focus-visible) span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 input[type='color'] {
