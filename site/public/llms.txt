@@ -1,0 +1,35 @@
+# Robo Mascots
+
+> 32 free, MIT-licensed robot mascots (22 robots and 10 robot animals) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that returns the same mascot for the same name every time.
+
+## What it does
+
+- Customizer: change a mascot's body colour, eye style and eye colour, toggle details (screws, speaker, light strip, shadow, eye glow), add a backdrop and padding, and add motion (blink, bob, look around).
+- Downloads: SVG, PNG, WebP, GIF and ICO, at 16 to 2048 px. One file downloads directly; several formats or sizes download as a zip. Motion is saved in SVG and GIF.
+- Privacy and cost: free, no account, and files are generated in the browser. Nothing is uploaded.
+- Licence: MIT. Commercial use is allowed.
+
+## Mascots
+
+- Robots: Bell, Dome, Leaf, Star, Drop, Hex, Shield, Bloom, Capsule, Telly, Cog, Cloud, Arc, Crate, Cam, Bean, Comet, Arch, Block, Reel, Pebble, Kettle
+- Animals: Cat, Dog, Rabbit, Hamster, Fox, Bear, Owl, Panda, Lion, Peacock
+
+## Use in code
+
+```sh
+npm install github:QAInsights/robo-mascots
+```
+
+```ts
+import { robotFor, robotSvg } from 'robo-mascots';
+
+robotFor('Ada').name;            // the same mascot for 'Ada' every time
+robotSvg('Ada', { size: 64 });   // SVG markup for that mascot
+```
+
+## Links
+
+- [Customizer](https://robots.dosa.dev/): pick, customize and download mascots
+- [Source and README](https://github.com/QAInsights/robo-mascots): package API, mascot list and colours
+- [SVG files](https://github.com/QAInsights/robo-mascots/tree/main/svg): one file per mascot
+- [Licence](https://github.com/QAInsights/robo-mascots/blob/main/LICENSE): MIT
