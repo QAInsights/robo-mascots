@@ -77,6 +77,13 @@ h3:first-child { margin-top: 4px; }
 .chip span i:last-of-type { margin-right: 2px; }
 .chip:hover span { color: var(--text); }
 .chip:has(:checked) span { background: var(--text); border-color: var(--text); color: #111214; font-weight: 500; }
+.rows .chip { flex: 1 1 auto; }
+.rows .chip span { justify-content: center; }
+.chips.even { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.chips.even .chip span { padding: 0; }
+.chips.even .text { width: auto; grid-column: span 2; }
+.chip.absent span { border-style: dashed; opacity: 0.55; }
+.note { grid-column: 2; margin-top: -4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .chip:has(:focus-visible) span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 input[type='color'] {
@@ -102,7 +109,7 @@ input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
 .actual span { display: grid; margin-top: 6px; }
 .preview .link { position: absolute; left: 22px; bottom: 20px; }
 
-.controls { overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 6px; display: grid; gap: 18px; align-content: start; scrollbar-width: thin; }
+.controls { overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 6px; scrollbar-gutter: stable; display: grid; gap: 18px; align-content: start; scrollbar-width: thin; }
 .title { display: flex; align-items: baseline; gap: 10px; }
 .title h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
 .title span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13.5px; }
