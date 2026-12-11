@@ -1,8 +1,9 @@
 import '@fontsource-variable/onest';
 import './style.css';
 import { ROBOTS, robotFor, type Robot } from '../../src/index.ts';
+import { EMOJIS } from './emoji.ts';
 import { buildFiles, canEncodeWebp, exportSvg, fileCount, save, type Format, type Job } from './export.ts';
-import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
+import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EmojiSpot, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
@@ -14,7 +15,9 @@ const field = (name: string) => form.elements.namedItem(name) as HTMLInputElemen
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
-const edits = new Map<string, { color?: string; eyes?: EyeKind }>();
+
+type Edit = { color?: string; eyes?: EyeKind; emoji?: string; emojiAt?: EmojiSpot; emojiSize?: number };
+const edits = new Map<string, Edit>();
 let selected: Robot = ROBOTS.find((robot) => robot.name === 'Hex') ?? ROBOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
@@ -48,6 +51,7 @@ function lookFor(robot: Robot): Look {
         backdrop: backdrop === 'none' ? null : backdrop === 'custom' ? field('backdropColor').value : backdrop,
         shape: picked('shape') as Shape,
         padding: Number(field('padding').value) / 100,
+        emoji: edit?.emoji ? { char: edit.emoji, at: edit.emojiAt ?? 'tr', size: edit.emojiSize ?? 44 } : undefined,
     };
 }
 
@@ -104,6 +108,14 @@ function renderEditor() {
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
         `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
     ).join('');
+
+    const emoji = look.emoji;
+    $('emojis').innerHTML = [{ char: '', name: 'None', art: '' }, ...EMOJIS].map(({ char, name, art }) =>
+        `<label class="emoji" title="${name}"><input type="radio" name="emoji" value="${char}"${char === (emoji?.char ?? '') ? ' checked' : ''}>${art ? `<svg viewBox="0 0 36 36" aria-hidden="true">${art}</svg><span class="sr">${name}</span>` : '<span>None</span>'}</label>`,
+    ).join('');
+    form.querySelectorAll<HTMLElement>('[data-when="emoji"]').forEach((node) => { node.hidden = !emoji; });
+    form.querySelectorAll<HTMLInputElement>('input[name="emojiAt"]').forEach((radio) => { radio.checked = radio.value === (emoji?.at ?? 'tr'); });
+    field('emojiSize').value = String(emoji?.size ?? 44);
 }
 
 function renderDownload() {
@@ -164,7 +176,7 @@ function select(robot: Robot) {
     renderAll();
 }
 
-function edit(change: { color?: string; eyes?: EyeKind }) {
+function edit(change: Edit) {
     edits.set(selected.name, { ...edits.get(selected.name), ...change });
 }
 
@@ -174,6 +186,9 @@ form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind });
+    else if (input.name === 'emoji') edit({ emoji: input.value || undefined });
+    else if (input.name === 'emojiAt') edit({ emojiAt: input.value as EmojiSpot });
+    else if (input.name === 'emojiSize') edit({ emojiSize: Number(input.value) });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
     else if (input.name === 'palette' || input.name === 'oneColor') edits.forEach((value) => delete value.color);
 
@@ -192,7 +207,7 @@ form.addEventListener('input', (event) => {
     } else {
         renderEditor();
         // The radio that fired was replaced; keep focus in its group so arrow keys keep working.
-        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor') {
+        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor' || input.name === 'emoji') {
             form.querySelector<HTMLInputElement>(`input[name="${input.name}"]:checked`)?.focus();
         }
     }
