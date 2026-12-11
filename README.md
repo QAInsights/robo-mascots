@@ -83,7 +83,7 @@ MIT
 
 ## Customizer site
 
-`site/` is a static page for recolouring the mascots, changing eyes, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes).
+Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes).
 
 ```sh
 cd site
@@ -92,4 +92,4 @@ bun run dev      # local preview
 bun run build    # static output in site/dist
 ```
 
-Pushes to `main` deploy `site/dist` to GitHub Pages once Pages is set to "GitHub Actions" in the repository settings.
+Pushes to `main` deploy `site/dist` to GitHub Pages. In the repository's Pages settings, Source is "GitHub Actions" and the custom domain is `robots.dosa.dev`; DNS is a `robots` CNAME record pointing to `qainsights.github.io`.
