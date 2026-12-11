@@ -1,9 +1,9 @@
 import '@fontsource-variable/onest';
 import './style.css';
 import { ROBOTS, robotFor, type Robot } from '../../src/index.ts';
-import { EMOJIS } from './emoji.ts';
+import { EMOJI_MASCOTS, type Mascot } from './emoji.ts';
 import { buildFiles, canEncodeWebp, exportSvg, fileCount, save, type Format, type Job } from './export.ts';
-import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EmojiSpot, type EyeKind, type Look, type Shape } from './render.ts';
+import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
@@ -16,9 +16,10 @@ const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
 
-type Edit = { color?: string; eyes?: EyeKind; emoji?: string; emojiAt?: EmojiSpot; emojiSize?: number };
+type Edit = { color?: string; eyes?: EyeKind };
 const edits = new Map<string, Edit>();
-let selected: Robot = ROBOTS.find((robot) => robot.name === 'Hex') ?? ROBOTS[0]!;
+const MASCOTS: readonly Mascot[] = [...ROBOTS, ...EMOJI_MASCOTS];
+let selected: Mascot = ROBOTS.find((robot) => robot.name === 'Hex') ?? ROBOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
@@ -32,7 +33,7 @@ function paletteColor(robot: Robot): string {
     return robot.color;
 }
 
-function lookFor(robot: Robot): Look {
+function lookFor(robot: Mascot): Look {
     const edit = edits.get(robot.name);
     const backdrop = picked('backdrop');
     return {
@@ -51,7 +52,6 @@ function lookFor(robot: Robot): Look {
         backdrop: backdrop === 'none' ? null : backdrop === 'custom' ? field('backdropColor').value : backdrop,
         shape: picked('shape') as Shape,
         padding: Number(field('padding').value) / 100,
-        emoji: edit?.emoji ? { char: edit.emoji, at: edit.emojiAt ?? 'tr', size: edit.emojiSize ?? 44 } : undefined,
     };
 }
 
@@ -62,7 +62,7 @@ function sizes(): number[] {
 }
 
 const formats = () => checked('format') as Format[];
-const still = (robot: Robot, size: number) => mascotSvg(robot, lookFor(robot), { size, id: `m${serial++}` });
+const still = (robot: Mascot, size: number) => mascotSvg(robot, lookFor(robot), { size, id: `m${serial++}` });
 
 function swatches(host: HTMLElement, group: string, colors: readonly string[], current: string, custom: HTMLInputElement) {
     const match = colors.find((color) => color.toLowerCase() === current.toLowerCase());
@@ -82,15 +82,16 @@ function eyeIcon(kind: EyeKind): string {
 }
 
 function renderGallery() {
-    const tile = (robot: Robot) =>
+    const tile = (robot: Mascot) =>
         `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}">${still(robot, 104)}<span>${robot.name}</span></button>`;
     $('robots').innerHTML = ROBOTS.filter((robot) => !ANIMALS.has(robot.name)).map(tile).join('');
     $('animals').innerHTML = ROBOTS.filter((robot) => ANIMALS.has(robot.name)).map(tile).join('');
+    $('emoji').innerHTML = EMOJI_MASCOTS.map(tile).join('');
 }
 
 function renderPreview() {
     const look = lookFor(selected);
-    const moving = hasMotion(look);
+    const moving = hasMotion(look, selected);
     $('stage').innerHTML = mascotSvg(selected, look, { size: 232, id: `m${serial++}`, animate: !paused });
     $('stage').classList.toggle('checker', !look.backdrop);
     for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(selected, size);
@@ -101,21 +102,14 @@ function renderPreview() {
 function renderEditor() {
     const look = lookFor(selected);
     $('mascot-name').textContent = selected.name;
-    $('mascot-hex').textContent = look.color.toUpperCase();
+    $('mascot-hex').textContent = selected.art ? '' : look.color.toUpperCase();
     $('reset').hidden = !edits.has(selected.name);
     swatches($('colors'), 'color', [paletteColor(selected), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
         `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
     ).join('');
-
-    const emoji = look.emoji;
-    $('emojis').innerHTML = [{ char: '', name: 'None', art: '' }, ...EMOJIS].map(({ char, name, art }) =>
-        `<label class="emoji" title="${name}"><input type="radio" name="emoji" value="${char}"${char === (emoji?.char ?? '') ? ' checked' : ''}>${art ? `<svg viewBox="0 0 36 36" aria-hidden="true">${art}</svg><span class="sr">${name}</span>` : '<span>None</span>'}</label>`,
-    ).join('');
-    form.querySelectorAll<HTMLElement>('[data-when="emoji"]').forEach((node) => { node.hidden = !emoji; });
-    form.querySelectorAll<HTMLInputElement>('input[name="emojiAt"]').forEach((radio) => { radio.checked = radio.value === (emoji?.at ?? 'tr'); });
-    field('emojiSize').value = String(emoji?.size ?? 44);
+    form.querySelectorAll<HTMLElement>('[data-when="robot"]').forEach((node) => { node.hidden = !!selected.art; });
 }
 
 function renderDownload() {
@@ -124,7 +118,7 @@ function renderDownload() {
     const chosenSizes = sizes();
     const count = fileCount(chosen, chosenSizes);
     const needsSize = chosen.some((format) => format === 'png' || format === 'webp' || format === 'gif');
-    const moving = hasMotion(look);
+    const moving = hasMotion(look, selected);
 
     field('oneColor').hidden = picked('palette') !== 'one';
     field('backdropColor').hidden = picked('backdrop') !== 'custom';
@@ -148,7 +142,7 @@ function renderDownload() {
     $<HTMLButtonElement>('download').disabled = !ready;
     $('download').textContent = only ? `Download ${only}` : count ? `Download ${count} files` : 'Download';
     $<HTMLButtonElement>('download-all').disabled = !ready;
-    $('download-all').textContent = `Download all ${ROBOTS.length} with these settings`;
+    $('download-all').textContent = `Download all ${MASCOTS.length} with these settings`;
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
@@ -170,7 +164,7 @@ function renderAll() {
     renderDownload();
 }
 
-function select(robot: Robot) {
+function select(robot: Mascot) {
     selected = robot;
     paused = false;
     renderAll();
@@ -186,9 +180,6 @@ form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind });
-    else if (input.name === 'emoji') edit({ emoji: input.value || undefined });
-    else if (input.name === 'emojiAt') edit({ emojiAt: input.value as EmojiSpot });
-    else if (input.name === 'emojiSize') edit({ emojiSize: Number(input.value) });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
     else if (input.name === 'palette' || input.name === 'oneColor') edits.forEach((value) => delete value.color);
 
@@ -207,7 +198,7 @@ form.addEventListener('input', (event) => {
     } else {
         renderEditor();
         // The radio that fired was replaced; keep focus in its group so arrow keys keep working.
-        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor' || input.name === 'emoji') {
+        if (input.name === 'color' || input.name === 'eyes' || input.name === 'eyeColor') {
             form.querySelector<HTMLInputElement>(`input[name="${input.name}"]:checked`)?.focus();
         }
     }
@@ -217,7 +208,7 @@ form.addEventListener('input', (event) => {
 
 $('studio').addEventListener('click', (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLElement>('.tile');
-    const robot = tile && ROBOTS.find((candidate) => candidate.name === tile.dataset.name);
+    const robot = tile && MASCOTS.find((candidate) => candidate.name === tile.dataset.name);
     if (!robot) return;
     select(robot);
     form.querySelector<HTMLElement>(`.tile[data-name="${robot.name}"]`)?.focus();
@@ -245,7 +236,7 @@ $('name').addEventListener('input', () => {
     select(robot);
 });
 
-async function download(robots: readonly Robot[], zipName: string) {
+async function download(robots: readonly Mascot[], zipName: string) {
     if (busy) return;
     busy = true;
     const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy')];
@@ -268,7 +259,7 @@ async function download(robots: readonly Robot[], zipName: string) {
 }
 
 $('download').addEventListener('click', () => download([selected], slug(selected.name)));
-$('download-all').addEventListener('click', () => download(ROBOTS, 'robo-mascots'));
+$('download-all').addEventListener('click', () => download(MASCOTS, 'robo-mascots'));
 
 async function copy(button: HTMLElement, text: string, label: string) {
     try {

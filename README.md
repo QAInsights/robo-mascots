@@ -81,7 +81,7 @@ Made for the [Agentic Calendar](https://ai.dosa.dev/calendar/2027).
 
 MIT
 
-The emoji stickers on the site are [Twemoji](https://github.com/jdecked/twemoji) artwork, licensed CC-BY 4.0. A download that includes one needs that credit.
+The emoji mascots on the site are [Twemoji](https://github.com/jdecked/twemoji) artwork, licensed CC-BY 4.0. An emoji download needs that credit.
 
 ## Customizer site
 

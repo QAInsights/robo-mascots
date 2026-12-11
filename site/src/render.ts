@@ -1,5 +1,5 @@
 import { robotSvg, type Robot } from '../../src/index.ts';
-import { EMOJIS } from './emoji.ts';
+import type { Mascot } from './emoji.ts';
 import { withParts } from './parts.ts';
 
 export type EyeKind = Robot['eyes'];
@@ -7,9 +7,6 @@ export const EYE_KINDS: readonly EyeKind[] = ['pair', 'single', 'round', 'tall',
 export const DEFAULT_EYE_COLOR = '#32BFFF';
 
 export type Shape = 'square' | 'rounded' | 'circle';
-
-export const EMOJI_SPOTS = { tl: [42, 44], tr: [158, 44], bl: [42, 158], br: [158, 158] } as const;
-export type EmojiSpot = keyof typeof EMOJI_SPOTS;
 
 export type Look = {
     color: string;
@@ -29,8 +26,6 @@ export type Look = {
     shape: Shape;
     /** Fraction of the mascot's width added on every side, 0 to 0.25. */
     padding: number;
-    /** One emoji from `EMOJIS` drawn over the mascot as a sticker. */
-    emoji?: { char: string; at: EmojiSpot; size: number };
 };
 
 export type RenderOptions = {
@@ -47,7 +42,8 @@ const BOB = 6;
 
 export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const isHex = (value: string) => /^#[0-9a-f]{6}$/i.test(value);
-export const hasMotion = (look: Look) => look.blink || look.bob || look.look;
+/** An emoji has no eyes, so only the bob moves it. */
+export const hasMotion = (look: Look, mascot?: Mascot) => look.bob || (!mascot?.art && (look.blink || look.look));
 
 export function mix(hex: string, t: number): string {
     const n = Number.parseInt(hex.slice(1), 16);
@@ -128,17 +124,20 @@ function motionCss(id: string, look: Look, robot: Robot): string {
     return `<style>@media (prefers-reduced-motion:no-preference){${rules.join('')}}</style>`;
 }
 
-function sticker({ char, at, size }: NonNullable<Look['emoji']>): string {
-    const art = EMOJIS.find((emoji) => emoji.char === char)?.art;
-    if (!art) return '';
-    const [x, y] = EMOJI_SPOTS[at];
-    return `<svg x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" viewBox="0 0 36 36">${art}</svg>`;
+/** Same outer shape as `robotSvg` output, so backdrop, padding and bob apply to it unchanged. */
+function emojiSvg(art: string, { size, title }: RenderOptions): string {
+    const label = title ? ` role="img"><title>${title}</title>` : ' aria-hidden="true">';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"${label}
+        <defs></defs>
+        <g class="rb-body"><svg x="22" y="22" width="156" height="156" viewBox="0 0 36 36">${art}</svg></g>
+</svg>`;
 }
 
-export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string {
+export function mascotSvg(robot: Mascot, look: Look, opts: RenderOptions): string {
     const { id } = opts;
     const [, vy, , vh] = robot.visor;
-    let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
+    if (robot.art) look = { ...look, blink: false, look: false };
+    let svg = robot.art ? emojiSvg(robot.art, opts) : robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
 
     const dropped = [look.shadow ? '' : `filter="url(#${id}-shadow)"`, look.glow ? '' : `filter="url(#${id}-glow)"`].filter(Boolean);
     if (dropped.length) {
@@ -164,15 +163,10 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     }
 
     const moving = hasMotion(look) && (opts.animate || opts.frame !== undefined);
-    if (moving) {
+    if (moving && !robot.art) {
         svg = svg
             .replace('<g class="rb-eyes">', '<g class="rb-bob"><g class="rb-look"><g class="rb-eyes">')
             .replace(/<\/svg>\s*$/, '</g></g></svg>');
-    }
-    const art = look.emoji && sticker(look.emoji);
-    if (art) {
-        const lift = opts.frame === undefined ? '' : ` transform="translate(0 ${pose(look, robot, opts.frame).y.toFixed(2)})"`;
-        svg = svg.replace(/<\/svg>\s*$/, `<g class="rb-bob rb-sticker"${lift}>${art}</g></svg>`);
     }
     if (!moving) return svg;
 

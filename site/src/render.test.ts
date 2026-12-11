@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { ROBOTS } from '../../src/index.ts';
-import { DEFAULT_EYE_COLOR, grey, mascotSvg, mix, pose, type Look } from './render.ts';
+import { EMOJI_MASCOTS } from './emoji.ts';
+import { DEFAULT_EYE_COLOR, grey, hasMotion, mascotSvg, mix, pose, type Look } from './render.ts';
 
 const robot = (name: string) => ROBOTS.find((r) => r.name === name)!;
 const base = (name: string): Look => ({
@@ -97,12 +98,22 @@ test('every detail switch changes every mascot', () => {
     }
 });
 
-test('an emoji sticker is drawn once, moves with the bob, and ignores unknown emoji', () => {
-    const look: Look = { ...base('Hex'), bob: true, emoji: { char: '🚀', at: 'tl', size: 40 } };
-    const plain = mascotSvg(robot('Hex'), { ...look, bob: false }, { size: 64, id: 'a' });
-    expect(count(plain, 'viewBox="0 0 36 36"')).toBe(1);
-    expect(mascotSvg(robot('Hex'), { ...look, emoji: { char: '<b>', at: 'tl', size: 40 } }, { size: 64, id: 'a' })).not.toContain('rb-sticker');
-    expect(mascotSvg(robot('Hex'), look, { size: 64, id: 'a', animate: true })).toContain('<g class="rb-bob rb-sticker"><svg x="22" y="24" width="40" height="40"');
-    expect(mascotSvg(robot('Hex'), look, { size: 64, id: 'a', frame: 0.5 })).toContain('<g class="rb-bob rb-sticker" transform="translate(0 -6.00)">');
-    for (const svg of [plain, mascotSvg(robot('Hex'), look, { size: 64, id: 'a', frame: 0.5 })]) expect(count(svg, '<g')).toBe(count(svg, '</g>'));
+test('an emoji mascot takes backdrop, padding and bob, and ignores blink and look', () => {
+    const rocket = EMOJI_MASCOTS.find((m) => m.name === 'Rocket')!;
+    const look: Look = { ...base('Hex'), blink: true, look: true };
+    expect(hasMotion(look, rocket)).toBe(false);
+    expect(mascotSvg(rocket, look, { size: 64, id: 'a', animate: true })).not.toContain('<style>');
+    const moving = mascotSvg(rocket, { ...look, bob: true, backdrop: '#101010', padding: 0.1 }, { size: 64, id: 'a', animate: true });
+    expect(moving).toContain('viewBox="-20 -20 240 240"');
+    expect(moving).toContain('fill="#101010"');
+    expect(moving).toContain('@keyframes a-bob');
+    expect(moving).not.toContain('a-blink');
+    const frame = mascotSvg(rocket, { ...look, bob: true }, { size: 64, id: 'a', frame: 0.5 });
+    expect(frame).toContain('<g class="rb-body" transform="translate(0 -6.00)">');
+    for (const svg of [moving, frame]) expect(count(svg, '<g')).toBe(count(svg, '</g>'));
+});
+
+test('emoji mascots do not share a name with a robot', () => {
+    const names = [...ROBOTS, ...EMOJI_MASCOTS].map((m) => m.name.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
 });
