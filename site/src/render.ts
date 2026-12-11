@@ -1,4 +1,5 @@
 import { robotSvg, type Robot } from '../../src/index.ts';
+import { withParts } from './parts.ts';
 
 export type EyeKind = Robot['eyes'];
 export const EYE_KINDS: readonly EyeKind[] = ['pair', 'single', 'round', 'tall', 'dots', 'line', 'happy', 'wink', 'sleepy'];
@@ -68,7 +69,8 @@ function retint(markup: string | undefined, from: string, to: string): string | 
 const isGrey = (hex: string) => hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7);
 const greyAll = (markup: string | undefined) => markup?.replace(/#[0-9a-f]{6}\b/gi, grey);
 
-function styled(robot: Robot, look: Look): Robot {
+function styled(base: Robot, look: Look): Robot {
+    const robot = withParts(base);
     const recolor = look.color.toLowerCase() !== robot.color.toLowerCase();
     // A grey body means a monochrome mascot: ears, manes and tails lose their own colours too.
     const mono = recolor && isGrey(look.color.toLowerCase());
