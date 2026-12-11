@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#111214">
+    <title>Robo Mascots: free robot mascots in SVG, PNG, WebP, GIF and ICO</title>
+    <meta name="description" content="32 robot mascots. Change the colour, eyes and motion, then download as SVG, PNG, WebP, GIF or ICO.">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <header class="site">
+        <a class="brand" href="./">Robo Mascots</a>
+        <nav aria-label="Site">
+            <a href="#code">Use in code</a>
+            <a href="https://github.com/QAInsights/robo-mascots">GitHub</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="top">
+            <div>
+                <h1><span id="count">32</span> robot mascots, free to use.</h1>
+                <p>Change the colour, eyes and motion, then download as SVG, PNG, WebP, GIF or ICO.</p>
+            </div>
+            <div class="namebox">
+                <label for="name">Which robot is yours?</label>
+                <input id="name" class="text" type="text" autocomplete="off" spellcheck="false" placeholder="Type a name">
+                <p><output id="name-result" for="name"></output></p>
+            </div>
+        </div>
+
+        <form id="studio" class="cols">
+            <section class="gallery" aria-labelledby="gallery-title">
+                <div class="bar">
+                    <h2 id="gallery-title">Mascots</h2>
+                    <fieldset class="chips" aria-label="Colours for all mascots">
+                        <label class="chip"><input type="radio" name="palette" value="original" checked><span><i style="background:#17AFA6"></i><i style="background:#FF8A1C"></i><i style="background:#8C7BF2"></i>Original</span></label>
+                        <label class="chip"><input type="radio" name="palette" value="soft"><span><i style="background:#8bd7d2"></i><i style="background:#ffc48d"></i><i style="background:#c5bdf8"></i>Soft</span></label>
+                        <label class="chip"><input type="radio" name="palette" value="mono"><span><i style="background:#5a5a5a"></i><i style="background:#9a9a9a"></i><i style="background:#d6d6d6"></i>Mono</span></label>
+                        <label class="chip"><input type="radio" name="palette" value="one"><span>One colour</span></label>
+                        <input type="color" name="oneColor" value="#17afa6" aria-label="Colour for all mascots" hidden>
+                    </fieldset>
+                </div>
+                <div class="shelf">
+                    <h3>Robots</h3>
+                    <div class="grid" id="robots"></div>
+                    <h3>Animals</h3>
+                    <div class="grid" id="animals"></div>
+                </div>
+            </section>
+
+            <aside class="editor" aria-labelledby="mascot-name">
+                <div class="preview">
+                    <div id="stage" class="stage"></div>
+                    <div class="actual" aria-hidden="true">
+                        <span id="s64"></span>64
+                        <span id="s32"></span>32
+                        <span id="s16"></span>16
+                    </div>
+                    <button type="button" id="pause" class="link" hidden>Pause</button>
+                </div>
+
+                <div class="controls">
+                    <div class="title">
+                        <h2 id="mascot-name"></h2>
+                        <span id="mascot-hex"></span>
+                        <button type="button" id="reset" class="link">Reset</button>
+                    </div>
+
+                    <div class="rows">
+                        <span id="l-color">Colour</span>
+                        <div class="swatches" role="radiogroup" aria-labelledby="l-color">
+                            <span id="colors" class="swatch-list"></span>
+                            <input type="color" id="color-custom" aria-label="Custom colour">
+                        </div>
+                        <span id="l-eyes">Eyes</span>
+                        <div class="eyes" id="eyes" role="radiogroup" aria-labelledby="l-eyes"></div>
+                    </div>
+
+                    <fieldset class="rows">
+                        <legend>All mascots</legend>
+                        <span id="l-eyecolor">Eye colour</span>
+                        <div class="swatches" role="radiogroup" aria-labelledby="l-eyecolor">
+                            <span id="eye-colors" class="swatch-list"></span>
+                            <input type="color" id="eye-custom" aria-label="Custom eye colour">
+                        </div>
+                        <span>Details</span>
+                        <div class="chips">
+                            <label class="chip"><input type="checkbox" name="screws" checked><span>Screws</span></label>
+                            <label class="chip"><input type="checkbox" name="dots" checked><span>Speaker</span></label>
+                            <label class="chip"><input type="checkbox" name="light" checked><span>Light strip</span></label>
+                            <label class="chip"><input type="checkbox" name="shadow" checked><span>Shadow</span></label>
+                            <label class="chip"><input type="checkbox" name="glow" checked><span>Eye glow</span></label>
+                        </div>
+                        <span>Motion</span>
+                        <div class="chips">
+                            <label class="chip"><input type="checkbox" name="blink"><span>Blink</span></label>
+                            <label class="chip"><input type="checkbox" name="bob"><span>Bob</span></label>
+                            <label class="chip"><input type="checkbox" name="look"><span>Look around</span></label>
+                        </div>
+                        <label for="speed" data-when="motion">Loop</label>
+                        <div class="range" data-when="motion"><input id="speed" type="range" name="speed" min="1.2" max="4" step="0.2" value="2.4"><output id="speed-out" for="speed"></output></div>
+                        <span>Backdrop</span>
+                        <div class="chips">
+                            <label class="chip"><input type="radio" name="backdrop" value="none" checked><span>None</span></label>
+                            <label class="chip"><input type="radio" name="backdrop" value="#16171A"><span>Dark</span></label>
+                            <label class="chip"><input type="radio" name="backdrop" value="#F4F5F6"><span>Light</span></label>
+                            <label class="chip"><input type="radio" name="backdrop" value="custom"><span>Custom</span></label>
+                            <input type="color" name="backdropColor" value="#2f6be0" aria-label="Backdrop colour" hidden>
+                        </div>
+                        <span data-when="backdrop">Shape</span>
+                        <div class="chips" data-when="backdrop">
+                            <label class="chip"><input type="radio" name="shape" value="square" checked><span>Square</span></label>
+                            <label class="chip"><input type="radio" name="shape" value="rounded"><span>Rounded</span></label>
+                            <label class="chip"><input type="radio" name="shape" value="circle"><span>Circle</span></label>
+                        </div>
+                        <label for="padding">Padding</label>
+                        <div class="range"><input id="padding" type="range" name="padding" min="0" max="25" step="1" value="0"><output id="padding-out" for="padding"></output></div>
+                    </fieldset>
+
+                    <fieldset class="rows">
+                        <legend>Download</legend>
+                        <span>Formats</span>
+                        <div class="chips">
+                            <label class="chip"><input type="checkbox" name="format" value="svg" checked><span>SVG</span></label>
+                            <label class="chip"><input type="checkbox" name="format" value="png" checked><span>PNG</span></label>
+                            <label class="chip"><input type="checkbox" name="format" value="webp"><span>WebP</span></label>
+                            <label class="chip"><input type="checkbox" name="format" value="gif"><span>GIF</span></label>
+                            <label class="chip"><input type="checkbox" name="format" value="ico"><span>ICO</span></label>
+                        </div>
+                        <span>Sizes</span>
+                        <div class="chips">
+                            <label class="chip"><input type="checkbox" name="size" value="32"><span>32</span></label>
+                            <label class="chip"><input type="checkbox" name="size" value="64"><span>64</span></label>
+                            <label class="chip"><input type="checkbox" name="size" value="128"><span>128</span></label>
+                            <label class="chip"><input type="checkbox" name="size" value="256" checked><span>256</span></label>
+                            <label class="chip"><input type="checkbox" name="size" value="512" checked><span>512</span></label>
+                            <label class="chip"><input type="checkbox" name="size" value="1024"><span>1024</span></label>
+                            <input class="text small" type="number" name="customSize" min="16" max="2048" step="1" inputmode="numeric" placeholder="Other" aria-label="Another size in pixels">
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="download">
+                    <p id="hint" class="hint" hidden></p>
+                    <button type="button" id="download" class="primary"></button>
+                    <div class="sub">
+                        <button type="button" id="copy" class="link">Copy SVG</button>
+                        <button type="button" id="download-all" class="link"></button>
+                    </div>
+                    <p id="status" class="sr" role="status"></p>
+                </div>
+            </aside>
+        </form>
+
+        <section id="code" class="code" aria-labelledby="code-title">
+            <h2 id="code-title">Use in code</h2>
+            <p>The same name always returns the same robot, so it works as a default avatar.</p>
+            <div class="snippet">
+                <pre><code id="snippet"></code></pre>
+                <button type="button" id="copy-code" class="link">Copy</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site">
+        <span>MIT licence</span>
+        <a href="https://github.com/QAInsights/robo-mascots">Source on GitHub</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
