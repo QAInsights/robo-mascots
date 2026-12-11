@@ -107,13 +107,14 @@
                             <input type="color" id="eye-custom" aria-label="Custom eye colour">
                         </div>
                         <span>Details</span>
-                        <div class="chips">
+                        <div class="chips" aria-describedby="details-note">
                             <label class="chip"><input type="checkbox" name="screws" checked><span>Screws</span></label>
                             <label class="chip"><input type="checkbox" name="dots" checked><span>Speaker</span></label>
                             <label class="chip"><input type="checkbox" name="light" checked><span>Light strip</span></label>
                             <label class="chip"><input type="checkbox" name="shadow" checked><span>Shadow</span></label>
                             <label class="chip"><input type="checkbox" name="glow" checked><span>Eye glow</span></label>
                         </div>
+                        <p id="details-note" class="note" hidden></p>
                         <span>Motion</span>
                         <div class="chips">
                             <label class="chip"><input type="checkbox" name="blink"><span>Blink</span></label>
@@ -143,7 +144,7 @@
                     <fieldset class="rows">
                         <legend>Download</legend>
                         <span>Formats</span>
-                        <div class="chips">
+                        <div class="chips even" style="--cols: 5">
                             <label class="chip"><input type="checkbox" name="format" value="svg" checked><span>SVG</span></label>
                             <label class="chip"><input type="checkbox" name="format" value="png" checked><span>PNG</span></label>
                             <label class="chip"><input type="checkbox" name="format" value="webp"><span>WebP</span></label>
@@ -151,7 +152,7 @@
                             <label class="chip"><input type="checkbox" name="format" value="ico"><span>ICO</span></label>
                         </div>
                         <span>Sizes</span>
-                        <div class="chips">
+                        <div class="chips even" style="--cols: 4">
                             <label class="chip"><input type="checkbox" name="size" value="32"><span>32</span></label>
                             <label class="chip"><input type="checkbox" name="size" value="64"><span>64</span></label>
                             <label class="chip"><input type="checkbox" name="size" value="128"><span>128</span></label>

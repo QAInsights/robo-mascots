@@ -101,9 +101,28 @@ function renderEditor() {
     $('reset').hidden = !edits.has(selected.name);
     swatches($('colors'), 'color', [paletteColor(selected), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
+    renderDetails();
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
         `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
     ).join('');
+}
+
+const PARTS: readonly [field: string, label: string, has: (robot: Robot) => boolean][] = [
+    ['screws', 'screws', (robot) => !!robot.screws?.length],
+    ['dots', 'speaker', (robot) => !!robot.dots],
+    ['light', 'light strip', (robot) => !!(robot.pill || robot.slot || robot.bar)],
+];
+
+function renderDetails() {
+    const missing = PARTS.filter(([name, , has]) => field(name).closest('.chip')!.classList.toggle('absent', !has(selected)));
+    const labels = missing.map(([, label]) => label);
+    const list = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} or ${labels.at(-1)}` : labels[0];
+    const example = ROBOTS.find((robot) => missing.every(([, , has]) => has(robot)));
+    const note = $('details-note');
+    note.hidden = !missing.length;
+    note.textContent = missing.length
+        ? `${selected.name} has no ${list}. ${missing.length > 1 ? 'Those switches' : 'That switch'} still ${missing.length > 1 ? 'apply' : 'applies'} to mascots that do${example ? `, such as ${example.name}` : ''}.`
+        : '';
 }
 
 function renderDownload() {
