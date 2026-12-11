@@ -141,13 +141,13 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     const [, vy, , vh] = robot.visor;
     let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
 
+    const icon = ICONS.find((candidate) => candidate.name === look.icon);
+    if (icon) svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => iconFace(icon.art, robot.visor, id));
+
     const dropped = [look.shadow ? '' : `filter="url(#${id}-shadow)"`, look.glow ? '' : `filter="url(#${id}-glow)"`].filter(Boolean);
     if (dropped.length) {
         svg = svg.split('\n').filter((line) => !dropped.some((marker) => line.includes(marker))).join('\n');
     }
-
-    const icon = ICONS.find((candidate) => candidate.name === look.icon);
-    if (icon) svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => iconFace(icon.art, robot.visor, id));
 
     if (look.eyeColor.toLowerCase() !== DEFAULT_EYE_COLOR.toLowerCase()) {
         const c = look.eyeColor;

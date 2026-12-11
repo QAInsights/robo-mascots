@@ -106,6 +106,7 @@ test('an icon takes the place of the eyes on every mascot', () => {
         expect(svg, r.name).toContain('stroke="#FF5A4D"');
         expect(count(svg, '<g'), r.name).toBe(count(svg, '</g>'));
         expect(mascotSvg(r, { ...base(r.name), icon: 'no-such-icon' }, { size: 64, id: 'a' }), r.name).toBe(eyes);
+        expect(mascotSvg(r, { ...base(r.name), icon: 'rocket', glow: false }, { size: 64, id: 'a' }), r.name).not.toContain('filter="url(#a-glow)"');
         const frame = mascotSvg(r, { ...base(r.name), icon: 'rocket', blink: true }, { size: 64, id: 'a', frame: 0.48 });
         expect(frame, r.name).toContain('scale(1 0.100)');
     }
