@@ -81,3 +81,9 @@ test('a grey body greys the parts that have their own colour', () => {
         expect(svg.toLowerCase()).toContain(mix(grey(r.alt!), 0.18));
     }
 });
+
+test('trim follows a custom grey body', () => {
+    const svg = mascotSvg(robot('Fox'), { ...base('Fox'), color: '#333333' }, { size: 100, id: 'g' });
+    expect(svg).toContain(mix('#333333', -0.5));
+    expect(svg).not.toContain(grey(mix(robot('Fox').color, -0.5)));
+});

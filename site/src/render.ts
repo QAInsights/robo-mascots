@@ -78,7 +78,7 @@ function styled(robot: Robot, look: Look): Robot {
         eyes: look.eyes,
         alt: mono && robot.alt ? grey(robot.alt) : robot.alt,
         backDeco: mono ? greyAll(robot.backDeco) : robot.backDeco,
-        deco: mono ? greyAll(robot.deco) : recolor ? retint(robot.deco, robot.color, look.color) : robot.deco,
+        deco: mono ? greyAll(retint(robot.deco, robot.color, look.color)) : recolor ? retint(robot.deco, robot.color, look.color) : robot.deco,
         screws: look.screws ? robot.screws : undefined,
         dots: look.dots ? robot.dots : undefined,
         pill: look.light ? robot.pill : undefined,
