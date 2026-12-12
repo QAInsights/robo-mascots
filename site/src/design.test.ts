@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { MASCOTS } from '../../src/index.ts';
 import { applyLocks, designKey, parseDesign, RollHistory } from './design.ts';
 import type { Job } from './export.ts';
+import { mascotSvg } from './render.ts';
 
 const design = (index: number): Job => ({
     robot: MASCOTS[index]!,
@@ -48,6 +49,14 @@ test('editable links round-trip every mascot and every supported slider step', (
         expect(restored).toEqual(job);
         expect(restored?.robot).toBe(job.robot);
     });
+});
+
+test('a custom blue body stays blue after sharing with pink eyes', () => {
+    const job = design(0);
+    job.look.color = '#32bfff';
+    const copy = parseDesign(designKey(job))!;
+    const render = ({ robot, look }: Job) => mascotSvg(robot, look, { size: 64, id: 'test' });
+    expect(render(copy)).toBe(render(job));
 });
 
 test('invalid design data cannot set arbitrary colours, names or form values', () => {

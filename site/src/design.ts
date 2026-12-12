@@ -8,9 +8,9 @@ const flags = ['screws', 'dots', 'light', 'shadow', 'glow', 'blink', 'bob', 'loo
 
 export function designKey({ robot, look }: Job): string {
     return [
-        'v1', robot.name, look.color.slice(1).toUpperCase(), look.eyes, look.icon ?? '',
-        look.eyeColor.slice(1).toUpperCase(), flags.map((key) => Number(look[key])).join(''),
-        Math.round(look.speed * 5), look.backdrop?.slice(1).toUpperCase() ?? '', look.shape,
+        'v1', robot.name, look.color.slice(1), look.eyes, look.icon ?? '',
+        look.eyeColor.slice(1), flags.map((key) => Number(look[key])).join(''),
+        Math.round(look.speed * 5), look.backdrop?.slice(1) ?? '', look.shape,
         Math.round(look.padding * 100),
     ].join('.');
 }
