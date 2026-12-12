@@ -1,7 +1,7 @@
 import '@fontsource-variable/onest';
 import './style.css';
 import { ROBOTS, robotFor, type Robot } from '../../src/index.ts';
-import { buildFiles, canEncodeWebp, exportSvg, fileCount, save, type Format, type Job } from './export.ts';
+import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
@@ -21,6 +21,7 @@ let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
 let serial = 0;
+let faviconTicket = 0;
 
 function paletteColor(robot: Robot): string {
     const palette = picked('palette');
@@ -86,6 +87,20 @@ function renderGallery() {
     $('animals').innerHTML = ROBOTS.filter((robot) => ANIMALS.has(robot.name)).map(tile).join('');
 }
 
+async function renderFavicon() {
+    const ticket = ++faviconTicket;
+    try {
+        const url = await faviconUrl(selected, lookFor(selected));
+        if (ticket !== faviconTicket) return;
+        const [icon, ...duplicates] = [...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')];
+        if (!icon) return;
+        duplicates.forEach((duplicate) => duplicate.remove());
+        icon.type = 'image/png';
+        icon.href = url;
+        icon.removeAttribute('sizes');
+    } catch {}
+}
+
 function renderPreview() {
     const look = lookFor(selected);
     const moving = hasMotion(look);
@@ -94,6 +109,7 @@ function renderPreview() {
     for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(selected, size);
     $('pause').hidden = !moving;
     $('pause').textContent = paused ? 'Play' : 'Pause';
+    renderFavicon();
 }
 
 function renderEditor() {
