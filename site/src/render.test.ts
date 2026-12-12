@@ -90,6 +90,13 @@ test('wheel frames and CSS keyframes share one motion curve', () => {
     }
     expect(positions[45]).toBeGreaterThan(0);
     expect(positions[100]).toBe(0);
+    // The face travels with the rolling body in both render paths (eyes sit outside .rb-body).
+    for (const t of [0.3, 0.62]) {
+        const at = pose(look, robot('Hex'), t);
+        const framed = mascotSvg(robot('Hex'), look, { size: 200, id: 'w', frame: t });
+        expect(framed).toContain(`class="rb-bob" transform="translate(${at.x.toFixed(2)} 0.00)"`);
+    }
+    expect(animated).toContain(':is(.rb-body,.rb-bob){animation:w-drive');
     // Boots and Hover keep the ordinary vertical bob with no spin.
     for (const basePart of ['Boots', 'Hover'] as const) {
         const walking = mascotSvg(robot('Hex'), { ...look, parts: { ...defaultParts, base: basePart } }, { size: 200, id: 'w', animate: true });

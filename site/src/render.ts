@@ -130,7 +130,8 @@ function motionCss(id: string, look: Look, robot: Robot): string {
             const steps = [0, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 1];
             const move = steps.map((t) => `${t * 100}%{translate:${drive(t).toFixed(1)}px 0}`).join('');
             const turn = steps.map((t) => `${t * 100}%{rotate:${spin(drive(t)).toFixed(1)}deg}`).join('');
-            rules.push(`#${id} .rb-body{animation:${id}-drive ${loop} ease-in-out}`);
+            // The eyes live outside .rb-body in robotSvg, so .rb-bob must travel with it.
+            rules.push(`#${id} :is(.rb-body,.rb-bob){animation:${id}-drive ${loop} ease-in-out}`);
             rules.push(`@keyframes ${id}-drive{${move}}`);
             rules.push(`#${id} .rb-wheel{transform-box:fill-box;transform-origin:center;animation:${id}-spin ${loop} ease-in-out}`);
             rules.push(`@keyframes ${id}-spin{${turn}}`);
@@ -223,7 +224,7 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5) - (icon && robot.plushInk ? 5 : 0);
     return svg
         .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)
-        .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${at.glance.toFixed(2)} ${at.y.toFixed(2)})">`)
+        .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${(at.glance + at.x).toFixed(2)} ${at.y.toFixed(2)})">`)
         .replaceAll('<g class="rb-wheel">', `<g class="rb-wheel" transform="rotate(${at.spin.toFixed(2)})">`)
         .replace('<g class="rb-eyes">', `<g class="rb-eyes" transform="translate(0 ${eyeY}) scale(1 ${at.blink.toFixed(3)}) translate(0 ${-eyeY})">`);
 }
