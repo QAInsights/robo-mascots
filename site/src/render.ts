@@ -1,6 +1,7 @@
 import { robotSvg, type Robot } from '../../src/index.ts';
 import { ICONS } from './icons.ts';
 import { withParts } from './parts.ts';
+import { fullRobotArt, supportsParts, type RobotParts } from './full-robot.ts';
 
 export type EyeKind = Robot['eyes'];
 export const EYE_KINDS: readonly EyeKind[] = ['pair', 'single', 'round', 'tall', 'dots', 'line', 'happy', 'wink', 'sleepy'];
@@ -9,6 +10,7 @@ export const DEFAULT_EYE_COLOR = '#32BFFF';
 export type Shape = 'square' | 'rounded' | 'circle';
 
 export type Look = {
+    parts?: RobotParts;
     color: string;
     eyes: EyeKind;
     eyeColor: string;
@@ -96,14 +98,25 @@ function styled(base: Robot, look: Look): Robot {
 const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 const between = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 
+// Rolling without slipping: rotation in degrees equals distance over radius, in the same art units.
+const WHEEL_RADIUS = 17;
+const DRIVE_REACH = 42;
+const drive = (t: number) => DRIVE_REACH * (ease(between(t, 0.2, 0.45)) - ease(between(t, 0.55, 0.8)));
+const spin = (x: number) => x / WHEEL_RADIUS * 180 / Math.PI;
+export const rolling = (look: Look) => !!look.parts && look.parts.base === 'Wheels';
+
 /** Where each moving part is at position t (0 to 1) of the loop. */
 export function pose(look: Look, robot: Robot, t: number) {
     const reach = robot.visor[2] * 0.07;
     const glance = ease(between(t, 0.72, 0.84)) - ease(between(t, 0.18, 0.28)) + 2 * ease(between(t, 0.44, 0.56)) - 2 * ease(between(t, 0.72, 0.84));
+    const rolls = rolling(look) && look.bob;
+    const x = rolls ? drive(t) : 0;
     return {
-        y: look.bob ? -BOB * ease(1 - Math.abs(2 * t - 1)) : 0,
+        y: look.bob && !rolls ? -BOB * ease(1 - Math.abs(2 * t - 1)) : 0,
         blink: look.blink ? 1 - 0.9 * (1 - Math.min(1, Math.abs(t - 0.48) / 0.04)) : 1,
-        x: look.look ? reach * glance : 0,
+        glance: look.look ? reach * glance : 0,
+        x,
+        spin: rolls ? spin(x) : 0,
     };
 }
 
@@ -112,8 +125,20 @@ function motionCss(id: string, look: Look, robot: Robot): string {
     const loop = `${look.speed}s infinite`;
     const rules: string[] = [];
     if (look.bob) {
-        rules.push(`#${id} :is(.rb-body,.rb-bob){animation:${id}-bob ${loop} ease-in-out}`);
-        rules.push(`@keyframes ${id}-bob{50%{translate:0 -${BOB}px}}`);
+        if (rolling(look)) {
+            // One curve drives both rules, so wheel rotation and travel never slip apart.
+            const steps = [0, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 1];
+            const move = steps.map((t) => `${t * 100}%{translate:${drive(t).toFixed(1)}px 0}`).join('');
+            const turn = steps.map((t) => `${t * 100}%{rotate:${spin(drive(t)).toFixed(1)}deg}`).join('');
+            // The eyes live outside .rb-body in robotSvg, so .rb-bob must travel with it.
+            rules.push(`#${id} :is(.rb-body,.rb-bob){animation:${id}-drive ${loop} ease-in-out}`);
+            rules.push(`@keyframes ${id}-drive{${move}}`);
+            rules.push(`#${id} .rb-wheel{transform-box:fill-box;transform-origin:center;animation:${id}-spin ${loop} ease-in-out}`);
+            rules.push(`@keyframes ${id}-spin{${turn}}`);
+        } else {
+            rules.push(`#${id} :is(.rb-body,.rb-bob){animation:${id}-bob ${loop} ease-in-out}`);
+            rules.push(`@keyframes ${id}-bob{50%{translate:0 -${BOB}px}}`);
+        }
     }
     if (look.look) {
         rules.push(`#${id} .rb-look{animation:${id}-look ${loop} ease-in-out}`);
@@ -140,7 +165,11 @@ function iconFace(art: string, [vx, vy, vw, vh]: Robot['visor'], id: string, ink
 export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string {
     const { id } = opts;
     const [, vy, , vh] = robot.visor;
-    let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
+    const parts = supportsParts(robot.name) ? look.parts : undefined;
+    const head = styled(robot, look);
+    // These silhouettes already include fixed antennae, feet or side pods.
+    if (parts && head.inset && ['Telly', 'Capsule', 'Bell', 'Crate'].includes(head.name)) head.body = head.inset;
+    let svg = robotSvg(head, { size: opts.size, idPrefix: id, title: opts.title });
 
     const icon = ICONS.find((candidate) => candidate.name === look.icon);
     if (icon) {
@@ -174,6 +203,13 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
         svg = svg.replace('<g class="rb-body">', `<rect x="${-pad}" y="${-pad}" width="${side}" height="${side}" rx="${radius}" fill="${look.backdrop}"/>\n        <g class="rb-body">`);
     }
 
+    if (parts) {
+        const art = fullRobotArt(robot.name, parts, id, mix(look.color, -0.38), mix(look.color, 0.55), look.shadow);
+        // Fit the head, attachments and eyes together, leaving the backdrop at its original size.
+        svg = svg.replace('<g class="rb-body">', () =>
+            `<g transform="translate(44 25) scale(.56)"><g class="rb-body">${isGrey(look.color) ? greyAll(art) : art}`)
+            .replace(/<\/svg>\s*$/, '</g></svg>');
+    }
     if (!hasMotion(look) || (!opts.animate && opts.frame === undefined)) return svg;
 
     svg = svg
@@ -187,7 +223,8 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     const at = pose(look, robot, opts.frame);
     const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5) - (icon && robot.plushInk ? 5 : 0);
     return svg
-        .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(0 ${at.y.toFixed(2)})">`)
-        .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)
+        .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)
+        .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${(at.glance + at.x).toFixed(2)} ${at.y.toFixed(2)})">`)
+        .replaceAll('<g class="rb-wheel">', `<g class="rb-wheel" transform="rotate(${at.spin.toFixed(2)})">`)
         .replace('<g class="rb-eyes">', `<g class="rb-eyes" transform="translate(0 ${eyeY}) scale(1 ${at.blink.toFixed(3)}) translate(0 ${-eyeY})">`);
 }
