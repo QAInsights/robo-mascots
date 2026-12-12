@@ -90,33 +90,31 @@
                     <h2 id="mascot-name"></h2>
                     <span id="mascot-hex"></span>
                     <button type="button" id="reset" class="link">Reset</button>
+                    <button type="button" id="actions" class="tool" aria-haspopup="dialog">Actions <kbd>?</kbd></button>
                 </div>
 
                 <div class="controls">
-                    <div class="tools">
+                    <dialog id="commands" aria-labelledby="commands-title">
                         <div class="actions">
-                            <div id="history" class="actions" hidden>
-                                <button type="button" class="tool arrow" id="previous" aria-label="Previous random design" title="Previous random design">‹</button>
-                                <span id="position" aria-live="polite"></span>
-                                <button type="button" class="tool arrow" id="next" aria-label="Next random design" title="Next random design">›</button>
-                            </div>
-                            <button type="button" class="tool" id="roll">Roll again</button>
-                            <div class="actions save-actions">
-                                <button type="button" class="tool" id="save-design" title="Save to favourites on this device">Save</button>
-                                <button type="button" class="tool" id="share" title="Copy editable link">Share</button>
-                                <button type="button" class="tool" id="kit">Website icon kit</button>
-                            </div>
+                            <h2 id="commands-title">Actions</h2>
+                            <button type="button" id="close-actions" class="tool" autofocus>Close</button>
                         </div>
-                        <fieldset class="chips" aria-label="Keep on the next random roll">
-                            <span>Lock</span>
-                            <label class="chip"><input type="checkbox" name="lock" value="mascot"><span>Mascot</span></label>
-                            <label class="chip" title="Keep body, eye and backdrop colours"><input type="checkbox" name="lock" value="colours"><span>Colours</span></label>
-                            <label class="chip" title="Keep eyes or face icon"><input type="checkbox" name="lock" value="face"><span>Face</span></label>
-                            <button type="button" class="link" id="favourites" aria-haspopup="dialog">Favourites</button>
+                        <button type="button" id="roll" data-key="R">Random <span id="position"></span></button>
+                        <button type="button" id="previous" data-key="[">Previous random design</button>
+                        <button type="button" id="next" data-key="]">Next random design</button>
+                        <fieldset aria-label="Keep on the next random roll">
+                            <label><input type="checkbox" name="lock" data-key="M" value="mascot">Lock mascot</label>
+                            <label title="Keep body, eye and backdrop colours"><input type="checkbox" name="lock" data-key="C" value="colours">Lock colours</label>
+                            <label title="Keep eyes or face icon"><input type="checkbox" name="lock" data-key="F" value="face">Lock face</label>
                         </fieldset>
-                        <p id="notice" role="status" hidden></p>
-                        <input class="text" id="share-url" aria-label="Copy this editable link" readonly hidden>
-                    </div>
+                        <button type="button" id="save-design" data-key="S"><span id="save-label">Save favourite</span></button>
+                        <button type="button" id="share" data-key="L">Copy editable link</button>
+                        <button type="button" id="favourites" data-key="V" aria-haspopup="dialog"><span id="favourites-label"></span></button>
+                        <button type="button" id="kit" data-key="I">Download website icon kit</button>
+                        <label><input type="checkbox" id="shortcuts" checked>Keyboard shortcuts</label>
+                    </dialog>
+                    <p id="notice" role="status" hidden></p>
+                    <input class="text" id="share-url" aria-label="Copy this editable link" readonly hidden>
 
                     <div class="rows">
                         <span id="l-color">Colour</span>

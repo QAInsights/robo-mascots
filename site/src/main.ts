@@ -5,6 +5,7 @@ import { applyLocks, RollHistory } from './design.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
 import { initLibrary } from './library.ts';
+import { initShortcuts } from './shortcuts.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
@@ -216,11 +217,9 @@ function renderEditor() {
     $('reset').textContent = draft ? 'Back to gallery' : 'Reset';
     $('scope').textContent = draft ? 'This mascot' : 'All mascots';
     const { position, total, previous, next } = rolls.navigation(draft);
-    $('history').hidden = !total;
-    $('position').textContent = position ? `${position} / ${total}` : 'Recent';
+    $('position').textContent = position ? `${position} / ${total}` : '';
     $<HTMLButtonElement>('previous').disabled = !previous;
     $<HTMLButtonElement>('next').disabled = !next;
-    $('roll').textContent = total ? 'Roll again' : 'Random';
     swatches($('colors'), 'color', [paletteColor(robot), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
@@ -309,7 +308,7 @@ form.addEventListener('submit', (event) => event.preventDefault());
 
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
-    if (input.name === 'lock') return;
+    if (input.name === 'lock' || input.id === 'shortcuts') return;
     if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
     else if (input.name === 'icon') edit({ icon: input.value });
@@ -342,7 +341,10 @@ form.addEventListener('input', (event) => {
     renderDownload();
 });
 
-$('randomize').addEventListener('click', randomize);
+$('randomize').addEventListener('click', () => {
+    randomize();
+    if (matchMedia('(width < 980px)').matches) editor.scrollIntoView({ block: 'start' });
+});
 $('roll').addEventListener('click', randomize);
 for (const direction of ['previous', 'next'] as const) {
     $(direction).addEventListener('click', () => {
@@ -448,6 +450,7 @@ const library = initLibrary({
     download: (jobs) => void download(jobs, 'robo-favourites'),
 });
 $('count').textContent = String(MASCOTS.length);
+initShortcuts();
 renderSnippet();
 renderAll();
 library.openLink();

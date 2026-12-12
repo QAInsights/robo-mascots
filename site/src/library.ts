@@ -43,9 +43,9 @@ export function initLibrary(options: {
             linkedKey = null;
         }
         const saved = items.some((item) => designKey(item) === key);
-        button('save-design').textContent = saved ? 'Saved' : 'Save';
+        document.getElementById('save-label')!.textContent = saved ? 'Saved in favourites' : 'Save favourite';
         button('save-design').disabled = saved;
-        button('favourites').textContent = `Favourites (${items.length})`;
+        document.getElementById('favourites-label')!.textContent = `View favourites (${items.length})`;
         announce('');
         url.hidden = true;
     }
