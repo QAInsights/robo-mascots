@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="brother" data-robo-motion="off" role="img">
+        <title>Brother robot</title>
+        <defs>
+            <linearGradient id="robo-brother-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a8c5ed"/><stop offset="0.55" stop-color="#8FB4E8"/><stop offset="1" stop-color="#7290ba"/></linearGradient>
+            <linearGradient id="robo-brother-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-brother-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-brother-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-brother-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-brother-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-brother-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-brother-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8095b3"/><stop offset="1" stop-color="#526785"/></linearGradient>
+            <clipPath id="robo-brother-clip"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></clipPath>
+            <clipPath id="robo-brother-eyeclip"><rect x="71.6" y="100.8" width="22.4" height="22.4" rx="7.2"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-brother-shadow)"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+
+            <g fill="url(#robo-brother-body)" stroke="url(#robo-brother-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g fill="none" stroke="#617a9e" stroke-width="2.4" opacity="0.55" transform="translate(100 108) scale(0.88) translate(-100 -108)"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g fill="none" stroke="#c1d6f2" stroke-width="1.6" opacity="0.6" transform="translate(100 109.6) scale(0.88) translate(-100 -108)"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g clip-path="url(#robo-brother-clip)"><ellipse cx="70" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <path d="M46,96 C44,58 72,46 100,46 C128,46 156,58 154,96 Z" fill="#E7736B"/><path d="M120,90 L170,90 Q180,96 170,102 L120,100 Z" fill="#C85A53"/><g fill="#C85A53"><circle cx="100" cy="46" r="5"/></g>
+            <g class="rb-light"><circle cx="91" cy="146" r="2.6" fill="#4f6380"/><circle cx="100" cy="146" r="2.6" fill="#4f6380"/><circle cx="109" cy="146" r="2.6" fill="#4f6380"/></g>
+            <rect x="56" y="86" width="88" height="52" rx="24" fill="#647ea2"/>
+            <rect x="56" y="86" width="88" height="52" rx="24" fill="none" stroke="#b6cef0" stroke-width="1.4" opacity="0.7"/>
+            <rect x="62" y="92" width="76" height="40" rx="18" fill="url(#robo-brother-visor)"/>
+            <rect x="72.8" y="96" width="34.2" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-brother-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="71.6" y="100.8" width="22.4" height="22.4" rx="7.2"/></g><g stroke="#32BFFF"><path d="M108,118.08 Q116.8,105.75999999999999 125.6,118.08" fill="none" stroke-linecap="round" stroke-width="5.2"/></g></g>
+                <g fill="url(#robo-brother-eye)"><rect x="71.6" y="100.8" width="22.4" height="22.4" rx="7.2"/></g><g stroke="#D4F7FF"><path d="M108,118.08 Q116.8,105.75999999999999 125.6,118.08" fill="none" stroke-linecap="round" stroke-width="5.2"/></g>
+                <g clip-path="url(#robo-brother-eyeclip)"><rect x="62" y="92" width="76" height="40" fill="url(#robo-brother-dots)"/></g>
+            </g>
+    </svg>

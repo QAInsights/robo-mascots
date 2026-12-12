@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="sister" data-robo-motion="off" role="img">
+        <title>Sister robot</title>
+        <defs>
+            <linearGradient id="robo-sister-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ec928c"/><stop offset="0.55" stop-color="#E7736B"/><stop offset="1" stop-color="#b95c56"/></linearGradient>
+            <linearGradient id="robo-sister-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-sister-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-sister-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-sister-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-sister-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-sister-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-sister-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9f6b54"/><stop offset="1" stop-color="#713e26"/></linearGradient>
+            <clipPath id="robo-sister-clip"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-sister-shadow)"><rect x="36" y="96" width="20" height="64" rx="10"/><rect x="144" y="96" width="20" height="64" rx="10"/><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g fill="url(#robo-sister-alt)" stroke="url(#robo-sister-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="96" width="20" height="64" rx="10"/><rect x="144" y="96" width="20" height="64" rx="10"/></g>
+            <g fill="url(#robo-sister-body)" stroke="url(#robo-sister-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g fill="none" stroke="#9d4e49" stroke-width="2.4" opacity="0.55" transform="translate(100 108) scale(0.88) translate(-100 -108)"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g fill="none" stroke="#f2b2ae" stroke-width="1.6" opacity="0.6" transform="translate(100 109.6) scale(0.88) translate(-100 -108)"><rect x="52" y="60" width="96" height="100" rx="46"/><circle cx="45" cy="116" r="9"/><circle cx="155" cy="116" r="9"/></g>
+            <g clip-path="url(#robo-sister-clip)"><ellipse cx="70" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <path d="M48,102 C46,64 72,50 100,50 C128,50 154,64 152,102 C142,84 122,76 100,78 C78,76 58,84 48,102 Z" fill="#8A4B2E"/><g fill="#F0C95E"><circle cx="46" cy="162" r="6"/><circle cx="154" cy="162" r="6"/></g>
+            <g class="rb-light"><circle cx="91" cy="146" r="2.6" fill="#7f3f3b"/><circle cx="100" cy="146" r="2.6" fill="#7f3f3b"/><circle cx="109" cy="146" r="2.6" fill="#7f3f3b"/></g>
+            <rect x="56" y="86" width="88" height="52" rx="24" fill="#a2514b"/>
+            <rect x="56" y="86" width="88" height="52" rx="24" fill="none" stroke="#efa49f" stroke-width="1.4" opacity="0.7"/>
+            <rect x="62" y="92" width="76" height="40" rx="18" fill="url(#robo-sister-visor)"/>
+            <rect x="72.8" y="96" width="34.2" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-sister-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M72.80000000000001,117.36 Q82.4,103.92 92,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/><path d="M108,117.36 Q117.6,103.92 127.19999999999999,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/></g></g>
+                <g fill="url(#robo-sister-eye)"></g><g stroke="#D4F7FF"><path d="M72.80000000000001,117.36 Q82.4,103.92 92,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/><path d="M108,117.36 Q117.6,103.92 127.19999999999999,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/></g>
+
+            </g>
+    </svg>

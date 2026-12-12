@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { ROBOTS, robotFor, type Robot } from '../../src/index.ts';
+import { MASCOTS, PEOPLE, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
@@ -16,7 +16,7 @@ const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
-let selected: Robot = ROBOTS.find((robot) => robot.name === 'Hex') ?? ROBOTS[0]!;
+let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
@@ -85,6 +85,7 @@ function renderGallery() {
         `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}">${still(robot, 104)}<span>${robot.name}</span></button>`;
     $('robots').innerHTML = ROBOTS.filter((robot) => !ANIMALS.has(robot.name)).map(tile).join('');
     $('animals').innerHTML = ROBOTS.filter((robot) => ANIMALS.has(robot.name)).map(tile).join('');
+    $('people').innerHTML = PEOPLE.map(tile).join('');
 }
 
 async function renderFavicon() {
@@ -157,7 +158,7 @@ function renderDownload() {
     $<HTMLButtonElement>('download').disabled = !ready;
     $('download').textContent = only ? `Download ${only}` : count ? `Download ${count} files` : 'Download';
     $<HTMLButtonElement>('download-all').disabled = !ready;
-    $('download-all').textContent = `Download all ${ROBOTS.length} with these settings`;
+    $('download-all').textContent = `Download all ${MASCOTS.length} with these settings`;
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
@@ -224,7 +225,7 @@ form.addEventListener('input', (event) => {
 
 $('studio').addEventListener('click', (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLElement>('.tile');
-    const robot = tile && ROBOTS.find((candidate) => candidate.name === tile.dataset.name);
+    const robot = tile && MASCOTS.find((candidate) => candidate.name === tile.dataset.name);
     if (!robot) return;
     select(robot);
     form.querySelector<HTMLElement>(`.tile[data-name="${robot.name}"]`)?.focus();
@@ -275,7 +276,7 @@ async function download(robots: readonly Robot[], zipName: string) {
 }
 
 $('download').addEventListener('click', () => download([selected], slug(selected.name)));
-$('download-all').addEventListener('click', () => download(ROBOTS, 'robo-mascots'));
+$('download-all').addEventListener('click', () => download(MASCOTS, 'robo-mascots'));
 
 async function copy(button: HTMLElement, text: string, label: string) {
     try {
@@ -296,6 +297,6 @@ for (const input of [$<HTMLInputElement>('color-custom'), $<HTMLInputElement>('e
 }
 
 if (!canEncodeWebp()) form.querySelector<HTMLInputElement>('input[name="format"][value="webp"]')?.closest('label')?.remove();
-$('count').textContent = String(ROBOTS.length);
+$('count').textContent = String(MASCOTS.length);
 renderSnippet();
 renderAll();

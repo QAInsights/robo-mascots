@@ -22,6 +22,8 @@ export type Robot = {
 };
 export declare const ORIGINALS: readonly Robot[];
 export declare const ROBOTS: readonly Robot[];
+export declare const PEOPLE: readonly Robot[];
+export declare const MASCOTS: readonly Robot[];
 export declare function robotFor(name: string): Robot;
 type RobotSvgOptions = {
     size?: number;

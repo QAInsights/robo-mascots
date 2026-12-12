@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { ROBOTS } from '../../src/index.ts';
+import { MASCOTS } from '../../src/index.ts';
 import { DEFAULT_EYE_COLOR, grey, mascotSvg, mix, pose, type Look } from './render.ts';
 
-const robot = (name: string) => ROBOTS.find((r) => r.name === name)!;
+const robot = (name: string) => MASCOTS.find((r) => r.name === name)!;
 const base = (name: string): Look => ({
     color: robot(name).color, eyes: robot(name).eyes, eyeColor: DEFAULT_EYE_COLOR, icon: null,
     screws: true, dots: true, light: true, shadow: true, glow: true,
@@ -12,7 +12,7 @@ const count = (text: string, needle: string) => text.split(needle).length - 1;
 
 describe('mascotSvg', () => {
     test('keeps open and close tags balanced for every mascot and option', () => {
-        for (const r of ROBOTS) {
+        for (const r of MASCOTS) {
             const look: Look = { ...base(r.name), shadow: false, glow: false, eyeColor: '#FFB020', backdrop: '#101010', shape: 'circle', padding: 0.1, blink: true, bob: true, look: true };
             for (const svg of [mascotSvg(r, look, { size: 64, id: 'a', animate: true }), mascotSvg(r, look, { size: 64, id: 'a', frame: 0.48 })]) {
                 expect(count(svg, '<g')).toBe(count(svg, '</g>'));
@@ -89,7 +89,7 @@ test('trim follows a custom grey body', () => {
 });
 
 test('every detail switch changes every mascot', () => {
-    for (const r of ROBOTS) {
+    for (const r of MASCOTS) {
         const on = mascotSvg(r, base(r.name), { size: 64, id: 'a' });
         for (const key of ['screws', 'dots', 'light', 'shadow', 'glow'] as const) {
             expect(mascotSvg(r, { ...base(r.name), [key]: false }, { size: 64, id: 'a' }), `${r.name} ${key}`).not.toBe(on);
@@ -98,7 +98,7 @@ test('every detail switch changes every mascot', () => {
 });
 
 test('an icon takes the place of the eyes on every mascot', () => {
-    for (const r of ROBOTS) {
+    for (const r of MASCOTS) {
         const eyes = mascotSvg(r, base(r.name), { size: 64, id: 'a' });
         const svg = mascotSvg(r, { ...base(r.name), icon: 'rocket', eyeColor: '#FF5A4D' }, { size: 64, id: 'a' });
         expect(count(svg, 'class="rb-eyes"'), r.name).toBe(1);

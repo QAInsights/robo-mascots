@@ -36,6 +36,17 @@ const EXTRA: Record<string, Parts> = {
     Panda: { screws: [[56, 140], [144, 140]], dots: [100, 164], pill: [86, 72, 28, 5] },
     Lion: { screws: [[72, 146], [128, 146]], dots: [100, 156], pill: [88, 76, 24, 5] },
     Peacock: { screws: [[66, 144], [134, 144]], dots: [100, 164], pill: [90, 78, 20, 5] },
+    Man: { screws: [[45, 112], [155, 112]], dots: [100, 146], pill: [86, 68, 28, 5] },
+    Woman: { screws: [[45, 112], [155, 112]], dots: [100, 146], pill: [86, 68, 28, 5] },
+    Girl: { screws: [[45, 116], [155, 116]], dots: [100, 146], pill: [86, 76, 28, 5] },
+    Boy: { screws: [[45, 116], [155, 116]], dots: [100, 146], pill: [86, 76, 28, 5] },
+    Baby: { screws: [[45, 118], [155, 118]], dots: [100, 150], pill: [88, 78, 24, 5] },
+    Grandpa: { screws: [[45, 112], [155, 112]], dots: [100, 156], pill: [86, 68, 28, 5] },
+    Grandma: { screws: [[45, 112], [155, 112]], dots: [100, 146], pill: [86, 68, 28, 5] },
+    Uncle: { screws: [[45, 112], [155, 112]], dots: [100, 158], pill: [86, 68, 28, 5] },
+    Aunt: { screws: [[45, 112], [155, 112]], dots: [100, 146], pill: [86, 64, 28, 5] },
+    Sister: { screws: [[45, 116], [155, 116]], dots: [100, 146], pill: [86, 76, 28, 5] },
+    Brother: { screws: [[45, 116], [155, 116]], dots: [100, 146], pill: [86, 72, 28, 5] },
 };
 
 export const withParts = (robot: Robot): Robot => ({ ...EXTRA[robot.name], ...robot });

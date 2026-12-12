@@ -1,6 +1,6 @@
 # Robo Mascots
 
-32 mascots as SVG: 22 robots and 10 robot animals, each with its own shape, colour and face. Pass any name and you always get the same robot.
+43 mascots as SVG: 22 robots, 10 robot animals and 11 robot people, each with its own shape, colour and face. Names always pick the same robot or animal; people are chosen from the gallery.
 
 ![The 17 robots](docs/sheet.png)
 
@@ -19,10 +19,11 @@ pnpm add github:QAInsights/robo-mascots
 ## Usage
 
 ```ts
-import { robotFor, robotSvg } from 'robo-mascots';
+import { PEOPLE, robotFor, robotSvg } from 'robo-mascots';
 
 const robot = robotFor('OpenAI');
 const svg = robotSvg('OpenAI', { size: 48 });
+const grandma = robotSvg(PEOPLE.find((p) => p.name === 'Grandma')!);
 ```
 
 `robotFor(name).name` returns the same mascot for a given name every time.
@@ -38,7 +39,7 @@ const svg = robotSvg('OpenAI', { motion: 'hover' });
 
 The SVG files are also available directly in `svg/`, with one file per mascot and a full sheet at `svg/sheet.svg`.
 
-## The 32 mascots
+## The 43 mascots
 
 | Name | Colour | Face |
 | --- | --- | --- |
@@ -74,6 +75,17 @@ The SVG files are also available directly in `svg/`, with one file per mascot an
 | Reel | `#8A9A3B` | Pair |
 | Pebble | `#A08C7D` | Pair |
 | Kettle | `#FF7A59` | Line |
+| Man | `#E08A67` | Pair |
+| Woman | `#8DBE9E` | Round |
+| Girl | `#F0C95E` | Round |
+| Boy | `#A996D6` | Pair |
+| Baby | `#9ED4E8` | Happy |
+| Grandpa | `#7FA6C8` | Happy |
+| Grandma | `#C9A0C8` | Sleepy |
+| Uncle | `#D9A066` | Pair |
+| Aunt | `#6FC0BE` | Wink |
+| Sister | `#E7736B` | Happy |
+| Brother | `#8FB4E8` | Wink |
 
 Made for the [Agentic Calendar](https://ai.dosa.dev/calendar/2027).
 
