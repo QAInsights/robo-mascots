@@ -8,6 +8,7 @@ import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, s
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
 const EYE_COLORS = [DEFAULT_EYE_COLOR, '#FFFFFF', '#FFC940', '#5CF08A', '#FF6FA8', '#FF5A47'];
+type Shared = Omit<Look, 'color' | 'eyes' | 'icon'>;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>('studio');
@@ -26,64 +27,18 @@ window.addEventListener('resize', updateEditorTop);
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
-let random: { robot: Robot; look: Look } | null = null;
+let random: { robot: Robot; color: string; eyes: EyeKind; icon: string | null } | null = null;
+let saved: Shared | null = null;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
 let serial = 0;
 let faviconTicket = 0;
 
-function randomItem<T>(items: readonly T[]): T {
-    return items[Math.floor(Math.random() * items.length)]!;
-}
-
-function randomize() {
-    const alternatives = MASCOTS.filter((robot) => robot.name !== stageRobot().name);
-    const robot = randomItem(alternatives.length ? alternatives : MASCOTS);
-    const backdrop = randomItem([null, '#16171A', '#F4F5F6', 'custom'] as const);
-    random = {
-        robot,
-        look: {
-            color: randomItem(BODY_COLORS),
-            eyes: randomItem(EYE_KINDS),
-            icon: Math.random() < 1 / 3 ? randomItem(ICONS).name : null,
-            eyeColor: randomItem(EYE_COLORS),
-            screws: Math.random() < 0.5,
-            dots: Math.random() < 0.5,
-            light: Math.random() < 0.5,
-            shadow: Math.random() < 0.5,
-            glow: Math.random() < 0.5,
-            blink: Math.random() < 0.5,
-            bob: Math.random() < 0.5,
-            look: Math.random() < 0.5,
-            speed: (6 + Math.floor(Math.random() * 15)) / 5,
-            backdrop: backdrop === 'custom' ? randomItem(BODY_COLORS) : backdrop,
-            shape: randomItem<Shape>(['square', 'rounded', 'circle']),
-            padding: Math.floor(Math.random() * 26) / 100,
-        },
-    };
-    paused = false;
-    renderPreview();
-    renderEditor();
-    renderDownload();
-}
-
-function paletteColor(robot: Robot): string {
-    const palette = picked('palette');
-    if (palette === 'soft') return mix(robot.color, 0.45);
-    if (palette === 'mono') return grey(robot.color);
-    if (palette === 'one') return field('oneColor').value;
-    return robot.color;
-}
-
-function lookFor(robot: Robot): Look {
-    const edit = edits.get(robot.name);
+function readShared(): Shared {
     const backdrop = picked('backdrop');
     return {
-        color: edit?.color ?? paletteColor(robot),
-        eyes: edit?.eyes ?? robot.eyes,
         eyeColor,
-        icon: edit?.icon ?? null,
         screws: field('screws').checked,
         dots: field('dots').checked,
         light: field('light').checked,
@@ -99,8 +54,86 @@ function lookFor(robot: Robot): Look {
     };
 }
 
+function writeShared(shared: Shared) {
+    eyeColor = shared.eyeColor;
+    field('screws').checked = shared.screws;
+    field('dots').checked = shared.dots;
+    field('light').checked = shared.light;
+    field('shadow').checked = shared.shadow;
+    field('glow').checked = shared.glow;
+    field('blink').checked = shared.blink;
+    field('bob').checked = shared.bob;
+    field('look').checked = shared.look;
+    field('speed').value = shared.speed.toFixed(1);
+    const backdrop = shared.backdrop === null
+        ? 'none'
+        : shared.backdrop === '#16171A' || shared.backdrop === '#F4F5F6'
+            ? shared.backdrop
+            : 'custom';
+    form.querySelector<HTMLInputElement>(`input[name="backdrop"][value="${backdrop}"]`)!.checked = true;
+    if (backdrop === 'custom') field('backdropColor').value = shared.backdrop!;
+    form.querySelector<HTMLInputElement>(`input[name="shape"][value="${shared.shape}"]`)!.checked = true;
+    field('padding').value = String(Math.round(shared.padding * 100));
+}
+
+function randomItem<T>(items: readonly T[]): T {
+    return items[Math.floor(Math.random() * items.length)]!;
+}
+
+function randomize() {
+    const alternatives = MASCOTS.filter((robot) => robot.name !== stageRobot().name);
+    const robot = randomItem(alternatives.length ? alternatives : MASCOTS);
+    if (!saved) saved = readShared();
+    const backdrop = randomItem([null, '#16171A', '#F4F5F6', 'custom'] as const);
+    random = {
+        robot,
+        color: randomItem(BODY_COLORS),
+        eyes: randomItem(EYE_KINDS),
+        icon: Math.random() < 1 / 3 ? randomItem(ICONS).name : null,
+    };
+    writeShared({
+        eyeColor: randomItem(EYE_COLORS),
+        screws: Math.random() < 0.5,
+        dots: Math.random() < 0.5,
+        light: Math.random() < 0.5,
+        shadow: Math.random() < 0.5,
+        glow: Math.random() < 0.5,
+        blink: Math.random() < 0.5,
+        bob: Math.random() < 0.5,
+        look: Math.random() < 0.5,
+        speed: (6 + Math.floor(Math.random() * 15)) / 5,
+        backdrop: backdrop === 'custom' ? randomItem(BODY_COLORS) : backdrop,
+        shape: randomItem<Shape>(['square', 'rounded', 'circle']),
+        padding: Math.floor(Math.random() * 26) / 100,
+    });
+    paused = false;
+    renderEditor();
+    renderPreview();
+    renderDownload();
+}
+
+function paletteColor(robot: Robot): string {
+    const palette = picked('palette');
+    if (palette === 'soft') return mix(robot.color, 0.45);
+    if (palette === 'mono') return grey(robot.color);
+    if (palette === 'one') return field('oneColor').value;
+    return robot.color;
+}
+
+function lookFor(robot: Robot, shared: Shared = saved ?? readShared()): Look {
+    const edit = edits.get(robot.name);
+    return {
+        color: edit?.color ?? paletteColor(robot),
+        eyes: edit?.eyes ?? robot.eyes,
+        icon: edit?.icon ?? null,
+        ...shared,
+    };
+}
+
 const stageRobot = () => random?.robot ?? selected;
-const stageLook = () => random?.look ?? lookFor(selected);
+const stageLook = (): Look => random
+    ? { ...readShared(), color: random.color, eyes: random.eyes, icon: random.icon }
+    : lookFor(selected, readShared());
 
 function sizes(): number[] {
     const custom = field('customSize');
@@ -123,7 +156,7 @@ function swatches(host: HTMLElement, group: string, colors: readonly string[], c
 function eyeIcon(kind: EyeKind): string {
     const sample = { ...ROBOTS.find((robot) => robot.name === 'Crate')!, eyes: kind };
     const [x, y, w, h] = sample.visor;
-    const look = { ...lookFor(sample), color: '#3A3D47', eyes: kind, eyeColor, icon: null, backdrop: null, padding: 0 };
+    const look = { ...readShared(), color: '#3A3D47', eyes: kind, icon: null, backdrop: null, padding: 0 };
     return mascotSvg(sample, look, { size: 40, id: `m${serial++}` })
         .replace('viewBox="0 0 200 200"', `viewBox="${x - 8} ${y - 8} ${w + 16} ${h + 16}"`);
 }
@@ -163,11 +196,12 @@ function renderPreview() {
 }
 
 function renderEditor() {
-    const look = lookFor(selected);
-    $('mascot-name').textContent = stageRobot().name;
+    const robot = stageRobot();
+    const look = stageLook();
+    $('mascot-name').textContent = robot.name;
     $('mascot-hex').textContent = stageLook().color.toUpperCase();
     $('reset').hidden = !random && !edits.has(selected.name);
-    swatches($('colors'), 'color', [paletteColor(selected), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
+    swatches($('colors'), 'color', [paletteColor(robot), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
         `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes && !look.icon ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
@@ -188,9 +222,8 @@ function renderDownload() {
 
     field('oneColor').hidden = picked('palette') !== 'one';
     field('backdropColor').hidden = picked('backdrop') !== 'custom';
-    const controls = lookFor(selected);
-    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !hasMotion(controls); });
-    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !controls.backdrop; });
+    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !moving; });
+    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !look.backdrop; });
     $('speed-out').textContent = `${Number(field('speed').value).toFixed(1)} s`;
     $('padding-out').textContent = `${field('padding').value}%`;
 
@@ -231,8 +264,15 @@ function renderAll() {
     renderDownload();
 }
 
-function select(robot: Robot) {
+function leaveRandom() {
+    if (!random) return;
+    writeShared(saved!);
+    saved = null;
     random = null;
+}
+
+function select(robot: Robot) {
+    leaveRandom();
     selected = robot;
     paused = false;
     renderAll();
@@ -246,11 +286,18 @@ form.addEventListener('submit', (event) => event.preventDefault());
 
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
-    if (!['format', 'size', 'customSize'].includes(input.name)) random = null;
-    if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
-    else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
-    else if (input.name === 'icon') edit({ icon: input.value });
-    else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
+    if (input.name === 'color' || input.id === 'color-custom') {
+        if (random) random.color = input.value;
+        else edit({ color: input.value });
+    } else if (input.name === 'eyes') {
+        if (random) {
+            random.eyes = input.value as EyeKind;
+            random.icon = null;
+        } else edit({ eyes: input.value as EyeKind, icon: null });
+    } else if (input.name === 'icon') {
+        if (random) random.icon = input.value;
+        else edit({ icon: input.value });
+    } else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
     else if (input.name === 'palette' || input.name === 'oneColor') {
         edits.forEach((value) => delete value.color);
     }
@@ -261,10 +308,10 @@ form.addEventListener('input', (event) => {
     }
     // Dragging a native colour picker fires continuously; keep it open by not replacing it.
     const dragging = input.id === 'color-custom' || input.id === 'eye-custom';
-    renderGallery();
+    if (!random || input.name === 'palette' || input.name === 'oneColor') renderGallery();
     if (dragging) {
-        $('mascot-hex').textContent = lookFor(selected).color.toUpperCase();
-        $('reset').hidden = !edits.has(selected.name);
+        $('mascot-hex').textContent = stageLook().color.toUpperCase();
+        $('reset').hidden = !random && !edits.has(selected.name);
         input.classList.add('on');
         input.closest('.swatches')?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => { radio.checked = false; });
     } else {
@@ -290,7 +337,7 @@ $('studio').addEventListener('click', (event) => {
 
 $('reset').addEventListener('click', () => {
     if (random) {
-        random = null;
+        leaveRandom();
         renderAll();
         return;
     }
