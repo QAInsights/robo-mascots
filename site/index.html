@@ -85,12 +85,38 @@
                     <button type="button" id="pause" class="link" hidden>Pause</button>
                 </div>
 
-                <div class="controls">
-                    <div class="title">
+                <div class="title">
+                    <span id="mini" aria-hidden="true"></span>
+                    <div class="identity">
                         <h2 id="mascot-name"></h2>
                         <span id="mascot-hex"></span>
-                        <button type="button" id="reset" class="link">Reset</button>
                     </div>
+                    <button type="button" id="reset" class="link">Reset</button>
+                    <button type="button" id="actions" class="tool" aria-haspopup="dialog">Actions <kbd>?</kbd></button>
+                </div>
+
+                <div class="controls">
+                    <dialog id="commands" aria-labelledby="commands-title">
+                        <div class="actions">
+                            <h2 id="commands-title">Actions</h2>
+                            <button type="button" id="close-actions" class="tool" autofocus>Close</button>
+                        </div>
+                        <button type="button" id="roll" data-key="R">Random <span id="position"></span></button>
+                        <button type="button" id="previous" data-key="[">Previous random design</button>
+                        <button type="button" id="next" data-key="]">Next random design</button>
+                        <fieldset aria-label="Keep on the next random roll">
+                            <label><input type="checkbox" name="lock" data-key="M" value="mascot">Lock mascot</label>
+                            <label title="Keep body, eye and backdrop colours"><input type="checkbox" name="lock" data-key="C" value="colours">Lock colours</label>
+                            <label title="Keep eyes or face icon"><input type="checkbox" name="lock" data-key="F" value="face">Lock face</label>
+                        </fieldset>
+                        <button type="button" id="save-design" data-key="S"><span id="save-label">Save favourite</span></button>
+                        <button type="button" id="share" data-key="L">Copy editable link</button>
+                        <button type="button" id="favourites" data-key="V" aria-haspopup="dialog"><span id="favourites-label"></span></button>
+                        <button type="button" id="kit" data-key="I">Download website icon kit</button>
+                        <label><input type="checkbox" id="shortcuts" checked>Keyboard shortcuts</label>
+                    </dialog>
+                    <p id="notice" role="status" hidden></p>
+                    <input class="text" id="share-url" aria-label="Copy this editable link" readonly hidden>
 
                     <div class="rows">
                         <span id="l-color">Colour</span>
@@ -105,7 +131,7 @@
                     </div>
 
                     <fieldset class="rows">
-                        <legend>All mascots</legend>
+                        <legend id="scope">All mascots</legend>
                         <span id="l-eyecolor">Eye colour</span>
                         <div class="swatches" role="radiogroup" aria-labelledby="l-eyecolor">
                             <span id="eye-colors" class="swatch-list"></span>
@@ -179,6 +205,23 @@
                 </div>
             </aside>
         </form>
+
+        <dialog id="library" aria-labelledby="library-title">
+            <div class="actions">
+                <h2 id="library-title">Favourites</h2>
+                <button type="button" id="close-library" class="tool" autofocus>Close</button>
+            </div>
+            <p>Saved in this browser only. Open a design to edit a copy.</p>
+            <div id="saved-grid"></div>
+            <div class="library-footer">
+                <p id="selection-info" role="status"></p>
+                <div class="actions">
+                    <button type="button" class="tool" id="compare">Compare selected</button>
+                    <button type="button" class="tool" id="remove">Remove selected</button>
+                    <button type="button" class="primary" id="download-saved">Download selected</button>
+                </div>
+            </div>
+        </dialog>
 
         <section id="code" class="code" aria-labelledby="code-title">
             <h2 id="code-title">Use in code</h2>

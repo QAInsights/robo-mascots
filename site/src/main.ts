@@ -1,8 +1,11 @@
 import '@fontsource-variable/onest';
 import './style.css';
 import { MASCOTS, PEOPLE, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
-import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, type Format, type Job } from './export.ts';
+import { applyLocks, RollHistory } from './design.ts';
+import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
+import { initLibrary } from './library.ts';
+import { initShortcuts } from './shortcuts.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
@@ -19,16 +22,23 @@ const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`i
 
 function updateEditorTop() {
     editor.style.setProperty('--editor-top', `${Math.min(16, innerHeight - editor.offsetHeight - 16)}px`);
+    updateCompactPreview();
 }
 
+const mobile = matchMedia('(width < 980px)');
+function updateCompactPreview() {
+    editor.classList.toggle('compact', mobile.matches && $('stage').getBoundingClientRect().bottom < 85);
+}
 const editorObserver = new ResizeObserver(updateEditorTop);
 editorObserver.observe(editor);
 window.addEventListener('resize', updateEditorTop);
+window.addEventListener('scroll', updateCompactPreview, { passive: true });
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
-let random: { robot: Robot; color: string; eyes: EyeKind; icon: string | null } | null = null;
-let saved: Shared | null = null;
+const rolls = new RollHistory();
+let draft: Job | null = null;
+let saved: { shared: Shared; customBackdrop: string } | null = null;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
@@ -80,18 +90,24 @@ function randomItem<T>(items: readonly T[]): T {
     return items[Math.floor(Math.random() * items.length)]!;
 }
 
+function openDraft(job: Job) {
+    saved ??= { shared: readShared(), customBackdrop: field('backdropColor').value };
+    draft = job;
+    writeShared(job.look);
+    paused = false;
+    renderEditor();
+    renderPreview();
+    renderDownload();
+}
+
 function randomize() {
     const alternatives = MASCOTS.filter((robot) => robot.name !== stageRobot().name);
     const robot = randomItem(alternatives.length ? alternatives : MASCOTS);
-    if (!saved) saved = readShared();
     const backdrop = randomItem([null, '#16171A', '#F4F5F6', 'custom'] as const);
-    random = {
-        robot,
+    const look: Look = {
         color: randomItem(BODY_COLORS),
         eyes: randomItem(EYE_KINDS),
         icon: Math.random() < 1 / 3 ? randomItem(ICONS).name : null,
-    };
-    writeShared({
         eyeColor: randomItem(EYE_COLORS),
         screws: Math.random() < 0.5,
         dots: Math.random() < 0.5,
@@ -105,11 +121,10 @@ function randomize() {
         backdrop: backdrop === 'custom' ? randomItem(BODY_COLORS) : backdrop,
         shape: randomItem<Shape>(['square', 'rounded', 'circle']),
         padding: Math.floor(Math.random() * 26) / 100,
-    });
-    paused = false;
-    renderEditor();
-    renderPreview();
-    renderDownload();
+    };
+    const job = applyLocks(stageJob(), { robot, look }, checked('lock'));
+    rolls.add(job);
+    openDraft(job);
 }
 
 function paletteColor(robot: Robot): string {
@@ -120,20 +135,19 @@ function paletteColor(robot: Robot): string {
     return robot.color;
 }
 
-function lookFor(robot: Robot, shared: Shared = saved ?? readShared()): Look {
+function lookFor(robot: Robot): Look {
     const edit = edits.get(robot.name);
     return {
         color: edit?.color ?? paletteColor(robot),
         eyes: edit?.eyes ?? robot.eyes,
         icon: edit?.icon ?? null,
-        ...shared,
+        ...(saved?.shared ?? readShared()),
     };
 }
 
-const stageRobot = () => random?.robot ?? selected;
-const stageLook = (): Look => random
-    ? { ...readShared(), color: random.color, eyes: random.eyes, icon: random.icon }
-    : lookFor(selected, readShared());
+const stageRobot = () => draft?.robot ?? selected;
+const stageLook = () => draft?.look ?? lookFor(selected);
+const stageJob = (): Job => ({ robot: stageRobot(), look: stageLook() });
 
 function sizes(): number[] {
     const custom = field('customSize');
@@ -184,10 +198,12 @@ async function renderFavicon() {
 }
 
 function renderPreview() {
+    library.refresh();
     const robot = stageRobot();
     const look = stageLook();
     const moving = hasMotion(look);
     $('stage').innerHTML = mascotSvg(robot, look, { size: 232, id: `m${serial++}`, animate: !paused });
+    $('mini').innerHTML = mascotSvg(robot, look, { size: 60, id: 'mini-mascot', animate: !paused });
     $('stage').classList.toggle('checker', !look.backdrop);
     for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(robot, size, look);
     $('pause').hidden = !moving;
@@ -199,8 +215,14 @@ function renderEditor() {
     const robot = stageRobot();
     const look = stageLook();
     $('mascot-name').textContent = robot.name;
-    $('mascot-hex').textContent = stageLook().color.toUpperCase();
-    $('reset').hidden = !random && !edits.has(selected.name);
+    $('mascot-hex').textContent = look.color.toUpperCase();
+    $('reset').hidden = !draft && !edits.has(selected.name);
+    $('reset').textContent = draft ? 'Back to gallery' : 'Reset';
+    $('scope').textContent = draft ? 'This mascot' : 'All mascots';
+    const { position, total, previous, next } = rolls.navigation(draft);
+    $('position').textContent = position ? `${position} / ${total}` : '';
+    $<HTMLButtonElement>('previous').disabled = !previous;
+    $<HTMLButtonElement>('next').disabled = !next;
     swatches($('colors'), 'color', [paletteColor(robot), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
@@ -242,7 +264,7 @@ function renderDownload() {
     $<HTMLButtonElement>('download').disabled = !ready;
     $('download').textContent = only ? `Download ${only}` : count ? `Download ${count} files` : 'Download';
     $<HTMLButtonElement>('download-all').disabled = !ready;
-    $('download-all').textContent = `Download all ${MASCOTS.length} with these settings`;
+    $('download-all').textContent = `Download gallery (${MASCOTS.length})`;
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
@@ -264,40 +286,37 @@ function renderAll() {
     renderDownload();
 }
 
-function leaveRandom() {
-    if (!random) return;
-    writeShared(saved!);
+function leaveDraft() {
+    if (!saved) return;
+    library.clearLink();
+    writeShared(saved.shared);
+    field('backdropColor').value = saved.customBackdrop;
     saved = null;
-    random = null;
+    draft = null;
+    paused = false;
 }
 
 function select(robot: Robot) {
-    leaveRandom();
+    leaveDraft();
     selected = robot;
     paused = false;
     renderAll();
 }
 
 function edit(change: { color?: string; eyes?: EyeKind; icon?: string | null }) {
-    edits.set(selected.name, { ...edits.get(selected.name), ...change });
+    if (draft) draft.look = { ...draft.look, ...change };
+    else edits.set(selected.name, { ...edits.get(selected.name), ...change });
 }
 
 form.addEventListener('submit', (event) => event.preventDefault());
 
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
-    if (input.name === 'color' || input.id === 'color-custom') {
-        if (random) random.color = input.value;
-        else edit({ color: input.value });
-    } else if (input.name === 'eyes') {
-        if (random) {
-            random.eyes = input.value as EyeKind;
-            random.icon = null;
-        } else edit({ eyes: input.value as EyeKind, icon: null });
-    } else if (input.name === 'icon') {
-        if (random) random.icon = input.value;
-        else edit({ icon: input.value });
-    } else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
+    if (input.name === 'lock' || input.id === 'shortcuts') return;
+    if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
+    else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
+    else if (input.name === 'icon') edit({ icon: input.value });
+    else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
     else if (input.name === 'palette' || input.name === 'oneColor') {
         edits.forEach((value) => delete value.color);
     }
@@ -308,10 +327,11 @@ form.addEventListener('input', (event) => {
     }
     // Dragging a native colour picker fires continuously; keep it open by not replacing it.
     const dragging = input.id === 'color-custom' || input.id === 'eye-custom';
-    if (!random || input.name === 'palette' || input.name === 'oneColor') renderGallery();
+    if (draft) draft.look = { ...draft.look, ...readShared() };
+    if (!draft || input.name === 'palette' || input.name === 'oneColor') renderGallery();
     if (dragging) {
         $('mascot-hex').textContent = stageLook().color.toUpperCase();
-        $('reset').hidden = !random && !edits.has(selected.name);
+        $('reset').hidden = !draft && !edits.has(selected.name);
         input.classList.add('on');
         input.closest('.swatches')?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => { radio.checked = false; });
     } else {
@@ -325,7 +345,17 @@ form.addEventListener('input', (event) => {
     renderDownload();
 });
 
-$('randomize').addEventListener('click', randomize);
+$('randomize').addEventListener('click', () => {
+    randomize();
+    if (mobile.matches) editor.scrollIntoView({ block: 'start' });
+});
+$('roll').addEventListener('click', randomize);
+for (const direction of ['previous', 'next'] as const) {
+    $(direction).addEventListener('click', () => {
+        const job = rolls.navigation(draft)[direction];
+        if (job) openDraft(job);
+    });
+}
 
 $('studio').addEventListener('click', (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLElement>('.tile');
@@ -336,8 +366,8 @@ $('studio').addEventListener('click', (event) => {
 });
 
 $('reset').addEventListener('click', () => {
-    if (random) {
-        leaveRandom();
+    if (draft) {
+        leaveDraft();
         renderAll();
         return;
     }
@@ -362,31 +392,33 @@ $('name').addEventListener('input', () => {
     select(robot);
 });
 
-async function download(jobs: Job[], zipName: string) {
+async function download(jobs: Job[], zipName: string, kit = false) {
     if (busy) return;
     busy = true;
-    const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy')];
+    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
-        const files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
+        const files = kit ? await websiteKit(jobs[0]!) : await buildFiles(jobs, formats(), sizes(), (done, total) => {
             $('download').textContent = `Preparing ${done} of ${total}`;
         });
         save(files, zipName);
         $('status').textContent = files.length === 1 ? `Downloaded ${files[0]!.name}` : `Downloaded ${files.length} files as ${zipName}.zip`;
     } catch (error) {
         console.error(error);
-        $('hint').textContent = 'The download could not be created. Try fewer or smaller sizes.';
-        $('hint').hidden = false;
+        $('notice').textContent = 'The download could not be created. Try fewer or smaller sizes.';
+        $('notice').hidden = false;
     } finally {
         busy = false;
+        $<HTMLButtonElement>('favourites').disabled = false;
+        $<HTMLButtonElement>('kit').disabled = false;
         renderDownload();
     }
 }
 
 $('download').addEventListener('click', () => {
-    const robot = stageRobot();
-    void download([{ robot, look: stageLook() }], slug(robot.name));
+    void download([stageJob()], slug(stageRobot().name));
 });
+$('kit').addEventListener('click', () => void download([stageJob()], `${slug(stageRobot().name)}-icons`, true));
 $('download-all').addEventListener('click', () =>
     download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'robo-mascots'),
 );
@@ -410,7 +442,20 @@ for (const input of [$<HTMLInputElement>('color-custom'), $<HTMLInputElement>('e
 }
 
 if (!canEncodeWebp()) form.querySelector<HTMLInputElement>('input[name="format"][value="webp"]')?.closest('label')?.remove();
+const library = initLibrary({
+    current: stageJob,
+    open: openDraft,
+    exportSummary: () => {
+        if ($<HTMLButtonElement>('download').disabled) return null;
+        const types = formats();
+        const pixels = types.some((f) => f !== 'svg' && f !== 'ico') ? ` · ${sizes().join(', ')} px` : '';
+        return types.join(', ').toUpperCase() + pixels;
+    },
+    download: (jobs) => void download(jobs, 'robo-favourites'),
+});
 $('count').textContent = String(MASCOTS.length);
+initShortcuts();
 renderSnippet();
 renderAll();
+library.openLink();
 updateEditorTop();
