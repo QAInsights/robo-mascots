@@ -100,12 +100,12 @@ input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
     display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
     background: var(--panel); border-radius: 18px; overflow: hidden;
 }
-.preview { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; background: var(--well); }
+.preview { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 12px 20px 40px 12px; background: var(--well); }
 .stage { display: grid; place-items: center; border-radius: 12px; min-height: 248px; }
 .stage.checker { background: conic-gradient(#17181b 25%, #111214 0 50%, #17181b 0 75%, #111214 0) 0 0 / 22px 22px; }
 .actual { display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .actual span { display: grid; margin-top: 6px; }
-.preview .link { position: absolute; left: 22px; bottom: 20px; }
+.stage-actions { position: absolute; left: 22px; bottom: 20px; display: flex; gap: 16px; align-items: center; }
 
 .controls { overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 6px; scrollbar-gutter: stable; display: grid; gap: 18px; align-content: start; scrollbar-width: thin; }
 .title { display: flex; align-items: baseline; gap: 10px; }
