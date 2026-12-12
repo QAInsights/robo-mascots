@@ -47,7 +47,7 @@ export function initShortcuts() {
             event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== '?')) return;
         if (document.querySelector('#library[open]')) return;
         if (event.target instanceof HTMLElement && (event.target.isContentEditable ||
-            event.target.matches('textarea, select, input:not([type=checkbox], [type=radio])'))) return;
+            event.target.matches('textarea, select, input:not([type=checkbox], [type=radio], [type=range], [type=color])'))) return;
         if (event.key === '?') {
             event.preventDefault();
             if (menu.open) menu.close();

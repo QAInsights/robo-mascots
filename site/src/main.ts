@@ -22,14 +22,17 @@ const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`i
 
 function updateEditorTop() {
     editor.style.setProperty('--editor-top', `${Math.min(16, innerHeight - editor.offsetHeight - 16)}px`);
+    updateCompactPreview();
 }
 
+const mobile = matchMedia('(width < 980px)');
+function updateCompactPreview() {
+    editor.classList.toggle('compact', mobile.matches && $('stage').getBoundingClientRect().bottom < 85);
+}
 const editorObserver = new ResizeObserver(updateEditorTop);
 editorObserver.observe(editor);
 window.addEventListener('resize', updateEditorTop);
-new IntersectionObserver(([entry]) => {
-    editor.classList.toggle('compact', entry.boundingClientRect.top < 0 && entry.intersectionRatio < 0.35);
-}, { threshold: [0, 0.35] }).observe($('stage'));
+window.addEventListener('scroll', updateCompactPreview, { passive: true });
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
@@ -343,7 +346,7 @@ form.addEventListener('input', (event) => {
 
 $('randomize').addEventListener('click', () => {
     randomize();
-    if (matchMedia('(width < 980px)').matches) editor.scrollIntoView({ block: 'start' });
+    if (mobile.matches) editor.scrollIntoView({ block: 'start' });
 });
 $('roll').addEventListener('click', randomize);
 for (const direction of ['previous', 'next'] as const) {

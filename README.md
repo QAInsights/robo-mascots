@@ -97,6 +97,18 @@ MIT
 
 Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes).
 
+Press `?` or tap **Actions** for shortcuts. You can turn them off there.
+
+| Keys | Action |
+| --- | --- |
+| `R`, `[`, `]` | Roll a design or move back and forward through the last 10 rolls, including edits. |
+| `M`, `C`, `F` | Keep the mascot, colours (body, eyes and backdrop) or face on the next roll. |
+| `S`, `V` | Save a favourite in this browser or view, compare and download saved designs. |
+| `L` | Copy an editable link. The URL contains the design, not the name you typed. |
+| `I` | Download a website icon kit with favicons, Apple touch and app icons, a manifest and HTML tags. |
+
+Random, shared and favourite designs open separately from the gallery. **Back to gallery** restores the gallery settings. **Download gallery** excludes these separate designs.
+
 ```sh
 cd site
 bun install
