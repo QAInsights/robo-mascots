@@ -1,9 +1,9 @@
 export const partOptions = {
-    top: ['None', 'Beacon', 'Twin', 'Rotor'],
+    top: ['None', 'Beacon', 'Twin'],
     sides: ['None', 'Pods', 'Fins', 'Rings'],
     torso: ['Pilot', 'Utility', 'Orb'],
     hands: ['Claws', 'Mitts', 'Wave'],
-    base: ['Boots', 'Wheels', 'Hover'],
+    base: ['Boots', 'Hover'],
 } as const;
 
 export type RobotParts = { [K in keyof typeof partOptions]: typeof partOptions[K][number] };
@@ -36,18 +36,13 @@ const dot = (x: number, y: number, radius: number, fill: string) =>
 const line = (d: string, width: number, stroke: string) =>
     `<path d="${d}" stroke="${stroke}" stroke-width="${width}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
 
-function antenna(top: RobotParts['top'], paint: string, light: string, rise: number) {
+function antenna(top: RobotParts['top'], rise: number) {
     const tip = dot(0, 0, 10, '#C1661C') + dot(0, -1, 9, amber) + dot(-2, -4, 3, '#FFF4BC');
     const mount = rect(83, -7, 34, 20, 8, ink) + rect(87, -5, 26, 7, 3, metal);
     switch (top) {
         case 'None': return '';
         case 'Beacon': return line('M100 0v-30', 9, ink) + line('M99 0v-30', 3, metal) + group('translate(100 -31)', tip) + mount;
         case 'Twin': return pair(line(`M86 24L60 ${-18 - rise}`, 8, ink) + line(`M85 24L59 ${-18 - rise}`, 2, metal) + group(`translate(60 ${-18 - rise})`, tip));
-        case 'Rotor': {
-            const blade = `<path d="M0 0Q-54 -23 -54 -3Q-54 12 0 2" fill="${paint}"/>` + line('M-46 -5Q-41 -8 -22 -4', 2, light);
-            const blades = group('rotate(-10)', blade + group('scale(-1 1)', blade) + tip);
-            return line(`M100 0v${-22 - rise}`, 8, ink) + `<g transform="translate(100 ${-19 - rise})"><g class="rb-rotor">${blades}</g></g>` + mount;
-        }
     }
 }
 
@@ -101,14 +96,6 @@ function base(type: RobotParts['base'], paint: string, light: string) {
     switch (type) {
         case 'Boots': return pair(rect(64, 233, 25, 45, 10, ink) + rect(68, 247, 17, 17, 5, metal)
             + rect(49, 265, 46, 23, 8, ink) + rect(49, 261, 46, 20, 8, paint) + rect(55, 267, 19, 4, 2, light));
-        case 'Wheels': {
-            const wheel = rect(-13, -17, 26, 34, 10, metal) + rect(-7, -12, 14, 24, 6, paint)
-                + rect(-3, -6, 6, 12, 3, ice) + line('M0 -6v12M-6 0h12', 2.2, ink);
-            return rect(59, 230, 82, 37, 12, ink) + pair(rect(38, 243, 39, 46, 15, ink))
-                + `<g transform="translate(57 266)"><g class="rb-wheel">${wheel}</g></g>`
-                + `<g transform="translate(143 266)"><g class="rb-wheel">${wheel}</g></g>`
-                + rect(76, 249, 48, 9, 4, metal);
-        }
         case 'Hover': return rect(67, 233, 66, 24, 10, ink) + rect(60, 249, 80, 10, 5, metal)
             + rect(66, 255, 68, 6, 3, ice) + rect(75, 269, 50, 4, 2, '#46BDF5') + rect(88, 280, 24, 3, 1.5, '#46BDF5');
     }
@@ -122,6 +109,6 @@ export function fullRobotArt(name: string, parts: RobotParts, id: string, dark: 
     return (shadow ? `<ellipse cx="100" cy="289" rx="69" ry="6" opacity=".15" fill="${ink}"/>` : '')
         + rect(75, 136, 50, 44, 12, ink) + base(parts.base, paint, light)
         + arms(parts.hands, paint, dark, light) + torso(parts.torso, paint, dark, light)
-        + group(`translate(0 ${top})`, antenna(parts.top, paint, light, rise))
+        + group(`translate(0 ${top})`, antenna(parts.top, rise))
         + group(`translate(${left} ${y})`, attachment) + group(`translate(${right} ${y}) scale(-1 1)`, attachment);
 }
