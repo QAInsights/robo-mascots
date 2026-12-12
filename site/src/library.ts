@@ -27,6 +27,10 @@ export function initLibrary(options: {
     const info = document.getElementById('selection-info')!;
     const notice = document.getElementById('notice')!;
     const url = document.getElementById('share-url') as HTMLInputElement;
+    const quickSave = button('quick-save');
+    const quickShare = button('quick-share');
+    const shareLabel = quickShare.querySelector('span')!;
+    let copyTimer: number | undefined;
     let items = readFavourites();
     let comparing = false;
     let linkedKey: string | null = null;
@@ -46,7 +50,9 @@ export function initLibrary(options: {
         if (linkedKey && linkedKey !== key) clearLink();
         const saved = items.some((item) => designKey(item) === key);
         document.getElementById('save-label')!.textContent = saved ? 'Saved in favourites' : 'Save favourite';
-        button('save-design').disabled = saved;
+        quickSave.querySelector('span')!.textContent = saved ? 'Saved' : 'Save';
+        quickSave.disabled = button('save-design').disabled = saved;
+        shareLabel.textContent = 'Share';
         document.getElementById('favourites-label')!.textContent = `View favourites (${items.length})`;
         announce('');
         url.hidden = true;
@@ -58,7 +64,10 @@ export function initLibrary(options: {
         } catch {
             const error = 'Could not update favourites. Check browser storage or copy an editable link instead.';
             if (library.open) info.textContent = error;
-            else announce(error);
+            else {
+                announce(error);
+                notice.scrollIntoView({ block: 'nearest' });
+            }
             return false;
         }
         items = jobs;
@@ -66,21 +75,30 @@ export function initLibrary(options: {
         return true;
     }
 
-    button('save-design').onclick = () => {
+    quickSave.onclick = button('save-design').onclick = () => {
         const job = options.current();
         const key = designKey(job);
         const others = readFavourites().filter((item) => designKey(item) !== key);
         if (store([job, ...others])) announce('Saved to favourites in this browser.');
     };
-    button('share').onclick = async () => {
-        const link = location.origin + location.pathname + prefix + designKey(options.current());
+    quickShare.onclick = button('share').onclick = async () => {
+        const key = designKey(options.current());
+        const link = location.origin + location.pathname + prefix + key;
+        clearTimeout(copyTimer);
+        shareLabel.textContent = 'Share';
+        url.hidden = true;
         try {
             await navigator.clipboard.writeText(link);
+            if (key !== designKey(options.current())) return;
             announce('Editable link copied.');
+            shareLabel.textContent = 'Copied';
+            copyTimer = window.setTimeout(() => { shareLabel.textContent = 'Share'; }, 2000);
         } catch {
+            if (key !== designKey(options.current())) return;
             announce('Copy this editable link:');
             url.value = link;
             url.hidden = false;
+            url.scrollIntoView({ block: 'nearest' });
             url.select();
         }
     };

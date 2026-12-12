@@ -95,14 +95,26 @@
                     <button type="button" id="pause" class="link" hidden>Pause</button>
                 </div>
 
-                <div class="title">
-                    <span id="mini" aria-hidden="true"></span>
-                    <div class="identity">
-                        <h2 id="mascot-name"></h2>
-                        <span id="mascot-hex"></span>
+                <div class="preview-tools">
+                    <div class="title">
+                        <span id="mini" aria-hidden="true"></span>
+                        <div class="identity">
+                            <h2 id="mascot-name"></h2>
+                            <span id="mascot-hex"></span>
+                        </div>
+                        <button type="button" id="reset" class="link">Reset</button>
                     </div>
-                    <button type="button" id="reset" class="link">Reset</button>
-                    <button type="button" id="actions" class="tool" aria-haspopup="dialog">Actions <kbd>?</kbd></button>
+                    <div class="quick-actions">
+                        <button type="button" id="quick-share" class="primary" title="Copy an editable link">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4 8-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0m0-2 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0"/></svg>
+                            <span>Share</span>
+                        </button>
+                        <button type="button" id="quick-save" class="tool" title="Save to favourites in this browser">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 4.8a5.45 5.45 0 0 0-7.7 0l-.8.8-.8-.8a5.45 5.45 0 0 0-7.7 7.7l8.5 8.4 8.5-8.4a5.45 5.45 0 0 0 0-7.7Z"/></svg>
+                            <span>Save</span>
+                        </button>
+                        <button type="button" id="actions" class="tool" aria-haspopup="dialog">Actions <kbd>?</kbd></button>
+                    </div>
                 </div>
 
                 <div class="controls">

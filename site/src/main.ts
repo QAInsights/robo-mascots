@@ -35,7 +35,8 @@ function showEditor() {
     const eyesBottom = $('eyes').getBoundingClientRect().bottom;
     if (!mobile.matches && compactPreview.matches) {
         const previewVisible = editor.classList.contains('compact') || $('stage').getBoundingClientRect().top >= 0;
-        if (!previewVisible || $('colors').firstElementChild!.getBoundingClientRect().top < 76 || eyesBottom > innerHeight) {
+        const toolsBottom = editor.querySelector('.preview-tools')!.getBoundingClientRect().bottom;
+        if (!previewVisible || $('colors').firstElementChild!.getBoundingClientRect().top < toolsBottom || eyesBottom > innerHeight) {
             editor.querySelector('.controls')!.scrollIntoView({ block: 'start' });
         }
     } else if (mobile.matches || editor.getBoundingClientRect().top < 0 || eyesBottom > innerHeight) {
