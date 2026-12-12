@@ -17,6 +17,7 @@ const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`i
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
+let random: { robot: Robot; look: Look } | null = null;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
@@ -27,34 +28,35 @@ function randomItem<T>(items: readonly T[]): T {
     return items[Math.floor(Math.random() * items.length)]!;
 }
 
-function rollShared() {
-    eyeColor = randomItem(EYE_COLORS);
-    for (const name of ['screws', 'dots', 'light', 'shadow', 'glow', 'blink', 'bob', 'look']) {
-        field(name).checked = Math.random() < 0.5;
-    }
-    field('speed').value = ((6 + Math.floor(Math.random() * 15)) / 5).toFixed(1);
-
-    const backdrop = randomItem(['none', '#16171A', '#F4F5F6', 'custom']);
-    form.querySelector<HTMLInputElement>(`input[name="backdrop"][value="${backdrop}"]`)!.checked = true;
-    if (backdrop === 'custom') field('backdropColor').value = randomItem(BODY_COLORS);
-
-    const shape = randomItem(['square', 'rounded', 'circle']);
-    form.querySelector<HTMLInputElement>(`input[name="shape"][value="${shape}"]`)!.checked = true;
-    field('padding').value = String(Math.floor(Math.random() * 26));
-}
-
 function randomize() {
-    const alternatives = MASCOTS.filter((robot) => robot.name !== selected.name);
+    const alternatives = MASCOTS.filter((robot) => robot.name !== stageRobot().name);
     const robot = randomItem(alternatives.length ? alternatives : MASCOTS);
-    rollShared();
-    edits.set(robot.name, {
-        color: randomItem(BODY_COLORS),
-        eyes: randomItem(EYE_KINDS),
-        icon: Math.random() < 1 / 3 ? randomItem(ICONS).name : null,
-    });
-    selected = robot;
+    const backdrop = randomItem([null, '#16171A', '#F4F5F6', 'custom'] as const);
+    random = {
+        robot,
+        look: {
+            color: randomItem(BODY_COLORS),
+            eyes: randomItem(EYE_KINDS),
+            icon: Math.random() < 1 / 3 ? randomItem(ICONS).name : null,
+            eyeColor: randomItem(EYE_COLORS),
+            screws: Math.random() < 0.5,
+            dots: Math.random() < 0.5,
+            light: Math.random() < 0.5,
+            shadow: Math.random() < 0.5,
+            glow: Math.random() < 0.5,
+            blink: Math.random() < 0.5,
+            bob: Math.random() < 0.5,
+            look: Math.random() < 0.5,
+            speed: (6 + Math.floor(Math.random() * 15)) / 5,
+            backdrop: backdrop === 'custom' ? randomItem(BODY_COLORS) : backdrop,
+            shape: randomItem<Shape>(['square', 'rounded', 'circle']),
+            padding: Math.floor(Math.random() * 26) / 100,
+        },
+    };
     paused = false;
-    renderAll();
+    renderPreview();
+    renderEditor();
+    renderDownload();
 }
 
 function paletteColor(robot: Robot): string {
@@ -88,6 +90,9 @@ function lookFor(robot: Robot): Look {
     };
 }
 
+const stageRobot = () => random?.robot ?? selected;
+const stageLook = () => random?.look ?? lookFor(selected);
+
 function sizes(): number[] {
     const custom = field('customSize');
     const extra = custom.value && custom.validity.valid ? [Number(custom.value)] : [];
@@ -95,7 +100,7 @@ function sizes(): number[] {
 }
 
 const formats = () => checked('format') as Format[];
-const still = (robot: Robot, size: number) => mascotSvg(robot, lookFor(robot), { size, id: `m${serial++}` });
+const still = (robot: Robot, size: number, look = lookFor(robot)) => mascotSvg(robot, look, { size, id: `m${serial++}` });
 
 function swatches(host: HTMLElement, group: string, colors: readonly string[], current: string, custom: HTMLInputElement) {
     const match = colors.find((color) => color.toLowerCase() === current.toLowerCase());
@@ -125,7 +130,7 @@ function renderGallery() {
 async function renderFavicon() {
     const ticket = ++faviconTicket;
     try {
-        const url = await faviconUrl(selected, lookFor(selected));
+        const url = await faviconUrl(stageRobot(), stageLook());
         if (ticket !== faviconTicket) return;
         const [icon, ...duplicates] = [...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')];
         if (!icon) return;
@@ -137,11 +142,12 @@ async function renderFavicon() {
 }
 
 function renderPreview() {
-    const look = lookFor(selected);
+    const robot = stageRobot();
+    const look = stageLook();
     const moving = hasMotion(look);
-    $('stage').innerHTML = mascotSvg(selected, look, { size: 232, id: `m${serial++}`, animate: !paused });
+    $('stage').innerHTML = mascotSvg(robot, look, { size: 232, id: `m${serial++}`, animate: !paused });
     $('stage').classList.toggle('checker', !look.backdrop);
-    for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(selected, size);
+    for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(robot, size, look);
     $('pause').hidden = !moving;
     $('pause').textContent = paused ? 'Play' : 'Pause';
     renderFavicon();
@@ -149,9 +155,9 @@ function renderPreview() {
 
 function renderEditor() {
     const look = lookFor(selected);
-    $('mascot-name').textContent = selected.name;
-    $('mascot-hex').textContent = look.color.toUpperCase();
-    $('reset').hidden = !edits.has(selected.name);
+    $('mascot-name').textContent = stageRobot().name;
+    $('mascot-hex').textContent = stageLook().color.toUpperCase();
+    $('reset').hidden = !random && !edits.has(selected.name);
     swatches($('colors'), 'color', [paletteColor(selected), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
     swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
@@ -163,7 +169,8 @@ function renderEditor() {
 }
 
 function renderDownload() {
-    const look = lookFor(selected);
+    const robot = stageRobot();
+    const look = stageLook();
     const chosen = formats();
     const chosenSizes = sizes();
     const count = fileCount(chosen, chosenSizes);
@@ -172,9 +179,10 @@ function renderDownload() {
 
     field('oneColor').hidden = picked('palette') !== 'one';
     field('backdropColor').hidden = picked('backdrop') !== 'custom';
-    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !moving; });
-    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !look.backdrop; });
-    $('speed-out').textContent = `${look.speed.toFixed(1)} s`;
+    const controls = lookFor(selected);
+    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !hasMotion(controls); });
+    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !controls.backdrop; });
+    $('speed-out').textContent = `${Number(field('speed').value).toFixed(1)} s`;
     $('padding-out').textContent = `${field('padding').value}%`;
 
     let hint = '';
@@ -187,7 +195,7 @@ function renderDownload() {
 
     if (busy) return;
     const ready = count > 0 && !(needsSize && !chosenSizes.length);
-    const name = slug(selected.name);
+    const name = slug(robot.name);
     const only = count === 1 ? (chosen[0] === 'svg' || chosen[0] === 'ico' ? `${name}.${chosen[0]}` : `${name}-${chosenSizes[0]}.${chosen[0]}`) : '';
     $<HTMLButtonElement>('download').disabled = !ready;
     $('download').textContent = only ? `Download ${only}` : count ? `Download ${count} files` : 'Download';
@@ -215,6 +223,7 @@ function renderAll() {
 }
 
 function select(robot: Robot) {
+    random = null;
     selected = robot;
     paused = false;
     renderAll();
@@ -228,6 +237,7 @@ form.addEventListener('submit', (event) => event.preventDefault());
 
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
+    if (!['format', 'size', 'customSize'].includes(input.name)) random = null;
     if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
     else if (input.name === 'icon') edit({ icon: input.value });
@@ -270,6 +280,11 @@ $('studio').addEventListener('click', (event) => {
 });
 
 $('reset').addEventListener('click', () => {
+    if (random) {
+        random = null;
+        renderAll();
+        return;
+    }
     edits.delete(selected.name);
     renderAll();
 });
@@ -291,12 +306,11 @@ $('name').addEventListener('input', () => {
     select(robot);
 });
 
-async function download(robots: readonly Robot[], zipName: string) {
+async function download(jobs: Job[], zipName: string) {
     if (busy) return;
     busy = true;
     const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy')];
     buttons.forEach((button) => { button.disabled = true; });
-    const jobs: Job[] = robots.map((robot) => ({ robot, look: lookFor(robot) }));
     try {
         const files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
             $('download').textContent = `Preparing ${done} of ${total}`;
@@ -313,8 +327,13 @@ async function download(robots: readonly Robot[], zipName: string) {
     }
 }
 
-$('download').addEventListener('click', () => download([selected], slug(selected.name)));
-$('download-all').addEventListener('click', () => download(MASCOTS, 'robo-mascots'));
+$('download').addEventListener('click', () => {
+    const robot = stageRobot();
+    void download([{ robot, look: stageLook() }], slug(robot.name));
+});
+$('download-all').addEventListener('click', () =>
+    download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'robo-mascots'),
+);
 
 async function copy(button: HTMLElement, text: string, label: string) {
     try {
@@ -327,7 +346,7 @@ async function copy(button: HTMLElement, text: string, label: string) {
     setTimeout(() => { button.textContent = button.id === 'copy' ? 'Copy SVG' : 'Copy'; }, 1600);
 }
 
-$('copy').addEventListener('click', () => copy($('copy'), exportSvg({ robot: selected, look: lookFor(selected) }), 'SVG'));
+$('copy').addEventListener('click', () => copy($('copy'), exportSvg({ robot: stageRobot(), look: stageLook() }), 'SVG'));
 $('copy-code').addEventListener('click', () => copy($('copy-code'), $('snippet').textContent ?? '', 'Code'));
 
 for (const input of [$<HTMLInputElement>('color-custom'), $<HTMLInputElement>('eye-custom')]) {

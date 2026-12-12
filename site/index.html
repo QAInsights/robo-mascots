@@ -60,6 +60,7 @@
                         <label class="chip"><input type="radio" name="palette" value="soft"><span><i style="background:#8bd7d2"></i><i style="background:#ffc48d"></i><i style="background:#c5bdf8"></i>Soft</span></label>
                         <label class="chip"><input type="radio" name="palette" value="mono"><span><i style="background:#5a5a5a"></i><i style="background:#9a9a9a"></i><i style="background:#d6d6d6"></i>Mono</span></label>
                         <label class="chip"><input type="radio" name="palette" value="one"><span>One colour</span></label>
+                        <button type="button" id="randomize" class="chip"><span>Random</span></button>
                         <input type="color" name="oneColor" value="#17afa6" aria-label="Colour for all mascots" hidden>
                     </fieldset>
                 </div>
@@ -81,19 +82,7 @@
                         <span id="s32"></span>32
                         <span id="s16"></span>16
                     </div>
-                    <div class="stage-actions">
-                        <button type="button" id="pause" class="link" hidden>Pause</button>
-                        <button type="button" id="randomize" class="link">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m18 14 4 4-4 4"/>
-                                <path d="m18 2 4 4-4 4"/>
-                                <path d="M2 18h2.5a4 4 0 0 0 3.3-1.8L15.3 4.8A4 4 0 0 1 18.6 3H22"/>
-                                <path d="M2 6h2.5a4 4 0 0 1 3.3 1.8l1.1 1.6"/>
-                                <path d="M14 12.4l1.8 2.8a4 4 0 0 0 3.3 1.8H22"/>
-                            </svg>
-                            Randomise
-                        </button>
-                    </div>
+                    <button type="button" id="pause" class="link" hidden>Pause</button>
                 </div>
 
                 <div class="controls">
