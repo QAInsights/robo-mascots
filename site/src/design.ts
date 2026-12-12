@@ -8,7 +8,7 @@ const flags = ['screws', 'dots', 'light', 'shadow', 'glow', 'blink', 'bob', 'loo
 
 export function designKey({ robot, look }: Job): string {
     return [
-        'v1', robot.name, look.color.slice(1), look.eyes, look.icon ?? '',
+        'v1', encodeURIComponent(robot.name), look.color.slice(1), look.eyes, look.icon ?? '',
         look.eyeColor.slice(1), flags.map((key) => Number(look[key])).join(''),
         Math.round(look.speed * 5), look.backdrop?.slice(1) ?? '', look.shape,
         Math.round(look.padding * 100),
@@ -20,7 +20,7 @@ export function parseDesign(key: unknown): Job | null {
     const parts = key.split('.');
     if (parts.length !== 11 || parts[0] !== 'v1') return null;
     const [, name, body, eyes, icon, eye, bits, ticks, bg, shape, pad] = parts;
-    const robot = MASCOTS.find((candidate) => candidate.name === name);
+    const robot = MASCOTS.find((candidate) => encodeURIComponent(candidate.name) === name);
     if (!robot || !EYE_KINDS.includes(eyes as EyeKind) || (icon && !ICONS.some((item) => item.name === icon))) return null;
     if (!isHex(`#${body}`) || !isHex(`#${eye}`) || (bg && !isHex(`#${bg}`))) return null;
     if (shape !== 'square' && shape !== 'rounded' && shape !== 'circle') return null;

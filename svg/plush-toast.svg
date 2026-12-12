@@ -1,0 +1,20 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="plush toast" data-robo-motion="off" role="img">
+        <title>Plush Toast robot</title>
+        <defs>
+            <radialGradient id="robo-plush-toast-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="robo-plush-toast-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="robo-plush-toast-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#robo-plush-toast-shadow)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="#E9A66F"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="url(#robo-plush-toast-fabric)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M45 78C23 53 63 36 100 36C137 36 177 53 155 78L155 143Q155 159 138 159H62Q45 159 45 143Z" fill="#FFE7B9"/><g transform="rotate(-12 100 53)"><rect x="80" y="43" width="39" height="24" rx="7" fill="#FFC638"/><rect x="80" y="41" width="39" height="21" rx="7" fill="#FFE56C"/></g></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#805b3d"/><circle cx="100" cy="137" r="2.6" fill="#805b3d"/><circle cx="109" cy="137" r="2.6" fill="#805b3d"/><circle cx="60" cy="84" r="3.2" fill="#8c6443"/><circle cx="59.2" cy="83.2" r="1.2" fill="#f2caa9"/><circle cx="140" cy="84" r="3.2" fill="#8c6443"/><circle cx="139.2" cy="83.2" r="1.2" fill="#f2caa9"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#robo-plush-toast-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g>
+            </g>
+    </svg>

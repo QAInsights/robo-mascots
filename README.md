@@ -1,6 +1,6 @@
 # Robo Mascots
 
-43 mascots as SVG: 22 robots, 10 robot animals and 11 robot people, each with its own shape, colour and face. Names always pick the same robot or animal; people are chosen from the gallery.
+55 mascots as SVG: 22 robots, 10 robot animals, 11 robot people and 12 squishy toys. Names always pick the same robot or animal; people and toys are available in the gallery and Random.
 
 ![The 17 robots](docs/sheet.png)
 
@@ -19,11 +19,13 @@ pnpm add github:QAInsights/robo-mascots
 ## Usage
 
 ```ts
-import { PEOPLE, robotFor, robotSvg } from 'robo-mascots';
+import { JELLY_BOTS, PEOPLE, PLUSH, robotFor, robotSvg } from 'robo-mascots';
 
 const robot = robotFor('OpenAI');
 const svg = robotSvg('OpenAI', { size: 48 });
 const grandma = robotSvg(PEOPLE.find((p) => p.name === 'Grandma')!);
+const mochi = robotSvg(JELLY_BOTS.find((t) => t.name === 'Mochi')!);
+const plush = robotSvg(PLUSH.find((t) => t.name === 'Plush Mochi')!);
 ```
 
 `robotFor(name).name` returns the same mascot for a given name every time.
@@ -39,7 +41,7 @@ const svg = robotSvg('OpenAI', { motion: 'hover' });
 
 The SVG files are also available directly in `svg/`, with one file per mascot and a full sheet at `svg/sheet.svg`.
 
-## The 43 mascots
+## The 55 mascots
 
 | Name | Colour | Face |
 | --- | --- | --- |
@@ -86,6 +88,12 @@ The SVG files are also available directly in `svg/`, with one file per mascot an
 | Aunt | `#6FC0BE` | Wink |
 | Sister | `#E7736B` | Happy |
 | Brother | `#8FB4E8` | Wink |
+| Mochi / Plush Mochi | `#FFAAC4` | Happy |
+| Pudding / Plush Pudding | `#FFD574` | Dots |
+| Sprout / Plush Sprout | `#84DDAB` | Wink |
+| Jelly / Plush Jelly | `#B2A0FF` | Round |
+| Toast / Plush Toast | `#E9A66F` | Sleepy |
+| Berry / Plush Berry | `#FF7B80` | Pair |
 
 Made for the [Agentic Calendar](https://ai.dosa.dev/calendar/2027).
 

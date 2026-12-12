@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { MASCOTS, ORIGINALS, PEOPLE, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
+import { JELLY_BOTS, MASCOTS, ORIGINALS, PEOPLE, PLUSH, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
 
 describe('robo mascots', () => {
     test('defines 32 robots with distinct names and colours', () => {
@@ -8,17 +8,30 @@ describe('robo mascots', () => {
             'Man', 'Woman', 'Girl', 'Boy', 'Baby', 'Grandpa', 'Grandma', 'Uncle', 'Aunt', 'Sister', 'Brother',
         ]);
         expect(PEOPLE).toHaveLength(11);
-        expect(MASCOTS).toHaveLength(43);
+        expect(MASCOTS).toHaveLength(55);
+        expect(new Set(MASCOTS.map((robot) => robot.name)).size).toBe(MASCOTS.length);
         expect(ORIGINALS).toHaveLength(5);
         expect(ROBOTS.slice(-ORIGINALS.length)).toEqual(ORIGINALS);
         expect(new Set(ROBOTS.map((robot) => robot.name)).size).toBe(32);
         expect(new Set(ROBOTS.map((robot) => robot.color)).size).toBe(32);
     });
 
-    test('keeps people out of name-based robot selection', () => {
-        const people = new Set(PEOPLE.map((person) => person.name));
+    test('pairs every jelly bot with a stitched plush face instead of a visor', () => {
+        expect(JELLY_BOTS.map((bot) => bot.name)).toEqual(['Mochi', 'Pudding', 'Sprout', 'Jelly', 'Toast', 'Berry']);
+        expect(PLUSH).toHaveLength(JELLY_BOTS.length);
+        JELLY_BOTS.forEach((bot, i) => {
+            const plush = PLUSH[i]!;
+            expect(plush.name).toBe(`Plush ${bot.name}`);
+            expect(plush.body).toBe(bot.body);
+            expect(robotSvg(bot)).toContain('-visor)');
+            expect(robotSvg(plush)).not.toContain('-visor)');
+            expect(robotSvg(plush)).toContain('stroke-dasharray');
+        });
+    });
+
+    test('keeps people and toys out of name-based robot selection', () => {
         for (let index = 0; index < 2_000; index += 1) {
-            expect(people.has(robotFor(`people-check-${index}`).name)).toBe(false);
+            expect(ROBOTS).toContain(robotFor(`people-check-${index}`));
         }
     });
 

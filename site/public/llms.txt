@@ -1,6 +1,6 @@
 # Robo Mascots
 
-> 43 free, MIT-licensed mascots (22 robots, 10 robot animals and 11 robot people) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that maps each name to the same robot or animal every time. People are selected from the gallery.
+> 55 free, MIT-licensed mascots (22 robots, 10 robot animals, 11 robot people and 12 squishy toys) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that maps each name to the same robot or animal every time. People and toys are excluded from name selection.
 
 ## What it does
 
@@ -14,6 +14,7 @@
 - Robots: Bell, Dome, Leaf, Star, Drop, Hex, Shield, Bloom, Capsule, Telly, Cog, Cloud, Arc, Crate, Cam, Bean, Comet, Arch, Block, Reel, Pebble, Kettle
 - Animals: Cat, Dog, Rabbit, Hamster, Fox, Bear, Owl, Panda, Lion, Peacock
 - People: Man, Woman, Girl, Boy, Baby, Grandpa, Grandma, Uncle, Aunt, Sister, Brother
+- Squishy toys: Mochi, Pudding, Sprout, Jelly, Toast and Berry, each available as a jelly bot (JELLY_BOTS) and a stitched plush (PLUSH).
 
 ## Use in code
 

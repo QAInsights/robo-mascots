@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { MASCOTS } from '../../src/index.ts';
+import { MASCOTS, PLUSH } from '../../src/index.ts';
 import { DEFAULT_EYE_COLOR, grey, mascotSvg, mix, pose, type Look } from './render.ts';
 
 const robot = (name: string) => MASCOTS.find((r) => r.name === name)!;
@@ -88,6 +88,16 @@ test('trim follows a custom grey body', () => {
     expect(svg).not.toContain(grey(mix(robot('Fox').color, -0.5)));
 });
 
+test('Mono greys plush smiles independently of the eye colour', () => {
+    for (const toy of PLUSH) {
+        const look = { ...base(toy.name), color: grey(toy.color), eyeColor: '#FF6FA8' };
+        const svg = mascotSvg(toy, look, { size: 64, id: 'mono' });
+        expect(svg).toContain(`stroke="${grey(toy.plushInk!)}"`);
+        expect(svg).not.toContain(`stroke="${toy.plushInk}"`);
+        expect(svg).toContain('color="#FF6FA8"');
+    }
+});
+
 test('every detail switch changes every mascot', () => {
     for (const r of MASCOTS) {
         const on = mascotSvg(r, base(r.name), { size: 64, id: 'a' });
@@ -95,6 +105,16 @@ test('every detail switch changes every mascot', () => {
             expect(mascotSvg(r, { ...base(r.name), [key]: false }, { size: 64, id: 'a' }), `${r.name} ${key}`).not.toBe(on);
         }
     }
+});
+
+test('plush eyes use the selected thread colour without recolouring the fabric', () => {
+    const name = 'Plush Mochi';
+    const look = { ...base(name), color: '#32BFFF', eyeColor: '#284723', blink: true, look: true };
+    const svg = mascotSvg(robot(name), look, { size: 64, id: 'plush', frame: 0.48 });
+    expect(svg).toContain('fill="#32BFFF"');
+    expect(svg).toContain('color="#284723"');
+    expect(svg).toContain('scale(1 0.100)');
+    expect(svg).not.toContain('-visor');
 });
 
 test('an icon takes the place of the eyes on every mascot', () => {

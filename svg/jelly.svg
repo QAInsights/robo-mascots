@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="jelly" data-robo-motion="off" role="img">
+        <title>Jelly robot</title>
+        <defs>
+            <linearGradient id="robo-jelly-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c3b5ff"/><stop offset="0.55" stop-color="#B2A0FF"/><stop offset="1" stop-color="#8e80cc"/></linearGradient>
+            <linearGradient id="robo-jelly-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-jelly-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-jelly-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-jelly-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-jelly-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-jelly-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-jelly-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#948ac1"/><stop offset="1" stop-color="#675c93"/></linearGradient>
+            <clipPath id="robo-jelly-clip"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></clipPath>
+            <clipPath id="robo-jelly-eyeclip"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-jelly-shadow)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+
+            <g fill="url(#robo-jelly-body)" stroke="url(#robo-jelly-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="none" stroke="#796dad" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="none" stroke="#d5cbff" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g clip-path="url(#robo-jelly-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="71" cy="61" rx="15" ry="7" transform="rotate(-30 71 61)" fill="#FFFFFF" opacity=".6"/><circle cx="130" cy="58" r="7" fill="#FFFFFF" opacity=".35"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#62588c"/><circle cx="100" cy="137" r="2.6" fill="#62588c"/><circle cx="109" cy="137" r="2.6" fill="#62588c"/><circle cx="63" cy="79" r="3.2" fill="#6b6099"/><circle cx="62.2" cy="78.2" r="1.2" fill="#d1c6ff"/><circle cx="137" cy="79" r="3.2" fill="#6b6099"/><circle cx="136.2" cy="78.2" r="1.2" fill="#d1c6ff"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#7d70b3"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#cdc1ff" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#robo-jelly-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-jelly-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-jelly-eye)"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-jelly-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#robo-jelly-dots)"/></g>
+            </g>
+    </svg>

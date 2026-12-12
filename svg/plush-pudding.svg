@@ -1,0 +1,20 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="plush pudding" data-robo-motion="off" role="img">
+        <title>Plush Pudding robot</title>
+        <defs>
+            <radialGradient id="robo-plush-pudding-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="robo-plush-pudding-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="robo-plush-pudding-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#robo-plush-pudding-shadow)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="#FFD574"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="url(#robo-plush-pudding-fabric)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M43 75Q46 35 100 35Q154 35 157 75Q143 67 140 76Q133 87 126 73Q121 65 107 71Q82 77 72 69Q60 65 58 77Q49 89 43 75" fill="#B8613D"/><ellipse cx="100" cy="52" rx="48" ry="17" fill="#D58652"/><path d="M65 50Q74 45 87 45" stroke="white" stroke-width="5" opacity=".55" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#8c7540"/><circle cx="100" cy="137" r="2.6" fill="#8c7540"/><circle cx="109" cy="137" r="2.6" fill="#8c7540"/><circle cx="60" cy="84" r="3.2" fill="#998046"/><circle cx="59.2" cy="83.2" r="1.2" fill="#ffe6ac"/><circle cx="140" cy="84" r="3.2" fill="#998046"/><circle cx="139.2" cy="83.2" r="1.2" fill="#ffe6ac"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#robo-plush-pudding-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g>
+            </g>
+    </svg>

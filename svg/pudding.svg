@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="pudding" data-robo-motion="off" role="img">
+        <title>Pudding robot</title>
+        <defs>
+            <linearGradient id="robo-pudding-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffde93"/><stop offset="0.55" stop-color="#FFD574"/><stop offset="1" stop-color="#ccaa5d"/></linearGradient>
+            <linearGradient id="robo-pudding-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-pudding-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-pudding-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-pudding-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-pudding-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-pudding-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-pudding-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c1a870"/><stop offset="1" stop-color="#937a42"/></linearGradient>
+            <clipPath id="robo-pudding-clip"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></clipPath>
+            <clipPath id="robo-pudding-eyeclip"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-pudding-shadow)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+
+            <g fill="url(#robo-pudding-body)" stroke="url(#robo-pudding-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="none" stroke="#ad914f" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="none" stroke="#ffe8b3" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g clip-path="url(#robo-pudding-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M43 75Q46 35 100 35Q154 35 157 75Q143 67 140 76Q133 87 126 73Q121 65 107 71Q82 77 72 69Q60 65 58 77Q49 89 43 75" fill="#B8613D"/><ellipse cx="100" cy="52" rx="48" ry="17" fill="#D58652"/><path d="M65 50Q74 45 87 45" stroke="white" stroke-width="5" opacity=".55" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#8c7540"/><circle cx="100" cy="137" r="2.6" fill="#8c7540"/><circle cx="109" cy="137" r="2.6" fill="#8c7540"/><circle cx="63" cy="79" r="3.2" fill="#998046"/><circle cx="62.2" cy="78.2" r="1.2" fill="#ffe6ac"/><circle cx="137" cy="79" r="3.2" fill="#998046"/><circle cx="136.2" cy="78.2" r="1.2" fill="#ffe6ac"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#b39551"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#ffe4a5" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#robo-pudding-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-pudding-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-pudding-eye)"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-pudding-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#robo-pudding-dots)"/></g>
+            </g>
+    </svg>

@@ -1,5 +1,5 @@
-<svg viewBox="0 0 1320 2000" width="1320" height="2000" xmlns="http://www.w3.org/2000/svg">
-<rect width="1320" height="2000" fill="#222327"/>
+<svg viewBox="0 0 1320 2500" width="1320" height="2500" xmlns="http://www.w3.org/2000/svg">
+<rect width="1320" height="2500" fill="#222327"/>
 <svg x="20" y="8" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="bell" data-robo-motion="off" role="img">
         <title>Bell robot</title>
         <defs>
@@ -1505,4 +1505,334 @@
                 <g clip-path="url(#sheet-brother-eyeclip)"><rect x="62" y="92" width="76" height="40" fill="url(#sheet-brother-dots)"/></g>
             </g>
     </svg><text x="110" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Brother</text>
+<svg x="240" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="mochi" data-robo-motion="off" role="img">
+        <title>Mochi robot</title>
+        <defs>
+            <linearGradient id="sheet-mochi-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffbdd1"/><stop offset="0.55" stop-color="#FFAAC4"/><stop offset="1" stop-color="#cc889d"/></linearGradient>
+            <linearGradient id="sheet-mochi-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-mochi-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-mochi-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-mochi-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-mochi-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-mochi-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-mochi-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c18f9e"/><stop offset="1" stop-color="#936270"/></linearGradient>
+            <clipPath id="sheet-mochi-clip"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-mochi-shadow)"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+
+            <g fill="url(#sheet-mochi-body)" stroke="url(#sheet-mochi-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g fill="none" stroke="#ad7485" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g fill="none" stroke="#ffd0df" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g clip-path="url(#sheet-mochi-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M65 69Q74 60 91 59" stroke="white" stroke-width="7" opacity=".6" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="100" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="109" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="63" cy="79" r="3.2" fill="#996676"/><circle cx="62.2" cy="78.2" r="1.2" fill="#ffccdc"/><circle cx="137" cy="79" r="3.2" fill="#996676"/><circle cx="136.2" cy="78.2" r="1.2" fill="#ffccdc"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#b37789"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#ffc8d9" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-mochi-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-mochi-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M74.72,108.024 Q83.36,95.928 92,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/><path d="M108,108.024 Q116.64,95.928 125.28,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/></g></g>
+                <g fill="url(#sheet-mochi-eye)"></g><g stroke="#D4F7FF"><path d="M74.72,108.024 Q83.36,95.928 92,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/><path d="M108,108.024 Q116.64,95.928 125.28,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
+
+            </g>
+    </svg><text x="330" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Mochi</text>
+<svg x="460" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="pudding" data-robo-motion="off" role="img">
+        <title>Pudding robot</title>
+        <defs>
+            <linearGradient id="sheet-pudding-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffde93"/><stop offset="0.55" stop-color="#FFD574"/><stop offset="1" stop-color="#ccaa5d"/></linearGradient>
+            <linearGradient id="sheet-pudding-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-pudding-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-pudding-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-pudding-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-pudding-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-pudding-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-pudding-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c1a870"/><stop offset="1" stop-color="#937a42"/></linearGradient>
+            <clipPath id="sheet-pudding-clip"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></clipPath>
+            <clipPath id="sheet-pudding-eyeclip"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-pudding-shadow)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+
+            <g fill="url(#sheet-pudding-body)" stroke="url(#sheet-pudding-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="none" stroke="#ad914f" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="none" stroke="#ffe8b3" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g clip-path="url(#sheet-pudding-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M43 75Q46 35 100 35Q154 35 157 75Q143 67 140 76Q133 87 126 73Q121 65 107 71Q82 77 72 69Q60 65 58 77Q49 89 43 75" fill="#B8613D"/><ellipse cx="100" cy="52" rx="48" ry="17" fill="#D58652"/><path d="M65 50Q74 45 87 45" stroke="white" stroke-width="5" opacity=".55" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#8c7540"/><circle cx="100" cy="137" r="2.6" fill="#8c7540"/><circle cx="109" cy="137" r="2.6" fill="#8c7540"/><circle cx="63" cy="79" r="3.2" fill="#998046"/><circle cx="62.2" cy="78.2" r="1.2" fill="#ffe6ac"/><circle cx="137" cy="79" r="3.2" fill="#998046"/><circle cx="136.2" cy="78.2" r="1.2" fill="#ffe6ac"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#b39551"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#ffe4a5" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-pudding-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-pudding-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-pudding-eye)"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-pudding-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-pudding-dots)"/></g>
+            </g>
+    </svg><text x="550" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Pudding</text>
+<svg x="680" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="sprout" data-robo-motion="off" role="img">
+        <title>Sprout robot</title>
+        <defs>
+            <linearGradient id="sheet-sprout-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9fe4bd"/><stop offset="0.55" stop-color="#84DDAB"/><stop offset="1" stop-color="#6ab189"/></linearGradient>
+            <linearGradient id="sheet-sprout-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-sprout-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-sprout-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-sprout-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-sprout-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-sprout-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-sprout-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#79ad90"/><stop offset="1" stop-color="#4b7f62"/></linearGradient>
+            <clipPath id="sheet-sprout-clip"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></clipPath>
+            <clipPath id="sheet-sprout-eyeclip"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-sprout-shadow)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+
+            <g fill="url(#sheet-sprout-body)" stroke="url(#sheet-sprout-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="none" stroke="#5a9674" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="none" stroke="#bbecd1" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g clip-path="url(#sheet-sprout-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M100 60Q96 48 104 34" stroke="#428C5B" stroke-width="8" fill="none"/><path d="M99 43Q65 50 58 21Q90 16 99 43" fill="#56B978"/><path d="M99 44Q106 10 145 16Q137 49 99 44" fill="#A2DE68"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#497a5e"/><circle cx="100" cy="137" r="2.6" fill="#497a5e"/><circle cx="109" cy="137" r="2.6" fill="#497a5e"/><circle cx="63" cy="79" r="3.2" fill="#4f8567"/><circle cx="62.2" cy="78.2" r="1.2" fill="#b5ebcd"/><circle cx="137" cy="79" r="3.2" fill="#4f8567"/><circle cx="136.2" cy="78.2" r="1.2" fill="#b5ebcd"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#5c9b78"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#afe9c8" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-sprout-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-sprout-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></g><g stroke="#32BFFF"><path d="M108,108.772 Q115.92,97.684 123.84,108.772" fill="none" stroke-linecap="round" stroke-width="4.7"/></g></g>
+                <g fill="url(#sheet-sprout-eye)"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></g><g stroke="#D4F7FF"><path d="M108,108.772 Q115.92,97.684 123.84,108.772" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
+                <g clip-path="url(#sheet-sprout-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-sprout-dots)"/></g>
+            </g>
+    </svg><text x="770" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Sprout</text>
+<svg x="900" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="jelly" data-robo-motion="off" role="img">
+        <title>Jelly robot</title>
+        <defs>
+            <linearGradient id="sheet-jelly-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c3b5ff"/><stop offset="0.55" stop-color="#B2A0FF"/><stop offset="1" stop-color="#8e80cc"/></linearGradient>
+            <linearGradient id="sheet-jelly-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-jelly-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-jelly-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-jelly-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-jelly-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-jelly-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-jelly-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#948ac1"/><stop offset="1" stop-color="#675c93"/></linearGradient>
+            <clipPath id="sheet-jelly-clip"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></clipPath>
+            <clipPath id="sheet-jelly-eyeclip"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-jelly-shadow)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+
+            <g fill="url(#sheet-jelly-body)" stroke="url(#sheet-jelly-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="none" stroke="#796dad" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="none" stroke="#d5cbff" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g clip-path="url(#sheet-jelly-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="71" cy="61" rx="15" ry="7" transform="rotate(-30 71 61)" fill="#FFFFFF" opacity=".6"/><circle cx="130" cy="58" r="7" fill="#FFFFFF" opacity=".35"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#62588c"/><circle cx="100" cy="137" r="2.6" fill="#62588c"/><circle cx="109" cy="137" r="2.6" fill="#62588c"/><circle cx="63" cy="79" r="3.2" fill="#6b6099"/><circle cx="62.2" cy="78.2" r="1.2" fill="#d1c6ff"/><circle cx="137" cy="79" r="3.2" fill="#6b6099"/><circle cx="136.2" cy="78.2" r="1.2" fill="#d1c6ff"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#7d70b3"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#cdc1ff" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-jelly-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-jelly-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-jelly-eye)"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-jelly-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-jelly-dots)"/></g>
+            </g>
+    </svg><text x="990" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Jelly</text>
+<svg x="1120" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="toast" data-robo-motion="off" role="img">
+        <title>Toast robot</title>
+        <defs>
+            <linearGradient id="sheet-toast-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#eeba8f"/><stop offset="0.55" stop-color="#E9A66F"/><stop offset="1" stop-color="#ba8559"/></linearGradient>
+            <linearGradient id="sheet-toast-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-toast-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-toast-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-toast-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-toast-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-toast-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-toast-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b48d6e"/><stop offset="1" stop-color="#865f40"/></linearGradient>
+            <clipPath id="sheet-toast-clip"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></clipPath>
+            <clipPath id="sheet-toast-eyeclip"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-toast-shadow)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+
+            <g fill="url(#sheet-toast-body)" stroke="url(#sheet-toast-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="none" stroke="#9e714b" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="none" stroke="#f3ceb0" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g clip-path="url(#sheet-toast-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M45 78C23 53 63 36 100 36C137 36 177 53 155 78L155 143Q155 159 138 159H62Q45 159 45 143Z" fill="#FFE7B9"/><g transform="rotate(-12 100 53)"><rect x="80" y="43" width="39" height="24" rx="7" fill="#FFC638"/><rect x="80" y="41" width="39" height="21" rx="7" fill="#FFE56C"/></g></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#805b3d"/><circle cx="100" cy="137" r="2.6" fill="#805b3d"/><circle cx="109" cy="137" r="2.6" fill="#805b3d"/><circle cx="63" cy="79" r="3.2" fill="#8c6443"/><circle cx="62.2" cy="78.2" r="1.2" fill="#f2caa9"/><circle cx="137" cy="79" r="3.2" fill="#8c6443"/><circle cx="136.2" cy="78.2" r="1.2" fill="#f2caa9"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#a3744e"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#f1c5a1" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-toast-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-toast-glow)" opacity="0.9"><g fill="#32BFFF"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-toast-eye)"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-toast-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-toast-dots)"/></g>
+            </g>
+    </svg><text x="1210" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Toast</text>
+<svg x="20" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="berry" data-robo-motion="off" role="img">
+        <title>Berry robot</title>
+        <defs>
+            <linearGradient id="sheet-berry-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ff989c"/><stop offset="0.55" stop-color="#FF7B80"/><stop offset="1" stop-color="#cc6266"/></linearGradient>
+            <linearGradient id="sheet-berry-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-berry-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-berry-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-berry-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-berry-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-berry-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-berry-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c17478"/><stop offset="1" stop-color="#93474a"/></linearGradient>
+            <clipPath id="sheet-berry-clip"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></clipPath>
+            <clipPath id="sheet-berry-eyeclip"><rect x="76.0" y="91.5" width="21.7" height="23.0" rx="6.9"/><rect x="102.3" y="91.5" width="21.7" height="23.0" rx="6.9"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-berry-shadow)"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+
+            <g fill="url(#sheet-berry-body)" stroke="url(#sheet-berry-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g fill="none" stroke="#ad5457" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g fill="none" stroke="#ffb6b9" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g clip-path="url(#sheet-berry-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M100 51Q78 70 55 58L76 41L57 27Q85 21 99 34Q114 16 143 25L124 42L145 58Q118 66 100 51" fill="#76C67B"/><path d="M99 41L106 21" stroke="#69A35B" stroke-width="8"/><path d="M50 74l2 4M149 74l-2 4M75 140l2 4M125 140l-2 4M100 155v4" stroke="#FFE8AF" stroke-width="4"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#8c4446"/><circle cx="100" cy="137" r="2.6" fill="#8c4446"/><circle cx="109" cy="137" r="2.6" fill="#8c4446"/><circle cx="63" cy="79" r="3.2" fill="#994a4d"/><circle cx="62.2" cy="78.2" r="1.2" fill="#ffb0b3"/><circle cx="137" cy="79" r="3.2" fill="#994a4d"/><circle cx="136.2" cy="78.2" r="1.2" fill="#ffb0b3"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#b3565a"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#ffa9ac" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#sheet-berry-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-berry-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="76.0" y="91.5" width="21.7" height="23.0" rx="6.9"/><rect x="102.3" y="91.5" width="21.7" height="23.0" rx="6.9"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-berry-eye)"><rect x="76.0" y="91.5" width="21.7" height="23.0" rx="6.9"/><rect x="102.3" y="91.5" width="21.7" height="23.0" rx="6.9"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-berry-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-berry-dots)"/></g>
+            </g>
+    </svg><text x="110" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Berry</text>
+<svg x="240" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush mochi" data-robo-motion="off" role="img">
+        <title>Plush Mochi robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-mochi-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-mochi-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-mochi-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-mochi-shadow)"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g fill="#FFAAC4"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g fill="url(#sheet-plush-mochi-fabric)"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M21 126 C21 89 52 43 100 43 C148 43 179 89 179 126 C179 159 146 167 100 167 C54 167 21 159 21 126Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M65 69Q74 60 91 59" stroke="white" stroke-width="7" opacity=".6" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="100" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="109" cy="137" r="2.6" fill="#8c5e6c"/><circle cx="60" cy="84" r="3.2" fill="#996676"/><circle cx="59.2" cy="83.2" r="1.2" fill="#ffccdc"/><circle cx="140" cy="84" r="3.2" fill="#996676"/><circle cx="139.2" cy="83.2" r="1.2" fill="#ffccdc"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-mochi-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,106 Q75,91 85,106" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,106 Q125,91 135,106" fill="none" stroke="currentColor" stroke-width="8"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,106 Q75,91 85,106" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,106 Q125,91 135,106" fill="none" stroke="currentColor" stroke-width="8"/></g>
+            </g>
+    </svg><text x="330" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Mochi</text>
+<svg x="460" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush pudding" data-robo-motion="off" role="img">
+        <title>Plush Pudding robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-pudding-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-pudding-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-pudding-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-pudding-shadow)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="#FFD574"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g fill="url(#sheet-plush-pudding-fabric)"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M27 134L47 64Q53 40 100 40Q147 40 153 64L173 134C187 177 13 177 27 134Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M43 75Q46 35 100 35Q154 35 157 75Q143 67 140 76Q133 87 126 73Q121 65 107 71Q82 77 72 69Q60 65 58 77Q49 89 43 75" fill="#B8613D"/><ellipse cx="100" cy="52" rx="48" ry="17" fill="#D58652"/><path d="M65 50Q74 45 87 45" stroke="white" stroke-width="5" opacity=".55" fill="none"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#8c7540"/><circle cx="100" cy="137" r="2.6" fill="#8c7540"/><circle cx="109" cy="137" r="2.6" fill="#8c7540"/><circle cx="60" cy="84" r="3.2" fill="#998046"/><circle cx="59.2" cy="83.2" r="1.2" fill="#ffe6ac"/><circle cx="140" cy="84" r="3.2" fill="#998046"/><circle cx="139.2" cy="83.2" r="1.2" fill="#ffe6ac"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-pudding-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g>
+            </g>
+    </svg><text x="550" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Pudding</text>
+<svg x="680" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush sprout" data-robo-motion="off" role="img">
+        <title>Plush Sprout robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-sprout-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-sprout-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-sprout-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-sprout-shadow)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="#84DDAB"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="url(#sheet-plush-sprout-fabric)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M100 60Q96 48 104 34" stroke="#428C5B" stroke-width="8" fill="none"/><path d="M99 43Q65 50 58 21Q90 16 99 43" fill="#56B978"/><path d="M99 44Q106 10 145 16Q137 49 99 44" fill="#A2DE68"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#497a5e"/><circle cx="100" cy="137" r="2.6" fill="#497a5e"/><circle cx="109" cy="137" r="2.6" fill="#497a5e"/><circle cx="60" cy="84" r="3.2" fill="#4f8567"/><circle cx="59.2" cy="83.2" r="1.2" fill="#b5ebcd"/><circle cx="140" cy="84" r="3.2" fill="#4f8567"/><circle cx="139.2" cy="83.2" r="1.2" fill="#b5ebcd"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-sprout-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><path d="M118 97l12 8h-12" fill="none" stroke="currentColor" stroke-width="7"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><path d="M118 97l12 8h-12" fill="none" stroke="currentColor" stroke-width="7"/></g>
+            </g>
+    </svg><text x="770" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Sprout</text>
+<svg x="900" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush jelly" data-robo-motion="off" role="img">
+        <title>Plush Jelly robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-jelly-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-jelly-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-jelly-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-jelly-shadow)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="#B2A0FF"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g fill="url(#sheet-plush-jelly-fabric)"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M27 119C27 64 58 33 100 33C142 33 173 64 173 119C190 146 162 177 143 153Q126 183 101 158Q76 183 56 153C35 176 9 144 27 119Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="71" cy="61" rx="15" ry="7" transform="rotate(-30 71 61)" fill="#FFFFFF" opacity=".6"/><circle cx="130" cy="58" r="7" fill="#FFFFFF" opacity=".35"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#62588c"/><circle cx="100" cy="137" r="2.6" fill="#62588c"/><circle cx="109" cy="137" r="2.6" fill="#62588c"/><circle cx="60" cy="84" r="3.2" fill="#6b6099"/><circle cx="59.2" cy="83.2" r="1.2" fill="#d1c6ff"/><circle cx="140" cy="84" r="3.2" fill="#6b6099"/><circle cx="139.2" cy="83.2" r="1.2" fill="#d1c6ff"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-jelly-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="101" r="8"/><circle cx="126" cy="101" r="8"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="101" r="8"/><circle cx="126" cy="101" r="8"/></g>
+            </g>
+    </svg><text x="990" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Jelly</text>
+<svg x="1120" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush toast" data-robo-motion="off" role="img">
+        <title>Plush Toast robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-toast-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-toast-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-toast-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-toast-shadow)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="#E9A66F"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="url(#sheet-plush-toast-fabric)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M45 78C23 53 63 36 100 36C137 36 177 53 155 78L155 143Q155 159 138 159H62Q45 159 45 143Z" fill="#FFE7B9"/><g transform="rotate(-12 100 53)"><rect x="80" y="43" width="39" height="24" rx="7" fill="#FFC638"/><rect x="80" y="41" width="39" height="21" rx="7" fill="#FFE56C"/></g></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#805b3d"/><circle cx="100" cy="137" r="2.6" fill="#805b3d"/><circle cx="109" cy="137" r="2.6" fill="#805b3d"/><circle cx="60" cy="84" r="3.2" fill="#8c6443"/><circle cx="59.2" cy="83.2" r="1.2" fill="#f2caa9"/><circle cx="140" cy="84" r="3.2" fill="#8c6443"/><circle cx="139.2" cy="83.2" r="1.2" fill="#f2caa9"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-toast-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g>
+            </g>
+    </svg><text x="1210" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Toast</text>
+<svg x="20" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush berry" data-robo-motion="off" role="img">
+        <title>Plush Berry robot</title>
+        <defs>
+            <radialGradient id="sheet-plush-berry-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
+            <filter id="sheet-plush-berry-glow" x="-75%" y="-150%" width="250%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="sheet-plush-berry-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <g class="rb-body">
+            <g fill="#000" opacity=".3" transform="translate(0 8)" filter="url(#sheet-plush-berry-shadow)"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g fill="#FF7B80"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g fill="url(#sheet-plush-berry-fabric)"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none"><path d="M32 91C26 48 57 33 100 42C143 33 174 48 168 91C157 139 123 174 100 174C77 174 43 139 32 91Z"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M100 51Q78 70 55 58L76 41L57 27Q85 21 99 34Q114 16 143 25L124 42L145 58Q118 66 100 51" fill="#76C67B"/><path d="M99 41L106 21" stroke="#69A35B" stroke-width="8"/><path d="M50 74l2 4M149 74l-2 4M75 140l2 4M125 140l-2 4M100 155v4" stroke="#FFE8AF" stroke-width="4"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><path d="M91 114Q100 126 109 114" stroke="#412739" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <g class="rb-light" opacity=".45"><circle cx="91" cy="137" r="2.6" fill="#8c4446"/><circle cx="100" cy="137" r="2.6" fill="#8c4446"/><circle cx="109" cy="137" r="2.6" fill="#8c4446"/><circle cx="60" cy="84" r="3.2" fill="#994a4d"/><circle cx="59.2" cy="83.2" r="1.2" fill="#ffb0b3"/><circle cx="140" cy="84" r="3.2" fill="#994a4d"/><circle cx="139.2" cy="83.2" r="1.2" fill="#ffb0b3"/><rect x="90" y="78" width="20" height="4" rx="2" fill="#FFFFFF" opacity="0.9"/></g>
+        </g>
+            <g class="rb-eyes">
+                <g filter="url(#sheet-plush-berry-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><rect x="122" y="95" width="8" height="14" rx="4"/></g></g>
+                <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><rect x="122" y="95" width="8" height="14" rx="4"/></g>
+            </g>
+    </svg><text x="110" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Berry</text>
 </svg>
