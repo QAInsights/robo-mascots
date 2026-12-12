@@ -16,21 +16,43 @@ const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
-const rolls = new Map<string, { color: string; eyes: EyeKind }>();
+const rolls = new Map<string, { color: string; eyes: EyeKind; icon: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
 let busy = false;
 let serial = 0;
 let faviconTicket = 0;
+let lastPalette = picked('palette');
+
+function randomItem<T>(items: readonly T[]): T {
+    return items[Math.floor(Math.random() * items.length)]!;
+}
 
 function reroll() {
     for (const robot of MASCOTS) {
         rolls.set(robot.name, {
             color: BODY_COLORS[Math.floor(Math.random() * BODY_COLORS.length)]!,
             eyes: EYE_KINDS[Math.floor(Math.random() * EYE_KINDS.length)]!,
+            icon: Math.floor(Math.random() * 3) === 0 ? randomItem(ICONS).name : null,
         });
     }
+}
+
+function rollShared() {
+    eyeColor = randomItem(EYE_COLORS);
+    for (const name of ['screws', 'dots', 'light', 'shadow', 'glow', 'blink', 'bob', 'look']) {
+        field(name).checked = Math.random() < 0.5;
+    }
+    field('speed').value = ((6 + Math.floor(Math.random() * 15)) / 5).toFixed(1);
+
+    const backdrop = randomItem(['none', '#16171A', '#F4F5F6', 'custom']);
+    form.querySelector<HTMLInputElement>(`input[name="backdrop"][value="${backdrop}"]`)!.checked = true;
+    if (backdrop === 'custom') field('backdropColor').value = randomItem(BODY_COLORS);
+
+    const shape = randomItem(['square', 'rounded', 'circle']);
+    form.querySelector<HTMLInputElement>(`input[name="shape"][value="${shape}"]`)!.checked = true;
+    field('padding').value = String(Math.floor(Math.random() * 26));
 }
 
 function clearPaletteEdits(clearEyes = false) {
@@ -41,6 +63,13 @@ function clearPaletteEdits(clearEyes = false) {
             delete edit.icon;
         }
     }
+}
+
+function rollAll() {
+    reroll();
+    rollShared();
+    clearPaletteEdits(true);
+    renderAll();
 }
 
 function paletteColor(robot: Robot): string {
@@ -54,12 +83,13 @@ function paletteColor(robot: Robot): string {
 
 function lookFor(robot: Robot): Look {
     const edit = edits.get(robot.name);
+    const random = picked('palette') === 'random';
     const backdrop = picked('backdrop');
     return {
         color: edit?.color ?? paletteColor(robot),
-        eyes: edit?.eyes ?? (picked('palette') === 'random' ? rolls.get(robot.name)?.eyes : undefined) ?? robot.eyes,
+        eyes: edit?.eyes ?? (random ? rolls.get(robot.name)?.eyes : undefined) ?? robot.eyes,
         eyeColor,
-        icon: edit?.icon ?? null,
+        icon: edit?.icon !== undefined ? edit.icon : random ? rolls.get(robot.name)?.icon ?? null : null,
         screws: field('screws').checked,
         dots: field('dots').checked,
         light: field('light').checked,
@@ -219,13 +249,16 @@ form.addEventListener('input', (event) => {
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
     else if (input.name === 'icon') edit({ icon: input.value });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
-    else if (input.name === 'palette' || input.name === 'oneColor') {
-        if (input.name === 'palette' && input.value === 'random') {
-            reroll();
-            clearPaletteEdits(true);
-        } else {
-            clearPaletteEdits();
+    else if (input.name === 'palette') {
+        if (input.value === 'random') {
+            rollAll();
+            lastPalette = input.value;
+            return;
         }
+        clearPaletteEdits();
+        lastPalette = input.value;
+    } else if (input.name === 'oneColor') {
+        clearPaletteEdits();
     }
 
     if (input.name === 'format' || input.name === 'size' || input.name === 'customSize') {
@@ -251,11 +284,8 @@ form.addEventListener('input', (event) => {
     renderDownload();
 });
 
-form.querySelector<HTMLInputElement>('input[name="palette"][value="random"]')!.addEventListener('click', (event) => {
-    if (!(event.currentTarget as HTMLInputElement).checked) return;
-    reroll();
-    clearPaletteEdits(true);
-    renderAll();
+form.querySelector<HTMLInputElement>('input[name="palette"][value="random"]')!.addEventListener('click', () => {
+    if (lastPalette === 'random') rollAll();
 });
 
 $('studio').addEventListener('click', (event) => {
