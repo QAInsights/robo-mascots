@@ -69,6 +69,9 @@ function rollAll() {
     reroll();
     rollShared();
     clearPaletteEdits(true);
+    const alternatives = MASCOTS.filter((robot) => robot.name !== selected.name);
+    selected = randomItem(alternatives.length ? alternatives : MASCOTS);
+    paused = false;
     renderAll();
 }
 
