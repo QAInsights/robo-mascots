@@ -232,7 +232,7 @@ footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--m
     .editor :is(button, input) { scroll-margin-top: calc(var(--preview-height) + 12px); }
 }
 @media (width < 980px) or (height < 560px) {
-    .editor :is(button, input) { scroll-margin-top: 84px; }
+    .editor :is(.controls, button, input) { scroll-margin-top: 84px; }
     .title { position: sticky; top: 0; z-index: 2; min-height: 76px; padding: 6px 14px; flex-wrap: wrap; }
     .compact .title { border-bottom: 1px solid var(--line); }
     .compact #mini, #mini svg { display: block; }

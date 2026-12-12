@@ -32,7 +32,13 @@ window.addEventListener('resize', updateCompactPreview);
 window.addEventListener('scroll', updateCompactPreview, { passive: true });
 
 function showEditor() {
-    if (mobile.matches || editor.getBoundingClientRect().top < 0 || $('eyes').getBoundingClientRect().bottom > innerHeight) {
+    const eyesBottom = $('eyes').getBoundingClientRect().bottom;
+    if (!mobile.matches && compactPreview.matches) {
+        const previewVisible = editor.classList.contains('compact') || $('stage').getBoundingClientRect().top >= 0;
+        if (!previewVisible || $('colors').firstElementChild!.getBoundingClientRect().top < 76 || eyesBottom > innerHeight) {
+            editor.querySelector('.controls')!.scrollIntoView({ block: 'start' });
+        }
+    } else if (mobile.matches || editor.getBoundingClientRect().top < 0 || eyesBottom > innerHeight) {
         editor.scrollIntoView({ block: 'start' });
     }
 }
