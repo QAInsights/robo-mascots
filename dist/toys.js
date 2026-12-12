@@ -20,6 +20,7 @@ export const JELLY_BOTS = [
 const PLUSH_INK = '#412739';
 export const PLUSH = JELLY_BOTS.map((bot) => ({
     ...bot, name: `Plush ${bot.name}`, plushInk: PLUSH_INK,
+    deco: `${bot.deco}<path d="M91 114Q100 126 109 114" stroke="${PLUSH_INK}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`,
     visor: [53, 84, 94, 32, 16], screws: [[60, 84], [140, 84]], pill: [90, 78, 20, 4],
 }));
 export const stitchedEyes = {
@@ -47,7 +48,6 @@ export function plushArt(robot, id, details, ink) {
             <g transform="translate(8 8) scale(.92)" stroke="white" stroke-width="2.3" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55" fill="none">${robot.body}</g>
             ${robot.deco ?? ''}
             <g class="rb-light" opacity=".45">${details}</g>
-            <path d="M91 114Q100 126 109 114" stroke="${PLUSH_INK}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
         </g>
             <g class="rb-eyes">
                 <g filter="url(#${id}-glow)" opacity=".25">${eyes}</g>

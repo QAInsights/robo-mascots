@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { MASCOTS } from '../../src/index.ts';
+import { MASCOTS, PLUSH } from '../../src/index.ts';
 import { DEFAULT_EYE_COLOR, grey, mascotSvg, mix, pose, type Look } from './render.ts';
 
 const robot = (name: string) => MASCOTS.find((r) => r.name === name)!;
@@ -86,6 +86,16 @@ test('trim follows a custom grey body', () => {
     const svg = mascotSvg(robot('Fox'), { ...base('Fox'), color: '#333333' }, { size: 100, id: 'g' });
     expect(svg).toContain(mix('#333333', -0.5));
     expect(svg).not.toContain(grey(mix(robot('Fox').color, -0.5)));
+});
+
+test('Mono greys plush smiles independently of the eye colour', () => {
+    for (const toy of PLUSH) {
+        const look = { ...base(toy.name), color: grey(toy.color), eyeColor: '#FF6FA8' };
+        const svg = mascotSvg(toy, look, { size: 64, id: 'mono' });
+        expect(svg).toContain(`stroke="${grey(toy.plushInk!)}"`);
+        expect(svg).not.toContain(`stroke="${toy.plushInk}"`);
+        expect(svg).toContain('color="#FF6FA8"');
+    }
 });
 
 test('every detail switch changes every mascot', () => {
