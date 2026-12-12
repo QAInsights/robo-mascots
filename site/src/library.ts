@@ -65,7 +65,10 @@ export function initLibrary(options: {
     }
 
     button('save-design').onclick = () => {
-        if (store([options.current(), ...items])) announce('Saved to favourites in this browser.');
+        const job = options.current();
+        const key = designKey(job);
+        const others = readFavourites().filter((item) => designKey(item) !== key);
+        if (store([job, ...others])) announce('Saved to favourites in this browser.');
     };
     button('share').onclick = async () => {
         const link = location.origin + location.pathname + prefix + designKey(options.current());
@@ -129,8 +132,9 @@ export function initLibrary(options: {
         library.scrollTop = 0;
     };
     button('remove').onclick = () => {
-        const remove = selected();
-        if (confirm(`Remove ${remove.length} from favourites?`) && store(items.filter((job) => !remove.includes(job)))) render();
+        const remove = new Set(selected().map(designKey));
+        if (!confirm(`Remove ${remove.size} from favourites?`)) return;
+        if (store(readFavourites().filter((job) => !remove.has(designKey(job))))) render();
     };
     button('download-saved').onclick = () => {
         library.close();
