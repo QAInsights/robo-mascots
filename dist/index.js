@@ -103,6 +103,74 @@ export const ORIGINALS = [
     { name: 'Kettle', color: '#FF7A59', classic: true, body: '<path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/>', c: [96, 100], visor: [42, 64, 74, 72, 28], eyes: 'line', bar: [122, 95, 46, 7, -8], screws: [[176, 100]] },
 ];
 export const ROBOTS = [...BASE_ROBOTS, ...ANIMALS, ...ORIGINALS];
+const PEOPLE_INK = '#2A2B33';
+const PEOPLE_BROWN = '#5B3B2A';
+const PEOPLE_GREY = '#D3D6DC';
+const PEOPLE_AUBURN = '#8A4B2E';
+const peoplePath = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
+const adultHead = rr(50, 52, 100, 110, 46) + circ(45, 112, 9) + circ(155, 112, 9);
+const childHead = rr(52, 60, 96, 100, 46) + circ(45, 116, 9) + circ(155, 116, 9);
+const adultVisor = [60, 84, 80, 42, 19];
+const childVisor = [62, 92, 76, 40, 18];
+const capFringe = (y0 = 98, top = 42) => `M46,${y0} C44,56 70,${top} 102,${top} C134,${top} 158,58 154,${y0} C146,80 132,70 112,68 C92,74 70,72 56,82 Z`;
+const kidFringe = 'M48,102 C46,64 72,50 100,50 C128,50 154,64 152,102 C142,84 122,76 100,78 C78,76 58,84 48,102 Z';
+const auntCurls = Array.from({ length: 13 }, (_, i) => {
+    const a = (2 * Math.PI * i) / 13 - Math.PI / 2;
+    return circ((100 + 58 * Math.cos(a)).toFixed(1), (104 + 56 * Math.sin(a)).toFixed(1), 17);
+}).join('');
+const person = (name, color, body, visor, eyes, rest = {}) => ({ name, color, body, inset: body, c: [100, 108], visor, eyes, ...rest });
+export const PEOPLE = [
+    person('Man', '#E08A67', adultHead, adultVisor, 'pair', {
+        deco: peoplePath(capFringe(), PEOPLE_INK), dots: [100, 146],
+    }),
+    person('Woman', '#8DBE9E', adultHead, adultVisor, 'round', {
+        alt: PEOPLE_BROWN,
+        back: '<path d="M36,104 C34,48 66,34 100,34 C134,34 166,48 164,104 L166,164 Q150,176 136,164 L64,164 Q50,176 34,164 Z"/>',
+        deco: peoplePath('M46,96 C44,56 70,42 102,42 C134,42 158,58 154,96 C140,72 112,64 90,62 C74,70 58,80 46,96 Z', PEOPLE_BROWN),
+        dots: [100, 146],
+    }),
+    person('Girl', '#F0C95E', childHead, childVisor, 'round', {
+        alt: PEOPLE_INK, back: circ(52, 62, 20) + circ(148, 62, 20),
+        deco: peoplePath(kidFringe, PEOPLE_INK), dots: [100, 146],
+    }),
+    person('Boy', '#A996D6', childHead, childVisor, 'pair', {
+        deco: peoplePath('M48,102 C46,64 72,50 100,50 C128,50 154,64 152,102 L142,84 L130,92 L120,78 L106,90 L94,76 L82,90 L68,80 L58,92 Z', PEOPLE_AUBURN),
+        dots: [100, 146],
+    }),
+    person('Baby', '#9ED4E8', circ(100, 116, 50) + circ(45, 118, 9) + circ(155, 118, 9), [66, 98, 68, 36, 16], 'happy', {
+        deco: `<path d="M100,70 C90,58 100,46 112,52 C120,58 112,68 104,64" fill="none" stroke="${PEOPLE_INK}" stroke-width="5" stroke-linecap="round"/><g fill="#FFFFFF" opacity="0.28">${circ(70, 140, 8)}${circ(130, 140, 8)}</g>`,
+        dots: [100, 150],
+    }),
+    person('Grandpa', '#7FA6C8', adultHead, adultVisor, 'happy', {
+        deco: peoplePath('M42,108 C40,84 46,70 58,64 C60,80 58,94 56,108 Z', PEOPLE_GREY)
+            + peoplePath('M158,108 C160,84 154,70 142,64 C140,80 142,94 144,108 Z', PEOPLE_GREY)
+            + peoplePath('M78,144 C86,134 96,136 100,140 C104,136 114,134 122,144 C112,150 104,148 100,145 C96,148 88,150 78,144 Z', PEOPLE_GREY),
+    }),
+    person('Grandma', '#C9A0C8', adultHead, adultVisor, 'sleepy', {
+        alt: PEOPLE_GREY, back: circ(100, 38, 19) + circ(44, 98, 14) + circ(156, 98, 14),
+        deco: peoplePath('M46,100 C42,56 70,44 100,44 C130,44 158,56 154,100 C146,78 124,70 100,72 C76,70 54,78 46,100 Z', PEOPLE_GREY),
+        dots: [100, 146],
+    }),
+    person('Uncle', '#D9A066', adultHead, adultVisor, 'pair', {
+        deco: peoplePath('M46,92 L46,60 Q46,44 62,44 L138,44 Q154,44 154,60 L154,92 C144,76 122,72 100,72 C78,72 56,76 46,92 Z', PEOPLE_BROWN)
+            + peoplePath('M48,122 C50,152 72,170 100,170 C128,170 150,152 152,122 C142,140 124,150 100,150 C76,150 58,140 48,122 Z', PEOPLE_BROWN),
+    }),
+    person('Aunt', '#6FC0BE', adultHead, adultVisor, 'wink', {
+        alt: PEOPLE_INK, back: auntCurls, deco: peoplePath(capFringe(94, 40), PEOPLE_INK), dots: [100, 146],
+    }),
+    person('Sister', '#E7736B', childHead, childVisor, 'happy', {
+        alt: PEOPLE_AUBURN, back: rr(36, 96, 20, 64, 10) + rr(144, 96, 20, 64, 10),
+        deco: peoplePath(kidFringe, PEOPLE_AUBURN) + `<g fill="#F0C95E">${circ(46, 162, 6)}${circ(154, 162, 6)}</g>`,
+        dots: [100, 146],
+    }),
+    person('Brother', '#8FB4E8', childHead, childVisor, 'wink', {
+        deco: peoplePath('M46,96 C44,58 72,46 100,46 C128,46 156,58 154,96 Z', '#E7736B')
+            + peoplePath('M120,90 L170,90 Q180,96 170,102 L120,100 Z', '#C85A53')
+            + `<g fill="#C85A53">${circ(100, 46, 5)}</g>`,
+        dots: [100, 146],
+    }),
+];
+export const MASCOTS = [...ROBOTS, ...PEOPLE];
 function hashName(name) {
     let hash = 0x811c9dc5;
     for (let i = 0; i < name.length; i += 1) {
