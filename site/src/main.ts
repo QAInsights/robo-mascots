@@ -22,8 +22,8 @@ const editor = document.querySelector<HTMLElement>('.editor')!;
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 // RadioNodeList.value cannot uncheck a group, so sync each input explicitly.
-const syncRadios = (name: string, value: string) => {
-    form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((input) => { input.checked = input.value === value; });
+const syncRadios = (name: string, value: string, host?: HTMLElement) => {
+    (host ?? form).querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((input) => { input.checked = input.value === value; });
 };
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
@@ -189,7 +189,7 @@ function swatches(host: HTMLElement, group: string, colors: readonly string[], c
             `<label class="swatch" style="--c:${color}"><input type="radio" name="${group}" value="${color}"><span class="sr">${color}</span></label>`,
         ).join('');
     }
-    syncRadios(group, match ?? '');
+    syncRadios(group, match ?? '', host);
     custom.value = (current || fallback).toLowerCase();
     custom.classList.toggle('on', !!current && !match);
 }

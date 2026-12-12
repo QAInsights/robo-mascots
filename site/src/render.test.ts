@@ -46,57 +46,33 @@ test('full robot motion keeps the icon and body together but the backdrop outsid
 });
 
 
-test('wheels roll without slipping: rotation always equals travel over radius', () => {
+test('wheels spin in place at constant angular velocity while the body stays put', () => {
     const look: Look = { ...base('Hex'), parts: { ...defaultParts, base: 'Wheels' }, bob: true };
-    const radius = 17;
-    for (const t of [0, 0.1, 0.2, 0.3, 0.45, 0.5, 0.62, 0.8, 0.95, 1]) {
+    for (const t of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
         const at = pose(look, robot('Hex'), t);
-        // Rolling constraint: theta (radians) = x / r at every instant, with no independent spin.
-        expect(at.spin * Math.PI / 180 * radius).toBeCloseTo(at.x, 5);
+        // Constant angular velocity: exactly two whole turns per loop, no translation, no hopping.
+        expect(at.spin).toBeCloseTo(720 * t, 3);
         expect(at.y).toBe(0);
     }
-    // No drive or spin without the Wheels base, or with Bob off.
+    expect(pose(look, robot('Hex'), 1).spin % 360).toBe(0);
+    // No spin without the Wheels base, or with Bob off.
     expect(pose({ ...look, parts: defaultParts }, robot('Hex'), 0.35).spin).toBe(0);
     expect(pose({ ...look, bob: false }, robot('Hex'), 0.35).spin).toBe(0);
-    expect(pose({ ...look, bob: false }, robot('Hex'), 0.35).x).toBe(0);
-    // The loop ends where it starts, so the animation is seamless.
-    const start = pose(look, robot('Hex'), 0);
-    const end = pose(look, robot('Hex'), 1);
-    expect(end.x).toBeCloseTo(start.x, 5);
-    expect(end.spin).toBeCloseTo(start.spin, 5);
 });
 
-test('wheel frames and CSS keyframes share one motion curve', () => {
+test('wheel frames and spin animation agree, and Boots and Hover keep the vertical bob', () => {
     const look: Look = { ...base('Hex'), parts: { ...defaultParts, base: 'Wheels' }, bob: true };
     for (const t of [0.3, 0.62]) {
         const at = pose(look, robot('Hex'), t);
         const svg = mascotSvg(robot('Hex'), look, { size: 200, id: 'w', frame: t });
-        expect(svg).toContain(`class="rb-body" transform="translate(${at.x.toFixed(2)} 0.00)"`);
+        // The body does not slide sideways: translation is vertical only.
+        expect(svg).toContain('class="rb-body" transform="translate(0 0.00)"');
         expect(count(svg, `class="rb-wheel" transform="rotate(${at.spin.toFixed(2)})"`)).toBe(2);
         expect(count(svg, '<g')).toBe(count(svg, '</g>'));
     }
     const animated = mascotSvg(robot('Hex'), look, { size: 200, id: 'w', animate: true });
-    const moveKey = (kind: string) => {
-        const open = animated.indexOf(`@keyframes w-${kind}{`);
-        const block = animated.slice(open, animated.indexOf('}}', open) + 1);
-        return Object.fromEntries([...block.matchAll(/(\d+(?:\.\d+)?)%\{(?:translate|rotate):(-?\d+(?:\.\d+)?)/g)].map((k) => [Number(k[1]), Number(k[2])]));
-    };
-    const positions = moveKey('drive');
-    const angles = moveKey('spin');
-    // Same percentages in both rules, and every angle is exactly distance / radius at that step.
-    expect(Object.keys(positions)).toEqual(Object.keys(angles));
-    for (const [percent, x] of Object.entries(positions)) {
-        expect(angles[percent] * Math.PI / 180 * 17).toBeCloseTo(x, 1);
-    }
-    expect(positions[45]).toBeGreaterThan(0);
-    expect(positions[100]).toBe(0);
-    // The face travels with the rolling body in both render paths (eyes sit outside .rb-body).
-    for (const t of [0.3, 0.62]) {
-        const at = pose(look, robot('Hex'), t);
-        const framed = mascotSvg(robot('Hex'), look, { size: 200, id: 'w', frame: t });
-        expect(framed).toContain(`class="rb-bob" transform="translate(${at.x.toFixed(2)} 0.00)"`);
-    }
-    expect(animated).toContain(':is(.rb-body,.rb-bob){animation:w-drive');
+    expect(animated).toContain('@keyframes w-spin{0%{rotate:0deg}100%{rotate:720deg}}');
+    expect(animated).not.toContain('-drive');
     // Boots and Hover keep the ordinary vertical bob with no spin.
     for (const basePart of ['Boots', 'Hover'] as const) {
         const walking = mascotSvg(robot('Hex'), { ...look, parts: { ...defaultParts, base: basePart } }, { size: 200, id: 'w', animate: true });
@@ -105,14 +81,19 @@ test('wheel frames and CSS keyframes share one motion curve', () => {
     }
 });
 
-
 test('rotor spins whole turns, wave and claws oscillate, all seamlessly', () => {
     const mk = (parts: Partial<typeof defaultParts>) => ({ ...base('Hex'), parts: { ...defaultParts, ...parts }, bob: true }) as Look;
-    // Rotor: continuous spin, exactly two whole turns per loop so the loop is seamless.
+    // Rotor blades sweep edge-on in the horizontal plane: width follows cos(4*pi*t), flipping sign edge-on.
     const rotor = mk({ top: 'Rotor', hands: 'Mitts', base: 'Boots' });
-    expect(pose(rotor, robot('Hex'), 0).rotor).toBe(0);
-    expect(pose(rotor, robot('Hex'), 0.5).rotor).toBe(360);
-    expect(pose(rotor, robot('Hex'), 1).rotor % 360).toBe(0);
+    expect(pose(rotor, robot('Hex'), 0).rotor).toBeCloseTo(1, 5);
+    expect(pose(rotor, robot('Hex'), 0.125).rotor).toBeCloseTo(0, 5);
+    expect(pose(rotor, robot('Hex'), 0.25).rotor).toBeCloseTo(-1, 5);
+    expect(pose(rotor, robot('Hex'), 1).rotor).toBeCloseTo(1, 5);
+    // The sweep never moves the blades vertically, so spinning tips cannot be clipped by the canvas.
+    const spinning = mascotSvg(robot('Bloom'), rotor, { size: 200, id: 'r', frame: 0.37 });
+    const resting = mascotSvg(robot('Bloom'), { ...rotor, bob: false, blink: true }, { size: 200, id: 'r', frame: 0.37 });
+    expect(spinning.match(/rb-rotor" transform="scale\((-?[\d.]+) 1\)/)).toBeTruthy();
+    expect(resting).toContain('class="rb-rotor" transform="scale(1.000 1)"');
     // Wave oscillates around zero and returns to rest at the loop boundary.
     const wave = mk({ hands: 'Wave', top: 'Twin' });
     expect(pose(wave, robot('Hex'), 0).wave).toBe(0);
@@ -137,7 +118,7 @@ test('rotor spins whole turns, wave and claws oscillate, all seamlessly', () => 
     expect(animated).not.toContain('reverse');
     // No articulation with Bob off or without parts.
     expect(pose({ ...claw, bob: false }, robot('Hex'), 0.25).claw).toBe(0);
-    expect(pose(base('Hex'), robot('Hex'), 0.25).rotor).toBe(0);
+    expect(pose(base('Hex'), robot('Hex'), 0.25).rotor).toBe(1);
 });
 
 describe('mascotSvg', () => {
@@ -188,8 +169,8 @@ describe('mascotSvg', () => {
         const look = { ...base('Hex'), blink: true, bob: true, look: true };
         for (const t of [0, 1]) {
             const at = pose(look, robot('Hex'), t);
-            expect(Math.abs(at.x)).toBeLessThan(1e-9);
             expect(Math.abs(at.y)).toBeLessThan(1e-9);
+            expect(Math.abs(at.glance)).toBeLessThan(1e-9);
             expect(at.blink).toBe(1);
         }
         expect(pose(look, robot('Hex'), 0.5).y).toBeCloseTo(-6);
