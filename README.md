@@ -107,7 +107,7 @@ MIT
 
 Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes).
 
-Press `?` or tap **Actions** for shortcuts. You can turn them off there.
+Below the preview, **Share** copies an editable link and **Save** adds the design to favourites in this browser. Press `?` or tap **Actions** to view favourites, see shortcuts or turn them off.
 
 | Keys | Action |
 | --- | --- |
