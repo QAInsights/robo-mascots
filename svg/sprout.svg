@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="sprout" data-robo-motion="off" role="img">
+        <title>Sprout robot</title>
+        <defs>
+            <linearGradient id="robo-sprout-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9fe4bd"/><stop offset="0.55" stop-color="#84DDAB"/><stop offset="1" stop-color="#6ab189"/></linearGradient>
+            <linearGradient id="robo-sprout-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-sprout-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-sprout-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-sprout-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-sprout-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-sprout-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-sprout-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#79ad90"/><stop offset="1" stop-color="#4b7f62"/></linearGradient>
+            <clipPath id="robo-sprout-clip"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></clipPath>
+            <clipPath id="robo-sprout-eyeclip"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-sprout-shadow)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+
+            <g fill="url(#robo-sprout-body)" stroke="url(#robo-sprout-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="none" stroke="#5a9674" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g fill="none" stroke="#bbecd1" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M36 120 C28 81 49 53 100 53 C151 53 172 81 164 120 C158 155 144 169 100 169 C56 169 42 155 36 120Z"/></g>
+            <g clip-path="url(#robo-sprout-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M100 60Q96 48 104 34" stroke="#428C5B" stroke-width="8" fill="none"/><path d="M99 43Q65 50 58 21Q90 16 99 43" fill="#56B978"/><path d="M99 44Q106 10 145 16Q137 49 99 44" fill="#A2DE68"/></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#497a5e"/><circle cx="100" cy="137" r="2.6" fill="#497a5e"/><circle cx="109" cy="137" r="2.6" fill="#497a5e"/><circle cx="63" cy="79" r="3.2" fill="#4f8567"/><circle cx="62.2" cy="78.2" r="1.2" fill="#b5ebcd"/><circle cx="137" cy="79" r="3.2" fill="#4f8567"/><circle cx="136.2" cy="78.2" r="1.2" fill="#b5ebcd"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#5c9b78"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#afe9c8" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#robo-sprout-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-sprout-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></g><g stroke="#32BFFF"><path d="M108,108.772 Q115.92,97.684 123.84,108.772" fill="none" stroke-linecap="round" stroke-width="4.7"/></g></g>
+                <g fill="url(#robo-sprout-eye)"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></g><g stroke="#D4F7FF"><path d="M108,108.772 Q115.92,97.684 123.84,108.772" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
+                <g clip-path="url(#robo-sprout-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#robo-sprout-dots)"/></g>
+            </g>
+    </svg>

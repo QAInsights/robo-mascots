@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="toast" data-robo-motion="off" role="img">
+        <title>Toast robot</title>
+        <defs>
+            <linearGradient id="robo-toast-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#eeba8f"/><stop offset="0.55" stop-color="#E9A66F"/><stop offset="1" stop-color="#ba8559"/></linearGradient>
+            <linearGradient id="robo-toast-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-toast-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-toast-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-toast-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-toast-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-toast-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-toast-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b48d6e"/><stop offset="1" stop-color="#865f40"/></linearGradient>
+            <clipPath id="robo-toast-clip"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></clipPath>
+            <clipPath id="robo-toast-eyeclip"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-toast-shadow)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+
+            <g fill="url(#robo-toast-body)" stroke="url(#robo-toast-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="none" stroke="#9e714b" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g fill="none" stroke="#f3ceb0" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><path d="M38 83C6 49 56 27 100 27C144 27 194 49 162 83L162 145Q162 168 139 168H61Q38 168 38 145Z"/></g>
+            <g clip-path="url(#robo-toast-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g stroke-linecap="round" stroke-linejoin="round"><path d="M45 78C23 53 63 36 100 36C137 36 177 53 155 78L155 143Q155 159 138 159H62Q45 159 45 143Z" fill="#FFE7B9"/><g transform="rotate(-12 100 53)"><rect x="80" y="43" width="39" height="24" rx="7" fill="#FFC638"/><rect x="80" y="41" width="39" height="21" rx="7" fill="#FFE56C"/></g></g><ellipse cx="58" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/><ellipse cx="142" cy="125" rx="10" ry="5" fill="#F67082" opacity=".67"/>
+            <g class="rb-light"><circle cx="91" cy="137" r="2.6" fill="#805b3d"/><circle cx="100" cy="137" r="2.6" fill="#805b3d"/><circle cx="109" cy="137" r="2.6" fill="#805b3d"/><circle cx="63" cy="79" r="3.2" fill="#8c6443"/><circle cx="62.2" cy="78.2" r="1.2" fill="#f2caa9"/><circle cx="137" cy="79" r="3.2" fill="#8c6443"/><circle cx="136.2" cy="78.2" r="1.2" fill="#f2caa9"/><rect x="87" y="74" width="26" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="#a3744e"/>
+            <rect x="47" y="79" width="106" height="48" rx="24" fill="none" stroke="#f1c5a1" stroke-width="1.4" opacity="0.7"/>
+            <rect x="53" y="85" width="94" height="36" rx="18" fill="url(#robo-toast-visor)"/>
+            <rect x="63.8" y="89" width="42.300000000000004" height="4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-toast-glow)" opacity="0.9"><g fill="#32BFFF"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-toast-eye)"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-toast-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#robo-toast-dots)"/></g>
+            </g>
+    </svg>

@@ -1,3 +1,6 @@
+import { JELLY_BOTS, PLUSH, plushArt } from './toys.js';
+export { JELLY_BOTS, PLUSH } from './toys.js';
+
 type Point = readonly [number, number];
 type EyeKind = 'single' | 'pair' | 'line' | 'happy' | 'round' | 'wink' | 'tall' | 'sleepy' | 'dots';
 type Visor = readonly [number, number, number, number, number];
@@ -20,6 +23,8 @@ export type Robot = {
     bar?: readonly [number, number, number, number, number];
     screws?: readonly Point[];
     classic?: boolean;
+    /** Use a stitched face instead of a visor, with this thread colour. */
+    plushInk?: string;
 };
 
 const rr = (x: number, y: number, w: number, h: number, r: number) =>
@@ -219,7 +224,7 @@ export const PEOPLE: readonly Robot[] = [
     }),
 ];
 
-export const MASCOTS: readonly Robot[] = [...ROBOTS, ...PEOPLE];
+export const MASCOTS: readonly Robot[] = [...ROBOTS, ...PEOPLE, ...JELLY_BOTS, ...PLUSH];
 
 function hashName(name: string): number {
     let hash = 0x811c9dc5;
@@ -378,10 +383,15 @@ export function robotSvg(nameOrRobot: string | Robot, opts: RobotSvgOptions = {}
     const bar = robot.bar
         ? `<rect x="${robot.bar[0]}" y="${robot.bar[1]}" width="${robot.bar[2]}" height="${robot.bar[3]}" rx="3.5" fill="#FFFFFF"${soft} transform="rotate(${robot.bar[4]} ${robot.bar[0]} ${robot.bar[1]})"/>`
         : '';
-    const eyeRender = eyes(robot.eyes, robot.visor, id);
+    const details = speakerDots + screws + pill + slot + bar;
+    const start = `<svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" data-robo="${robot.name.toLowerCase()}" data-robo-motion="${motion}" ${accessibility}>
+        ${title}`;
+    if (robot.plushInk) return `${start}
+        ${plushArt(robot, id, details, robot.plushInk)}
+    </svg>`.replace(/[ \t]+(?=\r?\n)/g, '');
 
-    return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" data-robo="${robot.name.toLowerCase()}" data-robo-motion="${motion}" ${accessibility}>
-        ${title}
+    const eyeRender = eyes(robot.eyes, robot.visor, id);
+    return `${start}
         <defs>
             <linearGradient id="${id}-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${mix(robot.color, 0.22)}"/><stop offset="0.55" stop-color="${robot.color}"/><stop offset="1" stop-color="${mix(robot.color, -0.2)}"/></linearGradient>
             <linearGradient id="${id}-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
@@ -402,7 +412,7 @@ export function robotSvg(nameOrRobot: string | Robot, opts: RobotSvgOptions = {}
             <g fill="none" stroke="${mix(robot.color, 0.45)}" stroke-width="1.6" opacity="0.6" transform="translate(${cx} ${cy + 1.6}) scale(0.88) translate(${-cx} ${-cy})">${inset}</g>
             <g clip-path="url(#${id}-clip)"><ellipse cx="${cx - 30}" cy="${cy - 70}" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
             ${robot.deco ?? ''}
-            <g class="rb-light">${speakerDots}${screws}${pill}${slot}${bar}</g>
+            <g class="rb-light">${details}</g>
             <rect x="${vx - 6}" y="${vy - 6}" width="${vw + 12}" height="${vh + 12}" rx="${vr + 6}" fill="${mix(robot.color, -0.3)}"/>
             <rect x="${vx - 6}" y="${vy - 6}" width="${vw + 12}" height="${vh + 12}" rx="${vr + 6}" fill="none" stroke="${mix(robot.color, 0.35)}" stroke-width="1.4" opacity="0.7"/>
             <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vr}" fill="url(#${id}-visor)"/>

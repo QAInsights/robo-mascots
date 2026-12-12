@@ -1,3 +1,4 @@
+export { JELLY_BOTS, PLUSH } from './toys.js';
 type Point = readonly [number, number];
 type EyeKind = 'single' | 'pair' | 'line' | 'happy' | 'round' | 'wink' | 'tall' | 'sleepy' | 'dots';
 type Visor = readonly [number, number, number, number, number];
@@ -19,6 +20,8 @@ export type Robot = {
     bar?: readonly [number, number, number, number, number];
     screws?: readonly Point[];
     classic?: boolean;
+    /** Use a stitched face instead of a visor, with this thread colour. */
+    plushInk?: string;
 };
 export declare const ORIGINALS: readonly Robot[];
 export declare const ROBOTS: readonly Robot[];
@@ -32,4 +35,3 @@ type RobotSvgOptions = {
     title?: string;
 };
 export declare function robotSvg(nameOrRobot: string | Robot, opts?: RobotSvgOptions): string;
-export {};
