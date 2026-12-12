@@ -36,7 +36,10 @@ function reroll() {
 function clearPaletteEdits(clearEyes = false) {
     for (const edit of edits.values()) {
         delete edit.color;
-        if (clearEyes) delete edit.eyes;
+        if (clearEyes) {
+            delete edit.eyes;
+            delete edit.icon;
+        }
     }
 }
 
