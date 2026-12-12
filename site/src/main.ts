@@ -433,7 +433,7 @@ $('download').addEventListener('click', () => {
 });
 $('kit').addEventListener('click', () => void download([stageJob()], `${slug(stageRobot().name)}-icons`, true));
 $('download-all').addEventListener('click', () =>
-    download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'robo-mascots'),
+    download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'rob-the-bots'),
 );
 
 async function copy(button: HTMLElement, text: string, label: string) {

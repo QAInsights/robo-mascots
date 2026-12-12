@@ -1,4 +1,6 @@
-# Robo Mascots
+# Rob the Bots
+
+[Pick a bot. Make it yours. Get away with it for free.](https://robots.dosa.dev/)
 
 55 mascots as SVG: 22 robots, 10 robot animals, 11 robot people and 12 squishy toys. Names always pick the same robot or animal; people and toys are available in the gallery and Random.
 

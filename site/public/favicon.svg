@@ -1,5 +1,5 @@
 <svg viewBox="0 0 200 200" width="64" height="64" xmlns="http://www.w3.org/2000/svg" data-robo="hex" data-robo-motion="off" role="img">
-        <title>Robo Mascots</title>
+        <title>Rob the Bots</title>
         <defs>
             <linearGradient id="fav-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4ac1ba"/><stop offset="0.55" stop-color="#17AFA6"/><stop offset="1" stop-color="#128c85"/></linearGradient>
             <linearGradient id="fav-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>

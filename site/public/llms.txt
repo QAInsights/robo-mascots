@@ -1,4 +1,4 @@
-# Robo Mascots
+# Rob the Bots
 
 > 55 free, MIT-licensed mascots (22 robots, 10 robot animals, 11 robot people and 12 squishy toys) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that maps each name to the same robot or animal every time. People and toys are excluded from name selection.
 
