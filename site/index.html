@@ -152,6 +152,15 @@
                         <div class="eyes icons" id="icons" role="radiogroup" aria-labelledby="l-icons"></div>
                     </div>
 
+                    <div id="robot-builder" class="rows" hidden>
+                        <span id="l-view">View</span>
+                        <div class="chips even" style="--cols:2" role="radiogroup" aria-labelledby="l-view">
+                            <label class="chip"><input type="radio" name="robotView" value="original" checked><span>Original</span></label>
+                            <label class="chip"><input type="radio" name="robotView" value="full" aria-controls="robot-parts"><span>Full robot</span></label>
+                        </div>
+                        <div class="rows" id="robot-parts" hidden></div>
+                    </div>
+
                     <fieldset class="rows">
                         <legend id="scope">All mascots</legend>
                         <span id="l-eyecolor">Eye colour</span>

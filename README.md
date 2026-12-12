@@ -109,6 +109,8 @@ Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page fo
 
 Below the preview, **Share** copies an editable link and **Save** adds the design to favourites in this browser. Press `?` or tap **Actions** to view favourites, see shortcuts or turn them off.
 
+The 22 robots start in **Original** view. Choose **Full robot** below Face icon to customise the top, sides, torso, hands and base of just that robot. Switch back to **Original** to remove the parts. Shared links, favourites and downloads keep the selected view.
+
 | Keys | Action |
 | --- | --- |
 | `R`, `[`, `]` | Roll a design or move back and forward through the last 10 rolls, including edits. |

@@ -173,6 +173,8 @@ kbd {
 
 .rows { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px 14px; align-items: center; }
 .rows > span, .rows > label { color: var(--muted); font-size: 13.5px; }
+#robot-parts { grid-column: 1 / -1; }
+#robot-parts .chip span { padding-inline: 6px; }
 fieldset.rows { border-top: 1px solid var(--line); padding-top: 22px; }
 legend { float: left; width: 100%; grid-column: 1 / -1; font-size: 13.5px; font-weight: 600; padding: 0; }
 legend + * { clear: both; }

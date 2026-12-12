@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { MASCOTS } from '../../src/index.ts';
 import { applyLocks, designKey, parseDesign, RollHistory } from './design.ts';
 import type { Job } from './export.ts';
+import { defaultParts, partKeys, partOptions } from './full-robot.ts';
 import { mascotSvg } from './render.ts';
 
 const design = (index: number): Job => ({
@@ -57,6 +58,34 @@ test('a custom blue body stays blue after sharing with pink eyes', () => {
     const copy = parseDesign(designKey(job))!;
     const render = ({ robot, look }: Job) => mascotSvg(robot, look, { size: 64, id: 'test' });
     expect(render(copy)).toBe(render(job));
+});
+
+test('full robots round-trip separately from unchanged original links and favourites', () => {
+    const job = design(0);
+    const original = 'v1.Bell.F5BF3C.single.heart.FF6FA8.10010011.8.123456.circle.17';
+    expect(designKey(job)).toBe(original);
+    expect(parseDesign(original)).toEqual(job);
+    for (const part of partKeys) {
+        for (const value of partOptions[part]) {
+            job.look.parts = { ...defaultParts, [part]: value };
+            const key = designKey(job);
+            expect(key).not.toBe(original);
+            expect(parseDesign(key)).toEqual(job);
+        }
+    }
+    const key = designKey(job);
+    for (const bad of [key.replace('Bell', 'Dog'), key.replace('v2', 'v1'), key.replace('Twin', 'Pilot'), key + '.extra', key.slice(0, -1)]) {
+        expect(parseDesign(bad)).toBeNull();
+    }
+});
+
+test('only a locked mascot carries its opted-in body into a new roll', () => {
+    const current = design(0);
+    current.look.parts = defaultParts;
+    expect(applyLocks(current, design(1), []).look.parts).toBeUndefined();
+    const locked = applyLocks(current, design(1), ['mascot']);
+    expect(locked.robot).toBe(current.robot);
+    expect(locked.look.parts).toEqual(defaultParts);
 });
 
 test('plush favourites survive URL encoding and remain distinct from their jelly bots', () => {

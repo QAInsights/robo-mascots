@@ -4,6 +4,7 @@ import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, robotFor, type Robot } from
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
+import { defaultParts, partKeys, partOptions, supportsParts, type RobotParts } from './full-robot.ts';
 import { ICONS } from './icons.ts';
 import { initLibrary } from './library.ts';
 import { initShortcuts } from './shortcuts.ts';
@@ -12,7 +13,8 @@ import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, s
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
 const EYE_COLORS = [DEFAULT_EYE_COLOR, '#FFFFFF', '#FFC940', '#5CF08A', '#FF6FA8', '#FF5A47'];
-type Shared = Omit<Look, 'color' | 'eyes' | 'icon'>;
+type Edit = Partial<Pick<Look, 'color' | 'eyes' | 'icon' | 'parts'>>;
+type Shared = Omit<Look, keyof Edit>;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>('studio');
@@ -44,7 +46,8 @@ function showEditor() {
     }
 }
 
-const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
+const edits = new Map<string, Edit>();
+const lastParts = new WeakMap<Robot | Job, RobotParts>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
 const rolls = new RollHistory();
 let draft: Job | null = null;
@@ -153,6 +156,7 @@ function lookFor(robot: Robot): Look {
         color: edit?.color ?? paletteColor(robot),
         eyes: edit?.eyes ?? robot.eyes,
         icon: edit?.icon ?? null,
+        parts: edit?.parts,
         ...shared,
         eyeColor: shared.eyeColor || robot.plushInk || DEFAULT_EYE_COLOR,
     };
@@ -186,7 +190,7 @@ function eyeIcon(kind: EyeKind): string {
     }
     const sample = { ...ROBOTS.find((robot) => robot.name === 'Crate')!, eyes: kind };
     const [x, y, w, h] = sample.visor;
-    const look = { ...stageLook(), color: '#3A3D47', eyes: kind, icon: null, backdrop: null, padding: 0 };
+    const look = { ...stageLook(), parts: undefined, color: '#3A3D47', eyes: kind, icon: null, backdrop: null, padding: 0 };
     return mascotSvg(sample, look, { size: 40, id: `m${serial++}` })
         .replace('viewBox="0 0 200 200"', `viewBox="${x - 8} ${y - 8} ${w + 16} ${h + 16}"`);
 }
@@ -229,6 +233,12 @@ function renderPreview() {
     renderFavicon();
 }
 
+$('robot-parts').innerHTML = partKeys.map((key) => `
+    <span id="l-${key}">${key[0].toUpperCase() + key.slice(1)}</span>
+    <div class="chips" role="radiogroup" aria-labelledby="l-${key}">
+        ${partOptions[key].map(value => `<label class="chip"><input type="radio" name="${key}" value="${value}"><span>${value}</span></label>`).join('')}
+    </div>`).join('');
+
 function renderEditor() {
     const robot = stageRobot();
     const look = stageLook();
@@ -237,6 +247,12 @@ function renderEditor() {
     $('reset').hidden = !draft && !edits.has(selected.name);
     $('reset').textContent = draft ? 'Back to gallery' : 'Reset';
     $('scope').textContent = draft ? 'This mascot' : 'All mascots';
+    $('robot-builder').hidden = !supportsParts(robot.name);
+    $('robot-parts').hidden = !look.parts;
+    (form.elements.namedItem('robotView') as RadioNodeList).value = look.parts ? 'full' : 'original';
+    if (look.parts) {
+        for (const key of partKeys) (form.elements.namedItem(key) as RadioNodeList).value = look.parts[key];
+    }
     const { position, total, previous, next } = rolls.navigation(draft);
     $('position').textContent = position ? `${position} / ${total}` : '';
     $<HTMLButtonElement>('previous').disabled = !previous;
@@ -325,7 +341,7 @@ function select(robot: Robot) {
     renderAll();
 }
 
-function edit(change: { color?: string; eyes?: EyeKind; icon?: string | null }) {
+function edit(change: Edit) {
     if (draft) draft.look = { ...draft.look, ...change };
     else edits.set(selected.name, { ...edits.get(selected.name), ...change });
 }
@@ -335,7 +351,15 @@ form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'lock' || input.id === 'shortcuts') return;
-    if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
+    if (input.name === 'robotView') {
+        const source = draft ?? selected;
+        const parts = stageLook().parts;
+        if (parts) lastParts.set(source, parts);
+        edit({ parts: input.value === 'full' ? lastParts.get(source) ?? defaultParts : undefined });
+    } else if (input.closest('#robot-parts')) {
+        const parts = stageLook().parts;
+        if (parts) edit({ parts: { ...parts, [input.name]: input.value } });
+    } else if (input.name === 'color' || input.id === 'color-custom') edit({ color: input.value });
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
     else if (input.name === 'icon') edit({ icon: input.value });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
@@ -394,6 +418,7 @@ $('reset').addEventListener('click', () => {
         renderAll();
         return;
     }
+    lastParts.delete(selected);
     edits.delete(selected.name);
     renderAll();
 });
