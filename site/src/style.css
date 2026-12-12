@@ -98,9 +98,8 @@ input[type='color'].on::-moz-color-swatch { opacity: 1; }
 input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
 
 .editor {
-    position: sticky; top: var(--editor-top, 16px); align-self: start;
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    background: var(--panel); border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--panel); border-radius: 18px; overflow: clip;
 }
 .preview { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; background: var(--well); }
 .stage svg { max-width: 100%; height: auto; }
@@ -216,14 +215,31 @@ legend + * { clear: both; }
 
 footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--muted); font-size: 13.5px; }
 
-@media (width < 980px) {
-    .top, .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .top { align-items: start; padding-block: 20px 24px; }
-    .editor { position: static; overflow: clip; }
-    .editor :is(button, input) { scroll-margin-top: 84px; }
+@media (width >= 980px) {
+    .gallery {
+        position: sticky; top: 16px; max-height: calc(100dvh - 32px);
+        display: flex; flex-direction: column;
+    }
+    .bar { flex: none; }
+    .shelf { overflow-y: auto; scrollbar-width: thin; }
+    .editor { scroll-margin-top: 16px; }
+}
+@media (width >= 980px) and (height >= 560px) {
+    .editor { --preview-height: 272px; --controls-space: min(380px, 100dvh - var(--preview-height) - 16px); }
+    /* Release the sticky preview before it can cover the download controls. */
+    .preview { position: sticky; top: 0; z-index: 2; margin-bottom: var(--controls-space); }
+    .title { margin-top: calc(-1 * var(--controls-space)); }
+    .editor :is(button, input) { scroll-margin-top: calc(var(--preview-height) + 12px); }
+}
+@media (width < 980px) or (height < 560px) {
+    .editor :is(.controls, button, input) { scroll-margin-top: 84px; }
     .title { position: sticky; top: 0; z-index: 2; min-height: 76px; padding: 6px 14px; flex-wrap: wrap; }
     .compact .title { border-bottom: 1px solid var(--line); }
     .compact #mini, #mini svg { display: block; }
+}
+@media (width < 980px) {
+    .top, .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .top { align-items: start; padding-block: 20px 24px; }
     .controls { padding: 12px 14px; }
     .download { padding-inline: 14px; }
     .shelf { padding: 10px 0 8px; }

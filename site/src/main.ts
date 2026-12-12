@@ -21,19 +21,27 @@ const field = (name: string) => form.elements.namedItem(name) as HTMLInputElemen
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
-function updateEditorTop() {
-    editor.style.setProperty('--editor-top', `${Math.min(16, innerHeight - editor.offsetHeight - 16)}px`);
-    updateCompactPreview();
-}
-
 const mobile = matchMedia('(width < 980px)');
+const compactPreview = matchMedia('(width < 980px) or (height < 560px)');
 function updateCompactPreview() {
-    editor.classList.toggle('compact', mobile.matches && $('stage').getBoundingClientRect().bottom < 85);
+    editor.classList.toggle('compact', compactPreview.matches && $('stage').getBoundingClientRect().bottom < 85);
 }
-const editorObserver = new ResizeObserver(updateEditorTop);
+const editorObserver = new ResizeObserver(updateCompactPreview);
 editorObserver.observe(editor);
-window.addEventListener('resize', updateEditorTop);
+window.addEventListener('resize', updateCompactPreview);
 window.addEventListener('scroll', updateCompactPreview, { passive: true });
+
+function showEditor() {
+    const eyesBottom = $('eyes').getBoundingClientRect().bottom;
+    if (!mobile.matches && compactPreview.matches) {
+        const previewVisible = editor.classList.contains('compact') || $('stage').getBoundingClientRect().top >= 0;
+        if (!previewVisible || $('colors').firstElementChild!.getBoundingClientRect().top < 76 || eyesBottom > innerHeight) {
+            editor.querySelector('.controls')!.scrollIntoView({ block: 'start' });
+        }
+    } else if (mobile.matches || editor.getBoundingClientRect().top < 0 || eyesBottom > innerHeight) {
+        editor.scrollIntoView({ block: 'start' });
+    }
+}
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
@@ -360,7 +368,7 @@ form.addEventListener('input', (event) => {
 
 $('randomize').addEventListener('click', () => {
     randomize();
-    if (mobile.matches) editor.scrollIntoView({ block: 'start' });
+    showEditor();
 });
 $('roll').addEventListener('click', randomize);
 for (const direction of ['previous', 'next'] as const) {
@@ -376,6 +384,7 @@ $('studio').addEventListener('click', (event) => {
     if (!robot) return;
     select(robot);
     form.querySelector<HTMLElement>(`.tile[data-name="${robot.name}"]`)?.focus();
+    if (!mobile.matches) showEditor();
 });
 
 $('reset').addEventListener('click', () => {
@@ -471,4 +480,4 @@ initShortcuts();
 renderSnippet();
 renderAll();
 library.openLink();
-updateEditorTop();
+updateCompactPreview();
