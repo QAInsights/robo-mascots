@@ -99,7 +99,7 @@ input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
 
 .editor {
     position: sticky; top: var(--editor-top, 16px); align-self: start;
-    display: grid; grid-template-rows: auto auto auto;
+    display: grid;
     background: var(--panel); border-radius: 18px; overflow: hidden;
 }
 .preview { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; background: var(--well); }
@@ -110,7 +110,8 @@ input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
 .preview .link { position: absolute; left: 22px; bottom: 20px; }
 
 .controls { padding: 22px 22px 12px; display: grid; gap: 26px; align-content: start; }
-.title { display: flex; align-items: baseline; gap: 10px; }
+.title { display: flex; align-items: center; gap: 10px; padding: 20px 22px 0; background: var(--panel); }
+#mini { display: none; }
 .title h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
 .title span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13.5px; }
 .title .link { margin-left: auto; }
@@ -202,12 +203,25 @@ footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--m
 @media (width < 980px) {
     .top, .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .top { align-items: start; padding-block: 20px 24px; }
-    .editor { position: static; }
+    .editor { position: static; overflow: clip; }
+    .editor :is(button, input) { scroll-margin-top: 84px; }
+    .title { position: sticky; top: 0; z-index: 2; min-height: 76px; padding: 6px 14px; flex-wrap: wrap; }
+    .compact .title { border-bottom: 1px solid var(--line); }
+    .compact #mini, #mini svg { display: block; }
+    .controls { padding: 12px 14px; }
+    .download { padding-inline: 14px; }
     .shelf { padding: 10px 0 8px; }
     .grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 104px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 12px; padding-inline: 12px; scrollbar-width: thin; }
     .tile { scroll-snap-align: start; }
     .tile svg { width: 76px; }
     h3 { margin-left: 20px; }
+}
+
+@media (width < 480px) {
+    .compact #mascot-hex { display: none; }
+    .title h2 { font-size: 18px; }
+    .rows { grid-template-columns: 70px minmax(0, 1fr); gap: 16px 8px; }
+    .icons, .eyes { grid-template-columns: repeat(auto-fit, minmax(30px, 1fr)); }
 }
 
 @media (forced-colors: active) {

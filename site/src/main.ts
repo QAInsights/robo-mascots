@@ -2,7 +2,7 @@ import '@fontsource-variable/onest';
 import './style.css';
 import { MASCOTS, PEOPLE, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
 import { applyLocks, RollHistory } from './design.ts';
-import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, type Format, type Job } from './export.ts';
+import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
 import { initLibrary } from './library.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
@@ -26,6 +26,9 @@ function updateEditorTop() {
 const editorObserver = new ResizeObserver(updateEditorTop);
 editorObserver.observe(editor);
 window.addEventListener('resize', updateEditorTop);
+new IntersectionObserver(([entry]) => {
+    editor.classList.toggle('compact', entry.boundingClientRect.top < 0 && entry.intersectionRatio < 0.35);
+}, { threshold: [0, 0.35] }).observe($('stage'));
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
@@ -196,6 +199,7 @@ function renderPreview() {
     const look = stageLook();
     const moving = hasMotion(look);
     $('stage').innerHTML = mascotSvg(robot, look, { size: 232, id: `m${serial++}`, animate: !paused });
+    $('mini').innerHTML = mascotSvg(robot, look, { size: 60, id: 'mini-mascot', animate: !paused });
     $('stage').classList.toggle('checker', !look.backdrop);
     for (const size of [64, 32, 16]) $(`s${size}`).innerHTML = still(robot, size, look);
     $('pause').hidden = !moving;
@@ -382,13 +386,13 @@ $('name').addEventListener('input', () => {
     select(robot);
 });
 
-async function download(jobs: Job[], zipName: string) {
+async function download(jobs: Job[], zipName: string, kit = false) {
     if (busy) return;
     busy = true;
-    const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy'), $<HTMLButtonElement>('favourites')];
+    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
-        const files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
+        const files = kit ? await websiteKit(jobs[0]!) : await buildFiles(jobs, formats(), sizes(), (done, total) => {
             $('download').textContent = `Preparing ${done} of ${total}`;
         });
         save(files, zipName);
@@ -400,6 +404,7 @@ async function download(jobs: Job[], zipName: string) {
     } finally {
         busy = false;
         $<HTMLButtonElement>('favourites').disabled = false;
+        $<HTMLButtonElement>('kit').disabled = false;
         renderDownload();
     }
 }
@@ -407,6 +412,7 @@ async function download(jobs: Job[], zipName: string) {
 $('download').addEventListener('click', () => {
     void download([stageJob()], slug(stageRobot().name));
 });
+$('kit').addEventListener('click', () => void download([stageJob()], `${slug(stageRobot().name)}-icons`, true));
 $('download-all').addEventListener('click', () =>
     download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'robo-mascots'),
 );

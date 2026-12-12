@@ -95,6 +95,35 @@ function ico(pngs: Uint8Array[]): Uint8Array {
     return out;
 }
 
+export async function websiteKit(job: Job): Promise<OutFile[]> {
+    const png = (size: number) => raster(job, size, 'image/png');
+    const icons = [192, 512].map((size) => ({
+        src: `icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png',
+    }));
+    const manifest = {
+        name: job.robot.name, short_name: job.robot.name, icons,
+        start_url: './', display: 'standalone', theme_color: job.look.color,
+        background_color: job.look.backdrop ?? '#FFFFFF',
+    };
+    const tags = `<!-- Copy the icons and manifest to your site root. Edit the manifest name, then add these tags to <head>. -->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="${job.look.color}">
+`;
+    const encoder = new TextEncoder();
+    return [
+        { name: 'favicon.ico', data: ico(await Promise.all(ICO_SIZES.map(png))) },
+        { name: 'favicon.svg', data: encoder.encode(mascotSvg(job.robot, job.look, { size: 200, id: 'favicon' })) },
+        { name: 'apple-touch-icon.png', data: await png(180) },
+        { name: 'icon-192.png', data: await png(192) },
+        { name: 'icon-512.png', data: await png(512) },
+        { name: 'site.webmanifest', data: encoder.encode(JSON.stringify(manifest, null, 2)) },
+        { name: 'head.html', data: encoder.encode(tags) },
+    ];
+}
+
 export async function buildFiles(
     jobs: readonly Job[],
     formats: readonly Format[],
