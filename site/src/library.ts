@@ -36,12 +36,14 @@ export function initLibrary(options: {
         notice.hidden = !text;
     }
 
+    function clearLink() {
+        if (location.hash.startsWith(prefix)) history.replaceState(null, '', location.pathname + location.search);
+        linkedKey = null;
+    }
+
     function refresh() {
         const key = designKey(options.current());
-        if (linkedKey && linkedKey !== key) {
-            if (location.hash === prefix + linkedKey) history.replaceState(null, '', location.pathname + location.search);
-            linkedKey = null;
-        }
+        if (linkedKey && linkedKey !== key) clearLink();
         const saved = items.some((item) => designKey(item) === key);
         document.getElementById('save-label')!.textContent = saved ? 'Saved in favourites' : 'Save favourite';
         button('save-design').disabled = saved;
@@ -156,5 +158,5 @@ export function initLibrary(options: {
         document.querySelector('.editor')!.scrollIntoView({ block: 'start' });
     }
     window.addEventListener('hashchange', openLink);
-    return { refresh, openLink };
+    return { refresh, openLink, clearLink };
 }

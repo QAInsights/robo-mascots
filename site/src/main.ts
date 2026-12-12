@@ -288,6 +288,7 @@ function renderAll() {
 
 function leaveDraft() {
     if (!saved) return;
+    library.clearLink();
     writeShared(saved.shared);
     field('backdropColor').value = saved.customBackdrop;
     saved = null;
