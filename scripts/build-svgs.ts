@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROBOTS, robotSvg } from '../src/index.ts';
+import { MASCOTS, robotSvg } from '../src/index.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const svgDir = join(root, 'svg');
@@ -18,7 +18,7 @@ const escapeXml = (value: string) =>
 
 await mkdir(svgDir, { recursive: true });
 
-for (const robot of ROBOTS) {
+for (const robot of MASCOTS) {
     const name = slug(robot.name);
     const svg = robotSvg(robot, { size: 200, idPrefix: `robo-${name}`, title: `${robot.name} robot` });
     await writeFile(join(svgDir, `${name}.svg`), `${svg}\n`);
@@ -29,8 +29,8 @@ const tileWidth = 220;
 const tileHeight = 250;
 const iconSize = 180;
 const width = columns * tileWidth;
-const height = Math.ceil(ROBOTS.length / columns) * tileHeight;
-const tiles = ROBOTS.map((robot, index) => {
+const height = Math.ceil(MASCOTS.length / columns) * tileHeight;
+const tiles = MASCOTS.map((robot, index) => {
     const x = (index % columns) * tileWidth;
     const y = Math.floor(index / columns) * tileHeight;
     const svg = robotSvg(robot, {

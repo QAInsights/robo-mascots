@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="man" data-robo-motion="off" role="img">
+        <title>Man robot</title>
+        <defs>
+            <linearGradient id="robo-man-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#e7a488"/><stop offset="0.55" stop-color="#E08A67"/><stop offset="1" stop-color="#b36e52"/></linearGradient>
+            <linearGradient id="robo-man-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-man-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-man-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-man-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-man-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-man-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-man-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#af7d69"/><stop offset="1" stop-color="#81503b"/></linearGradient>
+            <clipPath id="robo-man-clip"><rect x="50" y="52" width="100" height="110" rx="46"/><circle cx="45" cy="112" r="9"/><circle cx="155" cy="112" r="9"/></clipPath>
+            <clipPath id="robo-man-eyeclip"><rect x="72.7" y="91.6" width="25.3" height="26.9" rx="8.1"/><rect x="102.0" y="91.6" width="25.3" height="26.9" rx="8.1"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-man-shadow)"><rect x="50" y="52" width="100" height="110" rx="46"/><circle cx="45" cy="112" r="9"/><circle cx="155" cy="112" r="9"/></g>
+
+            <g fill="url(#robo-man-body)" stroke="url(#robo-man-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="52" width="100" height="110" rx="46"/><circle cx="45" cy="112" r="9"/><circle cx="155" cy="112" r="9"/></g>
+            <g fill="none" stroke="#985e46" stroke-width="2.4" opacity="0.55" transform="translate(100 108) scale(0.88) translate(-100 -108)"><rect x="50" y="52" width="100" height="110" rx="46"/><circle cx="45" cy="112" r="9"/><circle cx="155" cy="112" r="9"/></g>
+            <g fill="none" stroke="#eebfab" stroke-width="1.6" opacity="0.6" transform="translate(100 109.6) scale(0.88) translate(-100 -108)"><rect x="50" y="52" width="100" height="110" rx="46"/><circle cx="45" cy="112" r="9"/><circle cx="155" cy="112" r="9"/></g>
+            <g clip-path="url(#robo-man-clip)"><ellipse cx="70" cy="38" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <path d="M46,98 C44,56 70,42 102,42 C134,42 158,58 154,98 C146,80 132,70 112,68 C92,74 70,72 56,82 Z" fill="#2A2B33"/>
+            <g class="rb-light"><circle cx="91" cy="146" r="2.6" fill="#7b4c39"/><circle cx="100" cy="146" r="2.6" fill="#7b4c39"/><circle cx="109" cy="146" r="2.6" fill="#7b4c39"/></g>
+            <rect x="54" y="78" width="92" height="54" rx="25" fill="#9d6148"/>
+            <rect x="54" y="78" width="92" height="54" rx="25" fill="none" stroke="#ebb39c" stroke-width="1.4" opacity="0.7"/>
+            <rect x="60" y="84" width="80" height="42" rx="19" fill="url(#robo-man-visor)"/>
+            <rect x="71.4" y="88" width="36" height="4.2" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-man-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="72.7" y="91.6" width="25.3" height="26.9" rx="8.1"/><rect x="102.0" y="91.6" width="25.3" height="26.9" rx="8.1"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-man-eye)"><rect x="72.7" y="91.6" width="25.3" height="26.9" rx="8.1"/><rect x="102.0" y="91.6" width="25.3" height="26.9" rx="8.1"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-man-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#robo-man-dots)"/></g>
+            </g>
+    </svg>

@@ -1,6 +1,6 @@
 # Robo Mascots
 
-> 32 free, MIT-licensed robot mascots (22 robots and 10 robot animals) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that returns the same mascot for the same name every time.
+> 43 free, MIT-licensed mascots (22 robots, 10 robot animals and 11 robot people) with a browser-based customizer at https://robots.dosa.dev/ and a TypeScript package that maps each name to the same robot or animal every time. People are selected from the gallery.
 
 ## What it does
 
@@ -13,6 +13,7 @@
 
 - Robots: Bell, Dome, Leaf, Star, Drop, Hex, Shield, Bloom, Capsule, Telly, Cog, Cloud, Arc, Crate, Cam, Bean, Comet, Arch, Block, Reel, Pebble, Kettle
 - Animals: Cat, Dog, Rabbit, Hamster, Fox, Bear, Owl, Panda, Lion, Peacock
+- People: Man, Woman, Girl, Boy, Baby, Grandpa, Grandma, Uncle, Aunt, Sister, Brother
 
 ## Use in code
 
@@ -21,10 +22,11 @@ npm install github:QAInsights/robo-mascots
 ```
 
 ```ts
-import { robotFor, robotSvg } from 'robo-mascots';
+import { PEOPLE, robotFor, robotSvg } from 'robo-mascots';
 
 robotFor('Ada').name;            // the same mascot for 'Ada' every time
 robotSvg('Ada', { size: 64 });   // SVG markup for that mascot
+robotSvg(PEOPLE.find((p) => p.name === 'Grandma')!);
 ```
 
 ## Links

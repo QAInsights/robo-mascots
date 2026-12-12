@@ -1,13 +1,25 @@
 import { describe, expect, test } from 'bun:test';
-import { ORIGINALS, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
+import { MASCOTS, ORIGINALS, PEOPLE, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
 
 describe('robo mascots', () => {
     test('defines 32 robots with distinct names and colours', () => {
         expect(ROBOTS).toHaveLength(32);
+        expect(PEOPLE.map((person) => person.name)).toEqual([
+            'Man', 'Woman', 'Girl', 'Boy', 'Baby', 'Grandpa', 'Grandma', 'Uncle', 'Aunt', 'Sister', 'Brother',
+        ]);
+        expect(PEOPLE).toHaveLength(11);
+        expect(MASCOTS).toHaveLength(43);
         expect(ORIGINALS).toHaveLength(5);
         expect(ROBOTS.slice(-ORIGINALS.length)).toEqual(ORIGINALS);
         expect(new Set(ROBOTS.map((robot) => robot.name)).size).toBe(32);
         expect(new Set(ROBOTS.map((robot) => robot.color)).size).toBe(32);
+    });
+
+    test('keeps people out of name-based robot selection', () => {
+        const people = new Set(PEOPLE.map((person) => person.name));
+        for (let index = 0; index < 2_000; index += 1) {
+            expect(people.has(robotFor(`people-check-${index}`).name)).toBe(false);
+        }
     });
 
     test('picks a deterministic robot for each name', () => {
@@ -33,7 +45,7 @@ describe('robo mascots', () => {
     });
 
     test('renders dimensions and uniquely names every local SVG reference', () => {
-        for (const robot of ROBOTS) {
+        for (const robot of MASCOTS) {
             const prefix = `test-${robot.name.toLowerCase()}`;
             const svg = robotSvg(robot, { size: 48, idPrefix: prefix });
             expect(svg).toContain('width="48"');
@@ -55,7 +67,7 @@ describe('robo mascots', () => {
     test('keeps every eye style within every robot visor', () => {
         const kinds = ['single', 'pair', 'line', 'happy', 'round', 'wink', 'tall', 'sleepy', 'dots'] as const;
 
-        for (const robot of ROBOTS) {
+        for (const robot of MASCOTS) {
             const [vx, , vw] = robot.visor;
             for (const eyes of kinds) {
                 const svg = robotSvg({ ...robot, eyes }, { idPrefix: `fit-${robot.name.toLowerCase()}-${eyes}` });
