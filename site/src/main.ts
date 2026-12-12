@@ -11,9 +11,18 @@ const EYE_COLORS = [DEFAULT_EYE_COLOR, '#FFFFFF', '#FFC940', '#5CF08A', '#FF6FA8
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>('studio');
+const editor = document.querySelector<HTMLElement>('.editor')!;
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
+
+function updateEditorTop() {
+    editor.style.setProperty('--editor-top', `${Math.min(16, innerHeight - editor.offsetHeight - 16)}px`);
+}
+
+const editorObserver = new ResizeObserver(updateEditorTop);
+editorObserver.observe(editor);
+window.addEventListener('resize', updateEditorTop);
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
@@ -357,3 +366,4 @@ if (!canEncodeWebp()) form.querySelector<HTMLInputElement>('input[name="format"]
 $('count').textContent = String(MASCOTS.length);
 renderSnippet();
 renderAll();
+updateEditorTop();
