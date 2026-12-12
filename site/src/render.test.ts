@@ -97,6 +97,16 @@ test('every detail switch changes every mascot', () => {
     }
 });
 
+test('plush eyes use the selected thread colour without recolouring the fabric', () => {
+    const name = 'Plush Mochi';
+    const look = { ...base(name), color: '#32BFFF', eyeColor: '#284723', blink: true, look: true };
+    const svg = mascotSvg(robot(name), look, { size: 64, id: 'plush', frame: 0.48 });
+    expect(svg).toContain('fill="#32BFFF"');
+    expect(svg).toContain('color="#284723"');
+    expect(svg).toContain('scale(1 0.100)');
+    expect(svg).not.toContain('-visor');
+});
+
 test('an icon takes the place of the eyes on every mascot', () => {
     for (const r of MASCOTS) {
         const eyes = mascotSvg(r, base(r.name), { size: 64, id: 'a' });

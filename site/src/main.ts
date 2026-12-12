@@ -1,6 +1,7 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { MASCOTS, PEOPLE, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
+import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
+import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
@@ -39,7 +40,8 @@ let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0
 const rolls = new RollHistory();
 let draft: Job | null = null;
 let saved: { shared: Shared; customBackdrop: string } | null = null;
-let eyeColor = DEFAULT_EYE_COLOR;
+// An empty selection keeps each gallery mascot's original eye colour.
+let eyeColor = '';
 let paused = false;
 let busy = false;
 let serial = 0;
@@ -137,11 +139,13 @@ function paletteColor(robot: Robot): string {
 
 function lookFor(robot: Robot): Look {
     const edit = edits.get(robot.name);
+    const shared = saved?.shared ?? readShared();
     return {
         color: edit?.color ?? paletteColor(robot),
         eyes: edit?.eyes ?? robot.eyes,
         icon: edit?.icon ?? null,
-        ...(saved?.shared ?? readShared()),
+        ...shared,
+        eyeColor: shared.eyeColor || robot.plushInk || DEFAULT_EYE_COLOR,
     };
 }
 
@@ -158,19 +162,22 @@ function sizes(): number[] {
 const formats = () => checked('format') as Format[];
 const still = (robot: Robot, size: number, look = lookFor(robot)) => mascotSvg(robot, look, { size, id: `m${serial++}` });
 
-function swatches(host: HTMLElement, group: string, colors: readonly string[], current: string, custom: HTMLInputElement) {
+function swatches(host: HTMLElement, group: string, colors: readonly string[], current: string, custom: HTMLInputElement, fallback = current) {
     const match = colors.find((color) => color.toLowerCase() === current.toLowerCase());
     host.innerHTML = [...new Set(colors)].map((color) =>
         `<label class="swatch" style="--c:${color}"><input type="radio" name="${group}" value="${color}"${color === match ? ' checked' : ''}><span class="sr">${color}</span></label>`,
     ).join('');
-    custom.value = current.toLowerCase();
-    custom.classList.toggle('on', !match);
+    custom.value = (current || fallback).toLowerCase();
+    custom.classList.toggle('on', !!current && !match);
 }
 
 function eyeIcon(kind: EyeKind): string {
+    if (stageRobot().plushInk) {
+        return `<svg viewBox="52 79 96 44" fill="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${stitchedEyes[kind]}</svg>`;
+    }
     const sample = { ...ROBOTS.find((robot) => robot.name === 'Crate')!, eyes: kind };
     const [x, y, w, h] = sample.visor;
-    const look = { ...readShared(), color: '#3A3D47', eyes: kind, icon: null, backdrop: null, padding: 0 };
+    const look = { ...stageLook(), color: '#3A3D47', eyes: kind, icon: null, backdrop: null, padding: 0 };
     return mascotSvg(sample, look, { size: 40, id: `m${serial++}` })
         .replace('viewBox="0 0 200 200"', `viewBox="${x - 8} ${y - 8} ${w + 16} ${h + 16}"`);
 }
@@ -181,6 +188,8 @@ function renderGallery() {
     $('robots').innerHTML = ROBOTS.filter((robot) => !ANIMALS.has(robot.name)).map(tile).join('');
     $('animals').innerHTML = ROBOTS.filter((robot) => ANIMALS.has(robot.name)).map(tile).join('');
     $('people').innerHTML = PEOPLE.map(tile).join('');
+    $('jelly-bots').innerHTML = JELLY_BOTS.map(tile).join('');
+    $('plush').innerHTML = PLUSH.map(tile).join('');
 }
 
 async function renderFavicon() {
@@ -224,7 +233,11 @@ function renderEditor() {
     $<HTMLButtonElement>('previous').disabled = !previous;
     $<HTMLButtonElement>('next').disabled = !next;
     swatches($('colors'), 'color', [paletteColor(robot), ...BODY_COLORS], look.color, $<HTMLInputElement>('color-custom'));
-    swatches($('eye-colors'), 'eyeColor', EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'));
+    const original = robot.plushInk ?? DEFAULT_EYE_COLOR;
+    $('original-eyes').hidden = !!draft;
+    $<HTMLInputElement>('eye-default').checked = !eyeColor;
+    $<HTMLInputElement>('eye-default').disabled = !!draft;
+    swatches($('eye-colors'), 'eyeColor', draft ? [original, ...EYE_COLORS] : EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'), original);
     $('eyes').innerHTML = EYE_KINDS.map((kind) =>
         `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes && !look.icon ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
     ).join('');

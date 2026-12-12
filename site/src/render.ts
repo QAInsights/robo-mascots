@@ -81,6 +81,7 @@ function styled(base: Robot, look: Look): Robot {
         ...robot,
         color: look.color,
         eyes: look.eyes,
+        plushInk: robot.plushInk ? look.eyeColor : undefined,
         alt: mono && robot.alt ? grey(robot.alt) : robot.alt,
         backDeco: mono ? greyAll(robot.backDeco) : robot.backDeco,
         deco: mono ? greyAll(retint(robot.deco, robot.color, look.color)) : recolor ? retint(robot.deco, robot.color, look.color) : robot.deco,
@@ -126,13 +127,13 @@ function motionCss(id: string, look: Look, robot: Robot): string {
 }
 
 /** The eyes group with an icon in it, built like the package's eyes so glow, eye colour and motion apply unchanged. */
-function iconFace(art: string, [vx, vy, vw, vh]: Robot['visor'], id: string): string {
+function iconFace(art: string, [vx, vy, vw, vh]: Robot['visor'], id: string, ink?: string): string {
     const side = Math.min(vw * 0.8, vh * 0.82);
     const scale = side / 24;
     const place = `transform="translate(${(vx + vw / 2 - side / 2).toFixed(1)} ${(vy + vh / 2 - side / 2).toFixed(1)}) scale(${scale.toFixed(3)})" fill="none" stroke-width="${(Math.max(5, side * 0.09) / scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
     return `<g class="rb-eyes">
-                <g filter="url(#${id}-glow)" opacity="0.9"><g ${place} stroke="#32BFFF">${art}</g></g>
-                <g ${place} stroke="#D4F7FF">${art}</g>
+                <g filter="url(#${id}-glow)" opacity="${ink ? 0.25 : 0.9}"><g ${place} stroke="${ink ?? '#32BFFF'}">${art}</g></g>
+                <g ${place} stroke="${ink ?? '#D4F7FF'}">${art}</g>
             </g>`;
 }
 
@@ -142,14 +143,20 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     let svg = robotSvg(styled(robot, look), { size: opts.size, idPrefix: id, title: opts.title });
 
     const icon = ICONS.find((candidate) => candidate.name === look.icon);
-    if (icon) svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => iconFace(icon.art, robot.visor, id));
+    if (icon) {
+        const [x, y, w, h, r] = robot.visor;
+        const face = robot.plushInk
+            ? iconFace(icon.art, [x, y - 5, w, h, r], id, look.eyeColor)
+            : iconFace(icon.art, robot.visor, id);
+        svg = svg.replace(/<g class="rb-eyes">[\s\S]*?\n {12}<\/g>/, () => face);
+    }
 
     const dropped = [look.shadow ? '' : `filter="url(#${id}-shadow)"`, look.glow ? '' : `filter="url(#${id}-glow)"`].filter(Boolean);
     if (dropped.length) {
         svg = svg.split('\n').filter((line) => !dropped.some((marker) => line.includes(marker))).join('\n');
     }
 
-    if (look.eyeColor.toLowerCase() !== DEFAULT_EYE_COLOR.toLowerCase()) {
+    if (!robot.plushInk && look.eyeColor.toLowerCase() !== DEFAULT_EYE_COLOR.toLowerCase()) {
         const c = look.eyeColor;
         const gradient = `<radialGradient id="${id}-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="${mix(c, 0.85)}"/><stop offset="0.8" stop-color="${mix(c, 0.45)}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
         svg = svg
@@ -178,7 +185,7 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
     }
 
     const at = pose(look, robot, opts.frame);
-    const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5);
+    const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5) - (icon && robot.plushInk ? 5 : 0);
     return svg
         .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(0 ${at.y.toFixed(2)})">`)
         .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)

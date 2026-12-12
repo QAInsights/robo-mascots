@@ -40,7 +40,7 @@ export const PLUSH: readonly Robot[] = JELLY_BOTS.map((bot): Robot => ({
     visor: [53, 84, 94, 32, 16], screws: [[60, 84], [140, 84]], pill: [90, 78, 20, 4],
 }));
 
-const stitchedEyes: Record<Robot['eyes'], string> = {
+export const stitchedEyes: Record<Robot['eyes'], string> = {
     pair: '<rect x="70" y="95" width="8" height="14" rx="4"/><rect x="122" y="95" width="8" height="14" rx="4"/>',
     single: '<circle cx="100" cy="100" r="9"/>',
     round: '<circle cx="74" cy="101" r="8"/><circle cx="126" cy="101" r="8"/>',

@@ -59,6 +59,16 @@ test('a custom blue body stays blue after sharing with pink eyes', () => {
     expect(render(copy)).toBe(render(job));
 });
 
+test('plush favourites survive URL encoding and remain distinct from their jelly bots', () => {
+    const job = design(MASCOTS.findIndex((robot) => robot.name === 'Plush Toast'));
+    const url = new URL('https://robots.dosa.dev/');
+    url.hash = 'design=' + designKey(job);
+    const key = url.hash.slice('#design='.length);
+    expect(key).toBe(designKey(job));
+    expect(parseDesign(key)).toEqual(job);
+    expect(parseDesign(key.replace('Plush%20Toast', 'Toast'))?.robot.name).toBe('Toast');
+});
+
 test('invalid design data cannot set arbitrary colours, names or form values', () => {
     const key = designKey(design(0));
     for (const bad of [null, 1, [], {}, key + '.extra', key.replace('v1', 'v2'), key.replace('Bell', 'Unknown'),
