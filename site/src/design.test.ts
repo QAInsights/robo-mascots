@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { MASCOTS } from '../../src/index.ts';
-import { applyLocks, RollHistory } from './design.ts';
+import { applyLocks, designKey, parseDesign, RollHistory } from './design.ts';
 import type { Job } from './export.ts';
 
 const design = (index: number): Job => ({
@@ -36,4 +36,25 @@ test('locks copy only selected properties, leaving effects free to change', () =
     expect(locked.look).toEqual({ ...current.look, glow: true });
     locked.look.color = '#FFFFFF';
     expect(current.look.color).not.toBe(locked.look.color);
+});
+
+test('editable links round-trip every mascot and every supported slider step', () => {
+    MASCOTS.forEach((_, index) => {
+        const job = design(index);
+        job.look.speed = (6 + index % 15) / 5;
+        job.look.padding = (index % 26) / 100;
+        if (index % 2) Object.assign(job.look, { icon: null, backdrop: null });
+        const restored = parseDesign(designKey(job));
+        expect(restored).toEqual(job);
+        expect(restored?.robot).toBe(job.robot);
+    });
+});
+
+test('invalid design data cannot set arbitrary colours, names or form values', () => {
+    const key = designKey(design(0));
+    for (const bad of [null, 1, [], {}, key + '.extra', key.replace('v1', 'v2'), key.replace('Bell', 'Unknown'),
+        key.replace('heart', 'zzz'), key.replace('123456', 'invalid'), key.replace('circle', 'bad'),
+        key.replace('single', 'bad'), key.replace('.8.', '.0.'), key.replace('.17', '.26')]) {
+        expect(parseDesign(bad)).toBeNull();
+    }
 });

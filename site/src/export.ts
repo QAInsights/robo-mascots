@@ -107,9 +107,13 @@ export async function buildFiles(
         files.push({ name, data });
         onProgress(files.length, total);
     };
+    const occurrences = new Map<string, number>();
     for (const job of jobs) {
         const name = slug(job.robot.name);
-        const prefix = jobs.length > 1 ? `${name}/` : '';
+        const number = (occurrences.get(name) ?? 0) + 1;
+        occurrences.set(name, number);
+        const folder = number === 1 ? name : `${name}-${number}`;
+        const prefix = jobs.length > 1 ? `${folder}/` : '';
         for (const format of formats) {
             if (format === 'svg') add(`${prefix}${name}.svg`, new TextEncoder().encode(exportSvg(job)));
             if (format === 'ico') {

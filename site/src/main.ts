@@ -4,6 +4,7 @@ import { MASCOTS, PEOPLE, ROBOTS, robotFor, type Robot } from '../../src/index.t
 import { applyLocks, RollHistory } from './design.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, type Format, type Job } from './export.ts';
 import { ICONS } from './icons.ts';
+import { initLibrary } from './library.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
@@ -190,6 +191,7 @@ async function renderFavicon() {
 }
 
 function renderPreview() {
+    library.refresh();
     const robot = stageRobot();
     const look = stageLook();
     const moving = hasMotion(look);
@@ -383,7 +385,7 @@ $('name').addEventListener('input', () => {
 async function download(jobs: Job[], zipName: string) {
     if (busy) return;
     busy = true;
-    const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy')];
+    const buttons = [$<HTMLButtonElement>('download'), $<HTMLButtonElement>('download-all'), $<HTMLButtonElement>('copy'), $<HTMLButtonElement>('favourites')];
     buttons.forEach((button) => { button.disabled = true; });
     try {
         const files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
@@ -393,17 +395,17 @@ async function download(jobs: Job[], zipName: string) {
         $('status').textContent = files.length === 1 ? `Downloaded ${files[0]!.name}` : `Downloaded ${files.length} files as ${zipName}.zip`;
     } catch (error) {
         console.error(error);
-        $('hint').textContent = 'The download could not be created. Try fewer or smaller sizes.';
-        $('hint').hidden = false;
+        $('notice').textContent = 'The download could not be created. Try fewer or smaller sizes.';
+        $('notice').hidden = false;
     } finally {
         busy = false;
+        $<HTMLButtonElement>('favourites').disabled = false;
         renderDownload();
     }
 }
 
 $('download').addEventListener('click', () => {
-    const robot = stageRobot();
-    void download([{ robot, look: stageLook() }], slug(robot.name));
+    void download([stageJob()], slug(stageRobot().name));
 });
 $('download-all').addEventListener('click', () =>
     download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'robo-mascots'),
@@ -428,7 +430,19 @@ for (const input of [$<HTMLInputElement>('color-custom'), $<HTMLInputElement>('e
 }
 
 if (!canEncodeWebp()) form.querySelector<HTMLInputElement>('input[name="format"][value="webp"]')?.closest('label')?.remove();
+const library = initLibrary({
+    current: stageJob,
+    open: openDraft,
+    exportSummary: () => {
+        if ($<HTMLButtonElement>('download').disabled) return null;
+        const types = formats();
+        const pixels = types.some((f) => f !== 'svg' && f !== 'ico') ? ` · ${sizes().join(', ')} px` : '';
+        return types.join(', ').toUpperCase() + pixels;
+    },
+    download: (jobs) => void download(jobs, 'robo-favourites'),
+});
 $('count').textContent = String(MASCOTS.length);
 renderSnippet();
 renderAll();
+library.openLink();
 updateEditorTop();

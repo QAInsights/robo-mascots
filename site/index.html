@@ -100,13 +100,20 @@
                                 <button type="button" class="tool arrow" id="next" aria-label="Next random design" title="Next random design">›</button>
                             </div>
                             <button type="button" class="tool" id="roll">Roll again</button>
+                            <div class="actions save-actions">
+                                <button type="button" class="tool" id="save-design" title="Save to favourites on this device">Save</button>
+                                <button type="button" class="tool" id="share" title="Copy editable link">Share</button>
+                            </div>
                         </div>
                         <fieldset class="chips" aria-label="Keep on the next random roll">
                             <span>Lock</span>
                             <label class="chip"><input type="checkbox" name="lock" value="mascot"><span>Mascot</span></label>
                             <label class="chip" title="Keep body, eye and backdrop colours"><input type="checkbox" name="lock" value="colours"><span>Colours</span></label>
                             <label class="chip" title="Keep eyes or face icon"><input type="checkbox" name="lock" value="face"><span>Face</span></label>
+                            <button type="button" class="link" id="favourites" aria-haspopup="dialog">Favourites</button>
                         </fieldset>
+                        <p id="notice" role="status" hidden></p>
+                        <input class="text" id="share-url" aria-label="Copy this editable link" readonly hidden>
                     </div>
 
                     <div class="rows">
@@ -196,6 +203,23 @@
                 </div>
             </aside>
         </form>
+
+        <dialog id="library" aria-labelledby="library-title">
+            <div class="actions">
+                <h2 id="library-title">Favourites</h2>
+                <button type="button" id="close-library" class="tool" autofocus>Close</button>
+            </div>
+            <p>Saved in this browser only. Open a design to edit a copy.</p>
+            <div id="saved-grid"></div>
+            <div class="library-footer">
+                <p id="selection-info" role="status"></p>
+                <div class="actions">
+                    <button type="button" class="tool" id="compare">Compare selected</button>
+                    <button type="button" class="tool" id="remove">Remove selected</button>
+                    <button type="button" class="primary" id="download-saved">Download selected</button>
+                </div>
+            </div>
+        </dialog>
 
         <section id="code" class="code" aria-labelledby="code-title">
             <h2 id="code-title">Use in code</h2>
