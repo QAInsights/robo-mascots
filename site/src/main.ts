@@ -179,8 +179,9 @@ function renderDownload() {
 
     field('oneColor').hidden = picked('palette') !== 'one';
     field('backdropColor').hidden = picked('backdrop') !== 'custom';
-    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !moving; });
-    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !look.backdrop; });
+    const controls = lookFor(selected);
+    form.querySelectorAll<HTMLElement>('[data-when="motion"]').forEach((node) => { node.hidden = !hasMotion(controls); });
+    form.querySelectorAll<HTMLElement>('[data-when="backdrop"]').forEach((node) => { node.hidden = !controls.backdrop; });
     $('speed-out').textContent = `${Number(field('speed').value).toFixed(1)} s`;
     $('padding-out').textContent = `${field('padding').value}%`;
 
