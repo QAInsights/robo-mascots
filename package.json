@@ -1,5 +1,6 @@
 {
   "name": "robo-mascots",
+  "description": "Rob the Bots: customisable SVG mascots and deterministic robot avatars for any name.",
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",

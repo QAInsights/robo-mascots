@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { JELLY_BOTS, MASCOTS, ORIGINALS, PEOPLE, PLUSH, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
 
-describe('robo mascots', () => {
+describe('Rob the Bots', () => {
     test('defines 32 robots with distinct names and colours', () => {
         expect(ROBOTS).toHaveLength(32);
         expect(PEOPLE.map((person) => person.name)).toEqual([
