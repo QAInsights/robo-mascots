@@ -114,6 +114,15 @@ input[type='color'].on { outline: 2px solid var(--text); outline-offset: 2px; }
 .title h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
 .title span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13.5px; }
 .title .link { margin-left: auto; }
+.tools { display: grid; gap: 12px; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tools .chips > span { margin-right: 5px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.tool {
+    border: 1px solid #404248; border-radius: 8px; color: var(--text);
+    padding: 0 10px; min-height: 32px; font-size: 13.5px; font-weight: 500;
+}
+.tool:hover:not(:disabled) { background: #292b31; border-color: var(--edge); }
+.arrow { width: 32px; padding: 0; line-height: 1; font-size: 21px; }
 
 .rows { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px 14px; align-items: center; }
 .rows > span, .rows > label { color: var(--muted); font-size: 13.5px; }

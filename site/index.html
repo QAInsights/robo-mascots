@@ -92,6 +92,23 @@
                         <button type="button" id="reset" class="link">Reset</button>
                     </div>
 
+                    <div class="tools">
+                        <div class="actions">
+                            <div id="history" class="actions" hidden>
+                                <button type="button" class="tool arrow" id="previous" aria-label="Previous random design" title="Previous random design">‹</button>
+                                <span id="position" aria-live="polite"></span>
+                                <button type="button" class="tool arrow" id="next" aria-label="Next random design" title="Next random design">›</button>
+                            </div>
+                            <button type="button" class="tool" id="roll">Roll again</button>
+                        </div>
+                        <fieldset class="chips" aria-label="Keep on the next random roll">
+                            <span>Lock</span>
+                            <label class="chip"><input type="checkbox" name="lock" value="mascot"><span>Mascot</span></label>
+                            <label class="chip" title="Keep body, eye and backdrop colours"><input type="checkbox" name="lock" value="colours"><span>Colours</span></label>
+                            <label class="chip" title="Keep eyes or face icon"><input type="checkbox" name="lock" value="face"><span>Face</span></label>
+                        </fieldset>
+                    </div>
+
                     <div class="rows">
                         <span id="l-color">Colour</span>
                         <div class="swatches" role="radiogroup" aria-labelledby="l-color">
@@ -105,7 +122,7 @@
                     </div>
 
                     <fieldset class="rows">
-                        <legend>All mascots</legend>
+                        <legend id="scope">All mascots</legend>
                         <span id="l-eyecolor">Eye colour</span>
                         <div class="swatches" role="radiogroup" aria-labelledby="l-eyecolor">
                             <span id="eye-colors" class="swatch-list"></span>
