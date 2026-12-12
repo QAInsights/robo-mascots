@@ -38,6 +38,11 @@ async function draw(svg: string, size: number): Promise<CanvasRenderingContext2D
     }
 }
 
+export async function faviconUrl(robot: Robot, look: Look, size = 64): Promise<string> {
+    const context = await draw(mascotSvg(robot, look, { size, id: 'fav' }), size);
+    return context.canvas.toDataURL('image/png');
+}
+
 async function raster(job: Job, size: number, type: 'image/png' | 'image/webp'): Promise<Uint8Array> {
     const context = await draw(mascotSvg(job.robot, job.look, { size, id: 'x' }), size);
     const blob = await new Promise<Blob | null>((resolve) => context.canvas.toBlob(resolve, type, 0.92));
