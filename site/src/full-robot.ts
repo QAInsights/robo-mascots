@@ -45,7 +45,8 @@ function antenna(top: RobotParts['top'], paint: string, light: string, rise: num
         case 'Twin': return pair(line(`M86 24L60 ${-18 - rise}`, 8, ink) + line(`M85 24L59 ${-18 - rise}`, 2, metal) + group(`translate(60 ${-18 - rise})`, tip));
         case 'Rotor': {
             const blade = `<path d="M0 0Q-54 -23 -54 -3Q-54 12 0 2" fill="${paint}"/>` + line('M-46 -5Q-41 -8 -22 -4', 2, light);
-            return line(`M100 0v${-22 - rise}`, 8, ink) + group(`translate(100 ${-19 - rise}) rotate(-10)`, blade + group('scale(-1 1)', blade) + tip) + mount;
+            const blades = group('rotate(-10)', blade + group('scale(-1 1)', blade) + tip);
+            return line(`M100 0v${-22 - rise}`, 8, ink) + `<g transform="translate(100 ${-19 - rise})"><g class="rb-rotor">${blades}</g></g>` + mount;
         }
     }
 }
@@ -79,12 +80,20 @@ function arms(type: RobotParts['hands'], paint: string, dark: string, light: str
     const arm = line('M46 192Q25 199 25 222', 17, ink) + line('M46 192Q25 199 25 222', 10, metal)
         + rect(12, 212, 26, 16, 5, paint) + rect(15, 216, 20, 4, 2, light) + joint;
     const mitt = rect(7, 225, 33, 32, 14, dark) + rect(7, 225, 33, 28, 13, paint) + dot(37, 239, 7, paint) + line('M14 236Q15 231 22 231', 3, light);
+    // Articulating parts are centred on their pivot inside a positioning group, so rotation about the local origin is the anatomical hinge.
+    const pincer = (side: number) => line(`M0 -4Q${13 * side} 0 ${15 * side} 15`, 9, ink) + line(`M${2 * side} -2Q${11 * side} 2 ${12 * side} 13`, 2, ivory);
+    const claw = `<g transform="translate(25 243)">` + rect(-8, -14, 16, 12, 5, paint)
+        + `<g class="rb-claw-l">${pincer(-1)}</g><g class="rb-claw-r">${pincer(1)}</g></g>`;
+    const waveHand = `<g transform="translate(-16 172)"><g class="rb-wave">`
+        + line('M0 4L0 -6', 13, ink) + line('M0 4L0 -6', 6, metal)
+        + rect(-12, -9, 24, 17, 6, paint) + rect(-15, -35, 30, 30, 12, paint) + dot(13, -21, 6, dark)
+        + line('M-8 -29v-11M0 -29v-15M8 -29v-11', 6, ivory)
+        + '</g></g>';
     switch (type) {
-        case 'Claws': return pair(arm + line('M17 248Q4 230 25 230Q46 230 33 248', 10, ink) + line('M16 245Q6 232 20 230M30 230Q44 232 34 245', 4, ivory));
+        case 'Claws': return pair(arm + claw);
         case 'Mitts': return pair(arm + mitt);
-        case 'Wave': return arm + mitt + mirror(line('M46 192Q5 202 -16 175L-16 164', 14, ink) + line('M46 192Q5 202 -16 175', 7, metal)
-            + rect(-28, 163, 24, 17, 6, paint) + rect(-31, 137, 30, 30, 12, paint) + dot(-3, 151, 6, dark)
-            + line('M-24 142v-11M-16 142v-15M-8 142v-11', 6, ivory) + joint);
+        case 'Wave': return arm + mitt + mirror(line('M46 192Q5 202 -16 175', 14, ink) + line('M46 192Q5 202 -16 175', 7, metal)
+            + waveHand + joint);
     }
 }
 

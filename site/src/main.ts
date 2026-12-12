@@ -21,6 +21,10 @@ const form = $<HTMLFormElement>('studio');
 const editor = document.querySelector<HTMLElement>('.editor')!;
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
+// RadioNodeList.value cannot uncheck a group, so sync each input explicitly.
+const syncRadios = (name: string, value: string) => {
+    form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((input) => { input.checked = input.value === value; });
+};
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
 const mobile = matchMedia('(width < 980px)');
@@ -58,6 +62,7 @@ let paused = false;
 let busy = false;
 let serial = 0;
 let faviconTicket = 0;
+let lastEyeRowKey = '';
 
 function readShared(): Shared {
     const backdrop = picked('backdrop');
@@ -177,9 +182,14 @@ const still = (robot: Robot, size: number, look = lookFor(robot)) => mascotSvg(r
 
 function swatches(host: HTMLElement, group: string, colors: readonly string[], current: string, custom: HTMLInputElement, fallback = current) {
     const match = colors.find((color) => color.toLowerCase() === current.toLowerCase());
-    host.innerHTML = [...new Set(colors)].map((color) =>
-        `<label class="swatch" style="--c:${color}"><input type="radio" name="${group}" value="${color}"${color === match ? ' checked' : ''}><span class="sr">${color}</span></label>`,
-    ).join('');
+    const key = colors.join('|');
+    if (host.dataset.key !== key) {
+        host.dataset.key = key;
+        host.innerHTML = [...new Set(colors)].map((color) =>
+            `<label class="swatch" style="--c:${color}"><input type="radio" name="${group}" value="${color}"><span class="sr">${color}</span></label>`,
+        ).join('');
+    }
+    syncRadios(group, match ?? '');
     custom.value = (current || fallback).toLowerCase();
     custom.classList.toggle('on', !!current && !match);
 }
@@ -195,14 +205,69 @@ function eyeIcon(kind: EyeKind): string {
         .replace('viewBox="0 0 200 200"', `viewBox="${x - 8} ${y - 8} ${w + 16} ${h + 16}"`);
 }
 
+// Tiles are keyed by everything a static tile shows; unchanged tiles are never rebuilt.
+const tileKeys = new Map<string, string>();
+function tileKey(robot: Robot): string {
+    const look = lookFor(robot);
+    return JSON.stringify([look.color, look.eyes, look.icon, look.parts, look.eyeColor,
+        look.screws, look.dots, look.light, look.shadow, look.glow, look.backdrop, look.shape, look.padding]);
+}
+
+function fillTile(robot: Robot) {
+    const tile = form.querySelector<HTMLElement>(`.tile[data-name="${robot.name}"]`);
+    if (!tile) return;
+    tileKeys.set(robot.name, tileKey(robot));
+    tile.innerHTML = `${still(robot, 104)}<span>${robot.name}</span>`;
+}
+
+function syncTiles() {
+    for (const robot of MASCOTS) {
+        if (tileKeys.get(robot.name) !== tileKey(robot)) fillTile(robot);
+        form.querySelector<HTMLElement>(`.tile[data-name="${robot.name}"]`)?.setAttribute('aria-pressed', String(robot === selected));
+    }
+}
+
 function renderGallery() {
-    const tile = (robot: Robot) =>
-        `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}">${still(robot, 104)}<span>${robot.name}</span></button>`;
-    $('robots').innerHTML = ROBOTS.filter((robot) => !ANIMALS.has(robot.name)).map(tile).join('');
-    $('animals').innerHTML = ROBOTS.filter((robot) => ANIMALS.has(robot.name)).map(tile).join('');
-    $('people').innerHTML = PEOPLE.map(tile).join('');
-    $('jelly-bots').innerHTML = JELLY_BOTS.map(tile).join('');
-    $('plush').innerHTML = PLUSH.map(tile).join('');
+    if (!form.querySelector('.tile')) {
+        const groups: [string, readonly Robot[]][] = [
+            ['robots', ROBOTS.filter((robot) => !ANIMALS.has(robot.name))],
+            ['animals', ROBOTS.filter((robot) => ANIMALS.has(robot.name))],
+            ['people', PEOPLE], ['jelly-bots', JELLY_BOTS], ['plush', PLUSH],
+        ];
+        for (const [id, robots] of groups) {
+            $(id).innerHTML = robots.map((robot) =>
+                `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}"><span>${robot.name}</span></button>`).join('');
+        }
+        // Fill artwork progressively so the first paint is not blocked by 55 SVG builds.
+        const queue = [...MASCOTS];
+        const step = () => {
+            for (const robot of queue.splice(0, 12)) {
+                if (tileKeys.get(robot.name) !== tileKey(robot)) fillTile(robot);
+            }
+            if (queue.length) requestAnimationFrame(step);
+        };
+        step();
+        return;
+    }
+    syncTiles();
+}
+
+// Gallery re-renders are throttled: a dragged slider repaints the stage every frame, the 55 tiles follow shortly after.
+let galleryTimer = 0;
+let galleryAgain = false;
+function queueGallery() {
+    if (galleryTimer) {
+        galleryAgain = true;
+        return;
+    }
+    renderGallery();
+    galleryTimer = window.setTimeout(() => {
+        galleryTimer = 0;
+        if (galleryAgain) {
+            galleryAgain = false;
+            queueGallery();
+        }
+    }, 120);
 }
 
 async function renderFavicon() {
@@ -263,12 +328,21 @@ function renderEditor() {
     $<HTMLInputElement>('eye-default').checked = !eyeColor;
     $<HTMLInputElement>('eye-default').disabled = !!draft;
     swatches($('eye-colors'), 'eyeColor', draft ? [original, ...EYE_COLORS] : EYE_COLORS, eyeColor, $<HTMLInputElement>('eye-custom'), original);
-    $('eyes').innerHTML = EYE_KINDS.map((kind) =>
-        `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"${kind === look.eyes && !look.icon ? ' checked' : ''}><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
-    ).join('');
-    $('icons').innerHTML = ICONS.map(({ name, art }) =>
-        `<label class="eye" title="${name}"><input type="radio" name="icon" value="${name}"${name === look.icon ? ' checked' : ''}><span class="sr">${name}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg></label>`,
-    ).join('');
+    // Picker artwork is cached; only the radios' state is synced on every render.
+    const eyeRowKey = JSON.stringify([robot.plushInk ?? '', look.eyeColor, look.glow, look.screws, look.dots, look.light]);
+    if (eyeRowKey !== lastEyeRowKey) {
+        lastEyeRowKey = eyeRowKey;
+        $('eyes').innerHTML = EYE_KINDS.map((kind) =>
+            `<label class="eye" title="${kind}"><input type="radio" name="eyes" value="${kind}"><span class="sr">${kind}</span>${eyeIcon(kind)}</label>`,
+        ).join('');
+    }
+    syncRadios('eyes', look.icon ? '' : look.eyes);
+    if (!$('icons').firstElementChild) {
+        $('icons').innerHTML = ICONS.map(({ name, art }) =>
+            `<label class="eye" title="${name}"><input type="radio" name="icon" value="${name}"><span class="sr">${name}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg></label>`,
+        ).join('');
+    }
+    syncRadios('icon', look.icon ?? '');
 }
 
 function renderDownload() {
@@ -348,6 +422,19 @@ function edit(change: Edit) {
 
 form.addEventListener('submit', (event) => event.preventDefault());
 
+// Input events can fire faster than frames during drags; heavy rendering is coalesced into one render per frame.
+let frameQueued = false;
+function queueFrame() {
+    if (frameQueued) return;
+    frameQueued = true;
+    requestAnimationFrame(() => {
+        frameQueued = false;
+        renderEditor();
+        renderPreview();
+        renderDownload();
+    });
+}
+
 form.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'lock' || input.id === 'shortcuts') return;
@@ -374,21 +461,14 @@ form.addEventListener('input', (event) => {
     // Dragging a native colour picker fires continuously; keep it open by not replacing it.
     const dragging = input.id === 'color-custom' || input.id === 'eye-custom';
     if (draft) draft.look = { ...draft.look, ...readShared() };
-    if (!draft || input.name === 'palette' || input.name === 'oneColor') renderGallery();
+    if (!draft || input.name === 'palette' || input.name === 'oneColor') queueGallery();
     if (dragging) {
         $('mascot-hex').textContent = stageLook().color.toUpperCase();
         $('reset').hidden = !draft && !edits.has(selected.name);
         input.classList.add('on');
         input.closest('.swatches')?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio) => { radio.checked = false; });
-    } else {
-        renderEditor();
-        // The radio that fired was replaced; keep focus in its group so arrow keys keep working.
-        if (input.name === 'color' || input.name === 'eyes' || input.name === 'icon' || input.name === 'eyeColor') {
-            form.querySelector<HTMLInputElement>(`input[name="${input.name}"]:checked`)?.focus();
-        }
     }
-    renderPreview();
-    renderDownload();
+    queueFrame();
 });
 
 $('randomize').addEventListener('click', () => {

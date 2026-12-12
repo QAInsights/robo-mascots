@@ -105,6 +105,41 @@ test('wheel frames and CSS keyframes share one motion curve', () => {
     }
 });
 
+
+test('rotor spins whole turns, wave and claws oscillate, all seamlessly', () => {
+    const mk = (parts: Partial<typeof defaultParts>) => ({ ...base('Hex'), parts: { ...defaultParts, ...parts }, bob: true }) as Look;
+    // Rotor: continuous spin, exactly two whole turns per loop so the loop is seamless.
+    const rotor = mk({ top: 'Rotor', hands: 'Mitts', base: 'Boots' });
+    expect(pose(rotor, robot('Hex'), 0).rotor).toBe(0);
+    expect(pose(rotor, robot('Hex'), 0.5).rotor).toBe(360);
+    expect(pose(rotor, robot('Hex'), 1).rotor % 360).toBe(0);
+    // Wave oscillates around zero and returns to rest at the loop boundary.
+    const wave = mk({ hands: 'Wave', top: 'Twin' });
+    expect(pose(wave, robot('Hex'), 0).wave).toBe(0);
+    expect(Math.abs(pose(wave, robot('Hex'), 0.125).wave)).toBeCloseTo(20, 0);
+    expect(pose(wave, robot('Hex'), 1).wave).toBeCloseTo(0, 5);
+    // Claws open and close mirrored, resting closed at the loop boundary.
+    const claw = mk({ hands: 'Claws' });
+    expect(pose(claw, robot('Hex'), 0).claw).toBe(0);
+    expect(pose(claw, robot('Hex'), 0.25).claw).toBeCloseTo(12, 0);
+    expect(pose(claw, robot('Hex'), 1).claw).toBeCloseTo(0, 5);
+    // GIF frames carry the articulation with mirrored pincers.
+    const t = 0.25;
+    const at = pose(claw, robot('Hex'), t);
+    const framed = mascotSvg(robot('Hex'), claw, { size: 200, id: 'c', frame: t });
+    expect(framed).toContain(`class="rb-claw-l" transform="rotate(${(-at.claw).toFixed(2)})"`);
+    expect(framed).toContain(`class="rb-claw-r" transform="rotate(${at.claw.toFixed(2)})"`);
+    expect(count(framed, '<g')).toBe(count(framed, '</g>'));
+    // The CSS animation negates the left pincer instead of relying on reverse playback.
+    const animated = mascotSvg(robot('Hex'), claw, { size: 200, id: 'c', animate: true });
+    expect(animated).toContain('@keyframes c-clawl');
+    expect(animated).toContain('@keyframes c-clawr');
+    expect(animated).not.toContain('reverse');
+    // No articulation with Bob off or without parts.
+    expect(pose({ ...claw, bob: false }, robot('Hex'), 0.25).claw).toBe(0);
+    expect(pose(base('Hex'), robot('Hex'), 0.25).rotor).toBe(0);
+});
+
 describe('mascotSvg', () => {
     test('keeps open and close tags balanced for every mascot and option', () => {
         for (const r of MASCOTS) {

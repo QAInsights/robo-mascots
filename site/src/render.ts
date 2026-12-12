@@ -105,18 +105,27 @@ const drive = (t: number) => DRIVE_REACH * (ease(between(t, 0.2, 0.45)) - ease(b
 const spin = (x: number) => x / WHEEL_RADIUS * 180 / Math.PI;
 export const rolling = (look: Look) => !!look.parts && look.parts.base === 'Wheels';
 
+// Part motions are all seamless over the loop: sine cycles end where they start, and the rotor turns whole revolutions.
+const rotorTurn = (t: number) => 720 * t;
+const waveTurn = (t: number) => 20 * Math.sin(4 * Math.PI * t);
+const clawTurn = (t: number) => 12 * (1 - Math.cos(4 * Math.PI * t)) / 2;
+
 /** Where each moving part is at position t (0 to 1) of the loop. */
 export function pose(look: Look, robot: Robot, t: number) {
     const reach = robot.visor[2] * 0.07;
     const glance = ease(between(t, 0.72, 0.84)) - ease(between(t, 0.18, 0.28)) + 2 * ease(between(t, 0.44, 0.56)) - 2 * ease(between(t, 0.72, 0.84));
     const rolls = rolling(look) && look.bob;
     const x = rolls ? drive(t) : 0;
+    const moving = !!look.parts && look.bob;
     return {
         y: look.bob && !rolls ? -BOB * ease(1 - Math.abs(2 * t - 1)) : 0,
         blink: look.blink ? 1 - 0.9 * (1 - Math.min(1, Math.abs(t - 0.48) / 0.04)) : 1,
         glance: look.look ? reach * glance : 0,
         x,
         spin: rolls ? spin(x) : 0,
+        rotor: moving && look.parts?.top === 'Rotor' ? rotorTurn(t) : 0,
+        wave: moving && look.parts?.hands === 'Wave' ? waveTurn(t) : 0,
+        claw: moving && look.parts?.hands === 'Claws' ? clawTurn(t) : 0,
     };
 }
 
@@ -138,6 +147,27 @@ function motionCss(id: string, look: Look, robot: Robot): string {
         } else {
             rules.push(`#${id} :is(.rb-body,.rb-bob){animation:${id}-bob ${loop} ease-in-out}`);
             rules.push(`@keyframes ${id}-bob{50%{translate:0 -${BOB}px}}`);
+        }
+    }
+    if (look.parts && look.bob) {
+        // Pivot-centred parts rotate about their local origin; the curves match pose() exactly.
+        const origin = 'transform-origin:0 0;';
+        const sample = (fn: (t: number) => number) => [0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1]
+            .map((t) => `${t * 100}%{rotate:${fn(t).toFixed(1)}deg}`).join('');
+        if (look.parts.top === 'Rotor') {
+            rules.push(`#${id} .rb-rotor{${origin}animation:${id}-rotor ${look.speed}s infinite linear}`);
+            rules.push(`@keyframes ${id}-rotor{0%{rotate:0deg}100%{rotate:720deg}}`);
+        }
+        if (look.parts.hands === 'Wave') {
+            rules.push(`#${id} .rb-wave{${origin}animation:${id}-wave ${loop} ease-in-out}`);
+            rules.push(`@keyframes ${id}-wave{${sample(waveTurn)}}`);
+        }
+        if (look.parts.hands === 'Claws') {
+            // Pincers mirror one another: the left rotates negative while the right rotates positive.
+            rules.push(`#${id} .rb-claw-l{${origin}animation:${id}-clawl ${loop} ease-in-out}`);
+            rules.push(`#${id} .rb-claw-r{${origin}animation:${id}-clawr ${loop} ease-in-out}`);
+            rules.push(`@keyframes ${id}-clawl{${sample((t) => -clawTurn(t))}}`);
+            rules.push(`@keyframes ${id}-clawr{${sample(clawTurn)}}`);
         }
     }
     if (look.look) {
@@ -222,9 +252,14 @@ export function mascotSvg(robot: Robot, look: Look, opts: RenderOptions): string
 
     const at = pose(look, robot, opts.frame);
     const eyeY = vy + vh * (look.eyes === 'line' && !icon ? 0.62 : 0.5) - (icon && robot.plushInk ? 5 : 0);
+    const rotate = (cls: string, deg: number) => `<g class="${cls}" transform="rotate(${deg.toFixed(2)})">`;
     return svg
         .replace('<g class="rb-body">', `<g class="rb-body" transform="translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})">`)
         .replace('<g class="rb-bob">', `<g class="rb-bob" transform="translate(${(at.glance + at.x).toFixed(2)} ${at.y.toFixed(2)})">`)
-        .replaceAll('<g class="rb-wheel">', `<g class="rb-wheel" transform="rotate(${at.spin.toFixed(2)})">`)
+        .replaceAll('<g class="rb-wheel">', rotate('rb-wheel', at.spin))
+        .replaceAll('<g class="rb-rotor">', rotate('rb-rotor', at.rotor))
+        .replaceAll('<g class="rb-wave">', rotate('rb-wave', at.wave))
+        .replaceAll('<g class="rb-claw-l">', rotate('rb-claw-l', -at.claw))
+        .replaceAll('<g class="rb-claw-r">', rotate('rb-claw-r', at.claw))
         .replace('<g class="rb-eyes">', `<g class="rb-eyes" transform="translate(0 ${eyeY}) scale(1 ${at.blink.toFixed(3)}) translate(0 ${-eyeY})">`);
 }
