@@ -16,6 +16,7 @@ const picked = (name: string) => (form.elements.namedItem(name) as RadioNodeList
 const checked = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((input) => input.value);
 
 const edits = new Map<string, { color?: string; eyes?: EyeKind; icon?: string | null }>();
+const rolls = new Map<string, { color: string; eyes: EyeKind }>();
 let selected: Robot = MASCOTS.find((robot) => robot.name === 'Hex') ?? MASCOTS[0]!;
 let eyeColor = DEFAULT_EYE_COLOR;
 let paused = false;
@@ -23,11 +24,28 @@ let busy = false;
 let serial = 0;
 let faviconTicket = 0;
 
+function reroll() {
+    for (const robot of MASCOTS) {
+        rolls.set(robot.name, {
+            color: BODY_COLORS[Math.floor(Math.random() * BODY_COLORS.length)]!,
+            eyes: EYE_KINDS[Math.floor(Math.random() * EYE_KINDS.length)]!,
+        });
+    }
+}
+
+function clearPaletteEdits(clearEyes = false) {
+    for (const edit of edits.values()) {
+        delete edit.color;
+        if (clearEyes) delete edit.eyes;
+    }
+}
+
 function paletteColor(robot: Robot): string {
     const palette = picked('palette');
     if (palette === 'soft') return mix(robot.color, 0.45);
     if (palette === 'mono') return grey(robot.color);
     if (palette === 'one') return field('oneColor').value;
+    if (palette === 'random') return rolls.get(robot.name)?.color ?? robot.color;
     return robot.color;
 }
 
@@ -36,7 +54,7 @@ function lookFor(robot: Robot): Look {
     const backdrop = picked('backdrop');
     return {
         color: edit?.color ?? paletteColor(robot),
-        eyes: edit?.eyes ?? robot.eyes,
+        eyes: edit?.eyes ?? (picked('palette') === 'random' ? rolls.get(robot.name)?.eyes : undefined) ?? robot.eyes,
         eyeColor,
         icon: edit?.icon ?? null,
         screws: field('screws').checked,
@@ -198,7 +216,14 @@ form.addEventListener('input', (event) => {
     else if (input.name === 'eyes') edit({ eyes: input.value as EyeKind, icon: null });
     else if (input.name === 'icon') edit({ icon: input.value });
     else if (input.name === 'eyeColor' || input.id === 'eye-custom') eyeColor = input.value;
-    else if (input.name === 'palette' || input.name === 'oneColor') edits.forEach((value) => delete value.color);
+    else if (input.name === 'palette' || input.name === 'oneColor') {
+        if (input.name === 'palette' && input.value === 'random') {
+            reroll();
+            clearPaletteEdits(true);
+        } else {
+            clearPaletteEdits();
+        }
+    }
 
     if (input.name === 'format' || input.name === 'size' || input.name === 'customSize') {
         renderDownload();
@@ -221,6 +246,13 @@ form.addEventListener('input', (event) => {
     }
     renderPreview();
     renderDownload();
+});
+
+form.querySelector<HTMLInputElement>('input[name="palette"][value="random"]')!.addEventListener('click', (event) => {
+    if (!(event.currentTarget as HTMLInputElement).checked) return;
+    reroll();
+    clearPaletteEdits(true);
+    renderAll();
 });
 
 $('studio').addEventListener('click', (event) => {
