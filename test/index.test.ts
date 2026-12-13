@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { JELLY_BOTS, MASCOTS, ORIGINALS, PEOPLE, PLUSH, ROBOTS, robotFor, robotSvg } from '../src/index.ts';
+import { JELLY_BOTS, MASCOTS, ORIGINALS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, robotSvg } from '../src/index.ts';
 
 describe('Rob the Bots', () => {
     test('defines 32 robots with distinct names and colours', () => {
@@ -8,9 +8,11 @@ describe('Rob the Bots', () => {
             'Man', 'Woman', 'Girl', 'Boy', 'Baby', 'Grandpa', 'Grandma', 'Uncle', 'Aunt', 'Sister', 'Brother',
         ]);
         expect(PEOPLE).toHaveLength(11);
-        expect(MASCOTS).toHaveLength(55);
+        expect(MASCOTS).toHaveLength(58);
         expect(new Set(MASCOTS.map((robot) => robot.name)).size).toBe(MASCOTS.length);
         expect(ORIGINALS).toHaveLength(5);
+        expect(SPECIALS.map((robot) => robot.name)).toEqual(['Prism', 'Nova', 'Echo']);
+        expect(SPECIALS.every((robot) => !ROBOTS.includes(robot))).toBe(true);
         expect(ROBOTS.slice(-ORIGINALS.length)).toEqual(ORIGINALS);
         expect(new Set(ROBOTS.map((robot) => robot.name)).size).toBe(32);
         expect(new Set(ROBOTS.map((robot) => robot.color)).size).toBe(32);

@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="echo" data-robo-motion="off" role="img">
+        <title>Echo robot</title>
+        <defs>
+            <linearGradient id="robo-echo-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#55c8bd"/><stop offset="0.55" stop-color="#25B8AA"/><stop offset="1" stop-color="#1e9388"/></linearGradient>
+            <linearGradient id="robo-echo-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-echo-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-echo-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-echo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-echo-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-echo-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-echo-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#41868b"/><stop offset="1" stop-color="#13585d"/></linearGradient>
+            <clipPath id="robo-echo-clip"><rect x="43" y="42" width="114" height="130" rx="38"/></clipPath>
+            <clipPath id="robo-echo-eyeclip"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-echo-shadow)"><rect x="25" y="76" width="25" height="60" rx="12"/><rect x="150" y="76" width="25" height="60" rx="12"/><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="url(#robo-echo-alt)" stroke="url(#robo-echo-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="25" y="76" width="25" height="60" rx="12"/><rect x="150" y="76" width="25" height="60" rx="12"/></g>
+            <g fill="url(#robo-echo-body)" stroke="url(#robo-echo-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="none" stroke="#197d74" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="none" stroke="#87d8d0" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g clip-path="url(#robo-echo-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g fill="none" stroke="#166e66" stroke-linecap="round"><circle cx="100" cy="141" r="24" stroke-width="5"/><circle cx="100" cy="141" r="14" stroke-width="4" opacity="0.75"/></g><circle cx="100" cy="141" r="6" fill="#87d8d0"/><g fill="#D9FFF8" opacity="0.78"><rect x="75" y="119" width="5" height="12" rx="2.5"/><rect x="85" y="115" width="5" height="16" rx="2.5"/><rect x="95" y="111" width="5" height="20" rx="2.5"/><rect x="105" y="115" width="5" height="16" rx="2.5"/><rect x="115" y="119" width="5" height="12" rx="2.5"/></g><path d="M30,91 C22,99 22,113 30,121 M170,91 C178,99 178,113 170,121" fill="none" stroke="#7CF4E5" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <g class="rb-light"><rect x="79" y="50" width="42" height="6" rx="3" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="52" y="58" width="96" height="56" rx="24" fill="#1a8177"/>
+            <rect x="52" y="58" width="96" height="56" rx="24" fill="none" stroke="#71d1c8" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="64" width="84" height="44" rx="18" fill="url(#robo-echo-visor)"/>
+            <rect x="68.8" y="68" width="37.800000000000004" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-echo-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-echo-eye)"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-echo-eyeclip)"><rect x="58" y="64" width="84" height="44" fill="url(#robo-echo-dots)"/></g>
+            </g>
+    </svg>

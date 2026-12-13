@@ -77,6 +77,11 @@ test('full robots round-trip separately from unchanged original links and favour
     for (const bad of [key.replace('Bell', 'Dog'), key.replace('v2', 'v1'), key.replace('Twin', 'Pilot'), key + '.extra', key.slice(0, -1)]) {
         expect(parseDesign(bad)).toBeNull();
     }
+    for (const name of ['Prism', 'Nova', 'Echo']) {
+        const special = design(MASCOTS.findIndex((robot) => robot.name === name));
+        special.look.parts = defaultParts;
+        expect(parseDesign(designKey(special))).toEqual(special);
+    }
 });
 
 test('only a locked mascot carries its opted-in body into a new roll', () => {

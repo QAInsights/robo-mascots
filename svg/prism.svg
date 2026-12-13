@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="prism" data-robo-motion="off" role="img">
+        <title>Prism robot</title>
+        <defs>
+            <linearGradient id="robo-prism-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#79d3ed"/><stop offset="0.55" stop-color="#53C7E8"/><stop offset="1" stop-color="#429fba"/></linearGradient>
+            <linearGradient id="robo-prism-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-prism-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-prism-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-prism-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-prism-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-prism-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-prism-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5da0b3"/><stop offset="1" stop-color="#307285"/></linearGradient>
+            <clipPath id="robo-prism-clip"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></clipPath>
+            <clipPath id="robo-prism-eyeclip"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-prism-shadow)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+
+            <g fill="url(#robo-prism-body)" stroke="url(#robo-prism-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g fill="none" stroke="#38879e" stroke-width="2.4" opacity="0.55" transform="translate(100 103) scale(0.88) translate(-100 -103)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g fill="none" stroke="#a0e0f2" stroke-width="1.6" opacity="0.6" transform="translate(100 104.6) scale(0.88) translate(-100 -103)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g clip-path="url(#robo-prism-clip)"><ellipse cx="70" cy="33" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g fill="none" stroke="#ddf4fa" stroke-width="2" opacity="0.5" stroke-linejoin="round"><path d="M100,24 L82,78 L68,170"/><path d="M100,24 L118,78 L132,170"/><path d="M46,56 L82,78 L32,116"/><path d="M154,56 L118,78 L168,116"/></g><polygon points="100,24 154,56 118,78" fill="#FFFFFF" opacity="0.16"/><polygon points="46,56 82,78 32,116" fill="#FFFFFF" opacity="0.1"/><circle cx="145" cy="54" r="3" fill="#FFFFFF" opacity="0.8"/><path d="M145,45v18M136,54h18" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+            <g class="rb-light"><rect x="78" y="54" width="44" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9" transform="rotate(-12 100 54)"/></g>
+            <rect x="52" y="72" width="96" height="58" rx="24" fill="#3a8ba2"/>
+            <rect x="52" y="72" width="96" height="58" rx="24" fill="none" stroke="#8fdbf0" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="78" width="84" height="46" rx="18" fill="url(#robo-prism-visor)"/>
+            <rect x="68.8" y="82" width="37.800000000000004" height="4.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-prism-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-prism-eye)"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-prism-eyeclip)"><rect x="58" y="78" width="84" height="46" fill="url(#robo-prism-dots)"/></g>
+            </g>
+    </svg>

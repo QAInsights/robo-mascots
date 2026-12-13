@@ -2,7 +2,7 @@
 
 [Pick a bot. Make it yours. Get away with it for free.](https://robots.dosa.dev/)
 
-55 mascots as SVG: 22 robots, 10 robot animals, 11 robot people and 12 squishy toys. Names always pick the same robot or animal; people and toys are available in the gallery and Random.
+58 mascots as SVG: 22 robots, 10 robot animals, 3 special bots, 11 robot people and 12 squishy toys. Names always pick the same robot or animal; special bots, people and toys are available in the gallery and Random.
 
 ![The 17 robots](docs/sheet.png)
 
@@ -21,16 +21,17 @@ pnpm add github:QAInsights/robo-mascots
 ## Usage
 
 ```ts
-import { JELLY_BOTS, PEOPLE, PLUSH, robotFor, robotSvg } from 'robo-mascots';
+import { JELLY_BOTS, PEOPLE, PLUSH, SPECIALS, robotFor, robotSvg } from 'robo-mascots';
 
 const robot = robotFor('OpenAI');
 const svg = robotSvg('OpenAI', { size: 48 });
 const grandma = robotSvg(PEOPLE.find((p) => p.name === 'Grandma')!);
 const mochi = robotSvg(JELLY_BOTS.find((t) => t.name === 'Mochi')!);
 const plush = robotSvg(PLUSH.find((t) => t.name === 'Plush Mochi')!);
+const prism = robotSvg(SPECIALS.find((r) => r.name === 'Prism')!);
 ```
 
-`robotFor(name).name` returns the same mascot for a given name every time.
+`robotFor(name).name` returns the same mascot for a given name every time. `SPECIALS` are gallery-only robots outside that deterministic pool, so adding them does not change existing name mappings.
 
 To animate on hover, focus, or when active:
 
@@ -43,7 +44,7 @@ const svg = robotSvg('OpenAI', { motion: 'hover' });
 
 The SVG files are also available directly in `svg/`, with one file per mascot and a full sheet at `svg/sheet.svg`.
 
-## The 55 mascots
+## The 58 mascots
 
 | Name | Colour | Face |
 | --- | --- | --- |
@@ -79,6 +80,9 @@ The SVG files are also available directly in `svg/`, with one file per mascot an
 | Reel | `#8A9A3B` | Pair |
 | Pebble | `#A08C7D` | Pair |
 | Kettle | `#FF7A59` | Line |
+| Prism | `#53C7E8` | Single |
+| Nova | `#F15D7F` | Happy |
+| Echo | `#25B8AA` | Line |
 | Man | `#E08A67` | Pair |
 | Woman | `#8DBE9E` | Round |
 | Girl | `#F0C95E` | Round |
@@ -109,7 +113,7 @@ Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page fo
 
 Below the preview, **Share** copies an editable link and **Save** adds the design to favourites in this browser. Press `?` or tap **Actions** to view favourites, see shortcuts or turn them off.
 
-The 22 robots start in **Original** view. Choose **Full robot** below Face icon to customise the top, sides, torso, hands and base of just that robot. Switch back to **Original** to remove the parts. Shared links, favourites and downloads keep the selected view.
+The 22 robots and 3 special bots start in **Original** view. Choose **Full robot** below Face icon to customise the top, sides, torso, hands and base of just that robot. Switch back to **Original** to remove the parts. Shared links, favourites and downloads keep the selected view.
 
 | Keys | Action |
 | --- | --- |

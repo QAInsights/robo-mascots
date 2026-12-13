@@ -1120,7 +1120,112 @@
                 <g clip-path="url(#sheet-kettle-eyeclip)"><rect x="42" y="64" width="74" height="72" fill="url(#sheet-kettle-dots)"/></g>
             </g>
     </svg><text x="330" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Kettle</text>
-<svg x="460" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="man" data-robo-motion="off" role="img">
+<svg x="460" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="prism" data-robo-motion="off" role="img">
+        <title>Prism robot</title>
+        <defs>
+            <linearGradient id="sheet-prism-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#79d3ed"/><stop offset="0.55" stop-color="#53C7E8"/><stop offset="1" stop-color="#429fba"/></linearGradient>
+            <linearGradient id="sheet-prism-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-prism-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-prism-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-prism-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-prism-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-prism-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-prism-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5da0b3"/><stop offset="1" stop-color="#307285"/></linearGradient>
+            <clipPath id="sheet-prism-clip"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></clipPath>
+            <clipPath id="sheet-prism-eyeclip"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-prism-shadow)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+
+            <g fill="url(#sheet-prism-body)" stroke="url(#sheet-prism-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g fill="none" stroke="#38879e" stroke-width="2.4" opacity="0.55" transform="translate(100 103) scale(0.88) translate(-100 -103)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g fill="none" stroke="#a0e0f2" stroke-width="1.6" opacity="0.6" transform="translate(100 104.6) scale(0.88) translate(-100 -103)"><polygon points="100,24 154,56 168,116 132,170 68,170 32,116 46,56"/></g>
+            <g clip-path="url(#sheet-prism-clip)"><ellipse cx="70" cy="33" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g fill="none" stroke="#ddf4fa" stroke-width="2" opacity="0.5" stroke-linejoin="round"><path d="M100,24 L82,78 L68,170"/><path d="M100,24 L118,78 L132,170"/><path d="M46,56 L82,78 L32,116"/><path d="M154,56 L118,78 L168,116"/></g><polygon points="100,24 154,56 118,78" fill="#FFFFFF" opacity="0.16"/><polygon points="46,56 82,78 32,116" fill="#FFFFFF" opacity="0.1"/><circle cx="145" cy="54" r="3" fill="#FFFFFF" opacity="0.8"/><path d="M145,45v18M136,54h18" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+            <g class="rb-light"><rect x="78" y="54" width="44" height="7" rx="3.5" fill="#FFFFFF" opacity="0.9" transform="rotate(-12 100 54)"/></g>
+            <rect x="52" y="72" width="96" height="58" rx="24" fill="#3a8ba2"/>
+            <rect x="52" y="72" width="96" height="58" rx="24" fill="none" stroke="#8fdbf0" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="78" width="84" height="46" rx="18" fill="url(#sheet-prism-visor)"/>
+            <rect x="68.8" y="82" width="37.800000000000004" height="4.6000000000000005" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-prism-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-prism-eye)"><rect x="86.2" y="87.2" width="27.6" height="27.6" rx="8.8"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-prism-eyeclip)"><rect x="58" y="78" width="84" height="46" fill="url(#sheet-prism-dots)"/></g>
+            </g>
+    </svg><text x="550" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Prism</text>
+<svg x="680" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="nova" data-robo-motion="off" role="img">
+        <title>Nova robot</title>
+        <defs>
+            <linearGradient id="sheet-nova-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f4819b"/><stop offset="0.55" stop-color="#F15D7F"/><stop offset="1" stop-color="#c14a66"/></linearGradient>
+            <linearGradient id="sheet-nova-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-nova-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-nova-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-nova-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-nova-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-nova-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-nova-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8d59c5"/><stop offset="1" stop-color="#5f2b97"/></linearGradient>
+            <clipPath id="sheet-nova-clip"><circle cx="100" cy="104" r="56"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-nova-shadow)"><polygon points="100.0,22.0 116.6,42.2 141.0,33.0 145.3,58.7 171.0,63.0 161.8,87.4 182.0,104.0 161.8,120.6 171.0,145.0 145.3,149.3 141.0,175.0 116.6,165.8 100.0,186.0 83.4,165.8 59.0,175.0 54.7,149.3 29.0,145.0 38.2,120.6 18.0,104.0 38.2,87.4 29.0,63.0 54.7,58.7 59.0,33.0 83.4,42.2"/><circle cx="100" cy="104" r="56"/></g>
+            <g fill="url(#sheet-nova-alt)" stroke="url(#sheet-nova-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="100.0,22.0 116.6,42.2 141.0,33.0 145.3,58.7 171.0,63.0 161.8,87.4 182.0,104.0 161.8,120.6 171.0,145.0 145.3,149.3 141.0,175.0 116.6,165.8 100.0,186.0 83.4,165.8 59.0,175.0 54.7,149.3 29.0,145.0 38.2,120.6 18.0,104.0 38.2,87.4 29.0,63.0 54.7,58.7 59.0,33.0 83.4,42.2"/></g><g fill="#FFD36E" opacity="0.9"><circle cx="35" cy="48" r="3"/><circle cx="165" cy="48" r="3"/><circle cx="29" cy="137" r="2.6"/><circle cx="171" cy="137" r="2.6"/></g>
+            <g fill="url(#sheet-nova-body)" stroke="url(#sheet-nova-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="104" r="56"/></g>
+            <g fill="none" stroke="#a43f56" stroke-width="2.4" opacity="0.55" transform="translate(100 104) scale(0.88) translate(-100 -104)"><circle cx="100" cy="104" r="56"/></g>
+            <g fill="none" stroke="#f7a6b9" stroke-width="1.6" opacity="0.6" transform="translate(100 105.6) scale(0.88) translate(-100 -104)"><circle cx="100" cy="104" r="56"/></g>
+            <g clip-path="url(#sheet-nova-clip)"><ellipse cx="70" cy="34" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <circle cx="100" cy="143" r="19" fill="#a94159"/><circle cx="100" cy="143" r="14" fill="#FFD36E"/><circle cx="100" cy="143" r="8" fill="#FFF4BC"/><g fill="#FFF4BC"><path d="M60,140 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3Z"/><path d="M142,134 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z"/></g>
+            <g class="rb-light"></g>
+            <rect x="52" y="72" width="96" height="56" rx="25" fill="#a94159"/>
+            <rect x="52" y="72" width="96" height="56" rx="25" fill="none" stroke="#f696ac" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="78" width="84" height="44" rx="19" fill="url(#sheet-nova-visor)"/>
+            <rect x="69.4" y="82" width="37.800000000000004" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-nova-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M70.88,105.696 Q81.44,90.912 92,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/><path d="M108,105.696 Q118.56,90.912 129.12,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/></g></g>
+                <g fill="url(#sheet-nova-eye)"></g><g stroke="#D4F7FF"><path d="M70.88,105.696 Q81.44,90.912 92,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/><path d="M108,105.696 Q118.56,90.912 129.12,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/></g>
+
+            </g>
+    </svg><text x="770" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Nova</text>
+<svg x="900" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="echo" data-robo-motion="off" role="img">
+        <title>Echo robot</title>
+        <defs>
+            <linearGradient id="sheet-echo-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#55c8bd"/><stop offset="0.55" stop-color="#25B8AA"/><stop offset="1" stop-color="#1e9388"/></linearGradient>
+            <linearGradient id="sheet-echo-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="sheet-echo-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="sheet-echo-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="sheet-echo-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="sheet-echo-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sheet-echo-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="sheet-echo-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#41868b"/><stop offset="1" stop-color="#13585d"/></linearGradient>
+            <clipPath id="sheet-echo-clip"><rect x="43" y="42" width="114" height="130" rx="38"/></clipPath>
+            <clipPath id="sheet-echo-eyeclip"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#sheet-echo-shadow)"><rect x="25" y="76" width="25" height="60" rx="12"/><rect x="150" y="76" width="25" height="60" rx="12"/><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="url(#sheet-echo-alt)" stroke="url(#sheet-echo-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="25" y="76" width="25" height="60" rx="12"/><rect x="150" y="76" width="25" height="60" rx="12"/></g>
+            <g fill="url(#sheet-echo-body)" stroke="url(#sheet-echo-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="none" stroke="#197d74" stroke-width="2.4" opacity="0.55" transform="translate(100 106) scale(0.88) translate(-100 -106)"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g fill="none" stroke="#87d8d0" stroke-width="1.6" opacity="0.6" transform="translate(100 107.6) scale(0.88) translate(-100 -106)"><rect x="43" y="42" width="114" height="130" rx="38"/></g>
+            <g clip-path="url(#sheet-echo-clip)"><ellipse cx="70" cy="36" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g fill="none" stroke="#166e66" stroke-linecap="round"><circle cx="100" cy="141" r="24" stroke-width="5"/><circle cx="100" cy="141" r="14" stroke-width="4" opacity="0.75"/></g><circle cx="100" cy="141" r="6" fill="#87d8d0"/><g fill="#D9FFF8" opacity="0.78"><rect x="75" y="119" width="5" height="12" rx="2.5"/><rect x="85" y="115" width="5" height="16" rx="2.5"/><rect x="95" y="111" width="5" height="20" rx="2.5"/><rect x="105" y="115" width="5" height="16" rx="2.5"/><rect x="115" y="119" width="5" height="12" rx="2.5"/></g><path d="M30,91 C22,99 22,113 30,121 M170,91 C178,99 178,113 170,121" fill="none" stroke="#7CF4E5" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <g class="rb-light"><rect x="79" y="50" width="42" height="6" rx="3" fill="#FFFFFF" opacity="0.9"/></g>
+            <rect x="52" y="58" width="96" height="56" rx="24" fill="#1a8177"/>
+            <rect x="52" y="58" width="96" height="56" rx="24" fill="none" stroke="#71d1c8" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="64" width="84" height="44" rx="18" fill="url(#sheet-echo-visor)"/>
+            <rect x="68.8" y="68" width="37.800000000000004" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#sheet-echo-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#sheet-echo-eye)"><rect x="74.8" y="88.6" width="42.0" height="5.3" rx="1.7"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#sheet-echo-eyeclip)"><rect x="58" y="64" width="84" height="44" fill="url(#sheet-echo-dots)"/></g>
+            </g>
+    </svg><text x="990" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Echo</text>
+<svg x="1120" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="man" data-robo-motion="off" role="img">
         <title>Man robot</title>
         <defs>
             <linearGradient id="sheet-man-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#e7a488"/><stop offset="0.55" stop-color="#E08A67"/><stop offset="1" stop-color="#b36e52"/></linearGradient>
@@ -1154,8 +1259,8 @@
                 <g fill="url(#sheet-man-eye)"><rect x="72.7" y="91.6" width="25.3" height="26.9" rx="8.1"/><rect x="102.0" y="91.6" width="25.3" height="26.9" rx="8.1"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-man-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#sheet-man-dots)"/></g>
             </g>
-    </svg><text x="550" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Man</text>
-<svg x="680" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="woman" data-robo-motion="off" role="img">
+    </svg><text x="1210" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Man</text>
+<svg x="20" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="woman" data-robo-motion="off" role="img">
         <title>Woman robot</title>
         <defs>
             <linearGradient id="sheet-woman-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a6ccb3"/><stop offset="0.55" stop-color="#8DBE9E"/><stop offset="1" stop-color="#71987e"/></linearGradient>
@@ -1189,8 +1294,8 @@
                 <g fill="url(#sheet-woman-eye)"><circle cx="82.66" cy="105" r="11.34"/><circle cx="117.34" cy="105" r="11.34"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-woman-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#sheet-woman-dots)"/></g>
             </g>
-    </svg><text x="770" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Woman</text>
-<svg x="900" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="girl" data-robo-motion="off" role="img">
+    </svg><text x="110" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Woman</text>
+<svg x="240" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="girl" data-robo-motion="off" role="img">
         <title>Girl robot</title>
         <defs>
             <linearGradient id="sheet-girl-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f3d581"/><stop offset="0.55" stop-color="#F0C95E"/><stop offset="1" stop-color="#c0a14b"/></linearGradient>
@@ -1224,8 +1329,8 @@
                 <g fill="url(#sheet-girl-eye)"><circle cx="83.2" cy="112" r="10.8"/><circle cx="116.8" cy="112" r="10.8"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-girl-eyeclip)"><rect x="62" y="92" width="76" height="40" fill="url(#sheet-girl-dots)"/></g>
             </g>
-    </svg><text x="990" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Girl</text>
-<svg x="1120" y="1258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="boy" data-robo-motion="off" role="img">
+    </svg><text x="330" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Girl</text>
+<svg x="460" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="boy" data-robo-motion="off" role="img">
         <title>Boy robot</title>
         <defs>
             <linearGradient id="sheet-boy-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#bcaddf"/><stop offset="0.55" stop-color="#A996D6"/><stop offset="1" stop-color="#8778ab"/></linearGradient>
@@ -1259,8 +1364,8 @@
                 <g fill="url(#sheet-boy-eye)"><rect x="74.0" y="99.2" width="24.1" height="25.6" rx="7.7"/><rect x="101.9" y="99.2" width="24.1" height="25.6" rx="7.7"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-boy-eyeclip)"><rect x="62" y="92" width="76" height="40" fill="url(#sheet-boy-dots)"/></g>
             </g>
-    </svg><text x="1210" y="1472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Boy</text>
-<svg x="20" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="baby" data-robo-motion="off" role="img">
+    </svg><text x="550" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Boy</text>
+<svg x="680" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="baby" data-robo-motion="off" role="img">
         <title>Baby robot</title>
         <defs>
             <linearGradient id="sheet-baby-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b3dded"/><stop offset="0.55" stop-color="#9ED4E8"/><stop offset="1" stop-color="#7eaaba"/></linearGradient>
@@ -1294,8 +1399,8 @@
                 <g fill="url(#sheet-baby-eye)"></g><g stroke="#D4F7FF"><path d="M74.72,121.024 Q83.36,108.928 92,121.024" fill="none" stroke-linecap="round" stroke-width="4.7"/><path d="M108,121.024 Q116.64,108.928 125.28,121.024" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
 
             </g>
-    </svg><text x="110" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Baby</text>
-<svg x="240" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="grandpa" data-robo-motion="off" role="img">
+    </svg><text x="770" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Baby</text>
+<svg x="900" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="grandpa" data-robo-motion="off" role="img">
         <title>Grandpa robot</title>
         <defs>
             <linearGradient id="sheet-grandpa-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9bbad4"/><stop offset="0.55" stop-color="#7FA6C8"/><stop offset="1" stop-color="#6685a0"/></linearGradient>
@@ -1329,8 +1434,8 @@
                 <g fill="url(#sheet-grandpa-eye)"></g><g stroke="#D4F7FF"><path d="M71.84,110.528 Q81.92,96.416 92,110.528" fill="none" stroke-linecap="round" stroke-width="5.5"/><path d="M108,110.528 Q118.08,96.416 128.16,110.528" fill="none" stroke-linecap="round" stroke-width="5.5"/></g>
 
             </g>
-    </svg><text x="330" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Grandpa</text>
-<svg x="460" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="grandma" data-robo-motion="off" role="img">
+    </svg><text x="990" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Grandpa</text>
+<svg x="1120" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="grandma" data-robo-motion="off" role="img">
         <title>Grandma robot</title>
         <defs>
             <linearGradient id="sheet-grandma-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#d5b5d4"/><stop offset="0.55" stop-color="#C9A0C8"/><stop offset="1" stop-color="#a180a0"/></linearGradient>
@@ -1364,8 +1469,8 @@
                 <g fill="url(#sheet-grandma-eye)"><path d="M71.16,102.816 A10.92,10.92 0 0 0 93,102.816 Z"/><path d="M107,102.816 A10.92,10.92 0 0 0 128.84,102.816 Z"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-grandma-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#sheet-grandma-dots)"/></g>
             </g>
-    </svg><text x="550" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Grandma</text>
-<svg x="680" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="uncle" data-robo-motion="off" role="img">
+    </svg><text x="1210" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Grandma</text>
+<svg x="20" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="uncle" data-robo-motion="off" role="img">
         <title>Uncle robot</title>
         <defs>
             <linearGradient id="sheet-uncle-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#e1b588"/><stop offset="0.55" stop-color="#D9A066"/><stop offset="1" stop-color="#ae8052"/></linearGradient>
@@ -1399,8 +1504,8 @@
                 <g fill="url(#sheet-uncle-eye)"><rect x="72.7" y="91.6" width="25.3" height="26.9" rx="8.1"/><rect x="102.0" y="91.6" width="25.3" height="26.9" rx="8.1"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-uncle-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#sheet-uncle-dots)"/></g>
             </g>
-    </svg><text x="770" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Uncle</text>
-<svg x="900" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="aunt" data-robo-motion="off" role="img">
+    </svg><text x="110" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Uncle</text>
+<svg x="240" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="aunt" data-robo-motion="off" role="img">
         <title>Aunt robot</title>
         <defs>
             <linearGradient id="sheet-aunt-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8fcecc"/><stop offset="0.55" stop-color="#6FC0BE"/><stop offset="1" stop-color="#599a98"/></linearGradient>
@@ -1434,8 +1539,8 @@
                 <g fill="url(#sheet-aunt-eye)"><rect x="70.5" y="93.2" width="23.5" height="23.5" rx="7.5"/></g><g stroke="#D4F7FF"><path d="M108,111.234 Q117.24,98.298 126.47999999999999,111.234" fill="none" stroke-linecap="round" stroke-width="5.5"/></g>
                 <g clip-path="url(#sheet-aunt-eyeclip)"><rect x="60" y="84" width="80" height="42" fill="url(#sheet-aunt-dots)"/></g>
             </g>
-    </svg><text x="990" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Aunt</text>
-<svg x="1120" y="1508" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="sister" data-robo-motion="off" role="img">
+    </svg><text x="330" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Aunt</text>
+<svg x="460" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="sister" data-robo-motion="off" role="img">
         <title>Sister robot</title>
         <defs>
             <linearGradient id="sheet-sister-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ec928c"/><stop offset="0.55" stop-color="#E7736B"/><stop offset="1" stop-color="#b95c56"/></linearGradient>
@@ -1469,8 +1574,8 @@
                 <g fill="url(#sheet-sister-eye)"></g><g stroke="#D4F7FF"><path d="M72.80000000000001,117.36 Q82.4,103.92 92,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/><path d="M108,117.36 Q117.6,103.92 127.19999999999999,117.36" fill="none" stroke-linecap="round" stroke-width="5.2"/></g>
 
             </g>
-    </svg><text x="1210" y="1722" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Sister</text>
-<svg x="20" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="brother" data-robo-motion="off" role="img">
+    </svg><text x="550" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Sister</text>
+<svg x="680" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="brother" data-robo-motion="off" role="img">
         <title>Brother robot</title>
         <defs>
             <linearGradient id="sheet-brother-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a8c5ed"/><stop offset="0.55" stop-color="#8FB4E8"/><stop offset="1" stop-color="#7290ba"/></linearGradient>
@@ -1504,8 +1609,8 @@
                 <g fill="url(#sheet-brother-eye)"><rect x="71.6" y="100.8" width="22.4" height="22.4" rx="7.2"/></g><g stroke="#D4F7FF"><path d="M108,118.08 Q116.8,105.75999999999999 125.6,118.08" fill="none" stroke-linecap="round" stroke-width="5.2"/></g>
                 <g clip-path="url(#sheet-brother-eyeclip)"><rect x="62" y="92" width="76" height="40" fill="url(#sheet-brother-dots)"/></g>
             </g>
-    </svg><text x="110" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Brother</text>
-<svg x="240" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="mochi" data-robo-motion="off" role="img">
+    </svg><text x="770" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Brother</text>
+<svg x="900" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="mochi" data-robo-motion="off" role="img">
         <title>Mochi robot</title>
         <defs>
             <linearGradient id="sheet-mochi-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffbdd1"/><stop offset="0.55" stop-color="#FFAAC4"/><stop offset="1" stop-color="#cc889d"/></linearGradient>
@@ -1539,8 +1644,8 @@
                 <g fill="url(#sheet-mochi-eye)"></g><g stroke="#D4F7FF"><path d="M74.72,108.024 Q83.36,95.928 92,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/><path d="M108,108.024 Q116.64,95.928 125.28,108.024" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
 
             </g>
-    </svg><text x="330" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Mochi</text>
-<svg x="460" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="pudding" data-robo-motion="off" role="img">
+    </svg><text x="990" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Mochi</text>
+<svg x="1120" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="pudding" data-robo-motion="off" role="img">
         <title>Pudding robot</title>
         <defs>
             <linearGradient id="sheet-pudding-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffde93"/><stop offset="0.55" stop-color="#FFD574"/><stop offset="1" stop-color="#ccaa5d"/></linearGradient>
@@ -1574,8 +1679,8 @@
                 <g fill="url(#sheet-pudding-eye)"><circle cx="80" cy="103" r="6.12"/><circle cx="120" cy="103" r="6.12"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-pudding-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-pudding-dots)"/></g>
             </g>
-    </svg><text x="550" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Pudding</text>
-<svg x="680" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="sprout" data-robo-motion="off" role="img">
+    </svg><text x="1210" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Pudding</text>
+<svg x="20" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="sprout" data-robo-motion="off" role="img">
         <title>Sprout robot</title>
         <defs>
             <linearGradient id="sheet-sprout-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9fe4bd"/><stop offset="0.55" stop-color="#84DDAB"/><stop offset="1" stop-color="#6ab189"/></linearGradient>
@@ -1609,8 +1714,8 @@
                 <g fill="url(#sheet-sprout-eye)"><rect x="73.8" y="92.9" width="20.2" height="20.2" rx="6.5"/></g><g stroke="#D4F7FF"><path d="M108,108.772 Q115.92,97.684 123.84,108.772" fill="none" stroke-linecap="round" stroke-width="4.7"/></g>
                 <g clip-path="url(#sheet-sprout-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-sprout-dots)"/></g>
             </g>
-    </svg><text x="770" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Sprout</text>
-<svg x="900" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="jelly" data-robo-motion="off" role="img">
+    </svg><text x="110" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Sprout</text>
+<svg x="240" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="jelly" data-robo-motion="off" role="img">
         <title>Jelly robot</title>
         <defs>
             <linearGradient id="sheet-jelly-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c3b5ff"/><stop offset="0.55" stop-color="#B2A0FF"/><stop offset="1" stop-color="#8e80cc"/></linearGradient>
@@ -1644,8 +1749,8 @@
                 <g fill="url(#sheet-jelly-eye)"><circle cx="84.28" cy="103" r="9.72"/><circle cx="115.72" cy="103" r="9.72"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-jelly-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-jelly-dots)"/></g>
             </g>
-    </svg><text x="990" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Jelly</text>
-<svg x="1120" y="1758" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="toast" data-robo-motion="off" role="img">
+    </svg><text x="330" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Jelly</text>
+<svg x="460" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="toast" data-robo-motion="off" role="img">
         <title>Toast robot</title>
         <defs>
             <linearGradient id="sheet-toast-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#eeba8f"/><stop offset="0.55" stop-color="#E9A66F"/><stop offset="1" stop-color="#ba8559"/></linearGradient>
@@ -1679,8 +1784,8 @@
                 <g fill="url(#sheet-toast-eye)"><path d="M74.28,101.128 A9.36,9.36 0 0 0 93,101.128 Z"/><path d="M107,101.128 A9.36,9.36 0 0 0 125.72,101.128 Z"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-toast-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-toast-dots)"/></g>
             </g>
-    </svg><text x="1210" y="1972" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Toast</text>
-<svg x="20" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="berry" data-robo-motion="off" role="img">
+    </svg><text x="550" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Toast</text>
+<svg x="680" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="berry" data-robo-motion="off" role="img">
         <title>Berry robot</title>
         <defs>
             <linearGradient id="sheet-berry-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ff989c"/><stop offset="0.55" stop-color="#FF7B80"/><stop offset="1" stop-color="#cc6266"/></linearGradient>
@@ -1714,8 +1819,8 @@
                 <g fill="url(#sheet-berry-eye)"><rect x="76.0" y="91.5" width="21.7" height="23.0" rx="6.9"/><rect x="102.3" y="91.5" width="21.7" height="23.0" rx="6.9"/></g><g stroke="#D4F7FF"></g>
                 <g clip-path="url(#sheet-berry-eyeclip)"><rect x="53" y="85" width="94" height="36" fill="url(#sheet-berry-dots)"/></g>
             </g>
-    </svg><text x="110" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Berry</text>
-<svg x="240" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush mochi" data-robo-motion="off" role="img">
+    </svg><text x="770" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Berry</text>
+<svg x="900" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush mochi" data-robo-motion="off" role="img">
         <title>Plush Mochi robot</title>
         <defs>
             <radialGradient id="sheet-plush-mochi-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1734,8 +1839,8 @@
                 <g filter="url(#sheet-plush-mochi-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,106 Q75,91 85,106" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,106 Q125,91 135,106" fill="none" stroke="currentColor" stroke-width="8"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,106 Q75,91 85,106" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,106 Q125,91 135,106" fill="none" stroke="currentColor" stroke-width="8"/></g>
             </g>
-    </svg><text x="330" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Mochi</text>
-<svg x="460" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush pudding" data-robo-motion="off" role="img">
+    </svg><text x="990" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Mochi</text>
+<svg x="1120" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush pudding" data-robo-motion="off" role="img">
         <title>Plush Pudding robot</title>
         <defs>
             <radialGradient id="sheet-plush-pudding-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1754,8 +1859,8 @@
                 <g filter="url(#sheet-plush-pudding-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="102" r="6"/><circle cx="126" cy="102" r="6"/></g>
             </g>
-    </svg><text x="550" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Pudding</text>
-<svg x="680" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush sprout" data-robo-motion="off" role="img">
+    </svg><text x="1210" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Pudding</text>
+<svg x="20" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush sprout" data-robo-motion="off" role="img">
         <title>Plush Sprout robot</title>
         <defs>
             <radialGradient id="sheet-plush-sprout-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1774,8 +1879,8 @@
                 <g filter="url(#sheet-plush-sprout-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><path d="M118 97l12 8h-12" fill="none" stroke="currentColor" stroke-width="7"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><path d="M118 97l12 8h-12" fill="none" stroke="currentColor" stroke-width="7"/></g>
             </g>
-    </svg><text x="770" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Sprout</text>
-<svg x="900" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush jelly" data-robo-motion="off" role="img">
+    </svg><text x="110" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Sprout</text>
+<svg x="240" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush jelly" data-robo-motion="off" role="img">
         <title>Plush Jelly robot</title>
         <defs>
             <radialGradient id="sheet-plush-jelly-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1794,8 +1899,8 @@
                 <g filter="url(#sheet-plush-jelly-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="101" r="8"/><circle cx="126" cy="101" r="8"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="101" r="8"/><circle cx="126" cy="101" r="8"/></g>
             </g>
-    </svg><text x="990" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Jelly</text>
-<svg x="1120" y="2008" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush toast" data-robo-motion="off" role="img">
+    </svg><text x="330" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Jelly</text>
+<svg x="460" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush toast" data-robo-motion="off" role="img">
         <title>Plush Toast robot</title>
         <defs>
             <radialGradient id="sheet-plush-toast-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1814,8 +1919,8 @@
                 <g filter="url(#sheet-plush-toast-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M65,99 Q75,112 85,99" fill="none" stroke="currentColor" stroke-width="8"/><path d="M115,99 Q125,112 135,99" fill="none" stroke="currentColor" stroke-width="8"/></g>
             </g>
-    </svg><text x="1210" y="2222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Toast</text>
-<svg x="20" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush berry" data-robo-motion="off" role="img">
+    </svg><text x="550" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Toast</text>
+<svg x="680" y="2258" viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" data-robo="plush berry" data-robo-motion="off" role="img">
         <title>Plush Berry robot</title>
         <defs>
             <radialGradient id="sheet-plush-berry-fabric" cx="40%" cy="25%" r="78%"><stop stop-color="white" stop-opacity=".5"/><stop offset=".65" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#5F223E" stop-opacity=".22"/></radialGradient>
@@ -1834,5 +1939,5 @@
                 <g filter="url(#sheet-plush-berry-glow)" opacity=".25"><g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><rect x="122" y="95" width="8" height="14" rx="4"/></g></g>
                 <g color="#412739" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="95" width="8" height="14" rx="4"/><rect x="122" y="95" width="8" height="14" rx="4"/></g>
             </g>
-    </svg><text x="110" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Berry</text>
+    </svg><text x="770" y="2472" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Plush Berry</text>
 </svg>

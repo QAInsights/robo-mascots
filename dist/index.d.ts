@@ -24,6 +24,7 @@ export type Robot = {
     plushInk?: string;
 };
 export declare const ORIGINALS: readonly Robot[];
+export declare const SPECIALS: readonly Robot[];
 export declare const ROBOTS: readonly Robot[];
 export declare const PEOPLE: readonly Robot[];
 export declare const MASCOTS: readonly Robot[];

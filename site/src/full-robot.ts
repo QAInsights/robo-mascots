@@ -21,6 +21,7 @@ const mounts: Record<string, Mounts> = {
     Bean: [54, 37, 169, 107], Comet: [43, 64, 174, 92], Arch: [40, 48, 172, 98],
     Block: [30, 30, 170, 109], Reel: [40, 24, 183, 103], Pebble: [40, 36, 175, 105],
     Kettle: [43, 18, 187, 100],
+    Prism: [24, 32, 168, 104], Nova: [48, 44, 156, 104], Echo: [42, 43, 157, 106],
 };
 
 export const supportsParts = (name: string) => Object.hasOwn(mounts, name);
