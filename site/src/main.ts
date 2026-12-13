@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, robotFor, type Robot } from '../../src/index.ts';
+import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
@@ -232,13 +232,14 @@ function renderGallery() {
         const groups: [string, readonly Robot[]][] = [
             ['robots', ROBOTS.filter((robot) => !ANIMALS.has(robot.name))],
             ['animals', ROBOTS.filter((robot) => ANIMALS.has(robot.name))],
+            ['special-bots', SPECIALS],
             ['people', PEOPLE], ['jelly-bots', JELLY_BOTS], ['plush', PLUSH],
         ];
         for (const [id, robots] of groups) {
             $(id).innerHTML = robots.map((robot) =>
                 `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}"><span>${robot.name}</span></button>`).join('');
         }
-        // Fill artwork progressively so the first paint is not blocked by 55 SVG builds.
+        // Fill artwork progressively so the first paint is not blocked by 58 SVG builds.
         const queue = [...MASCOTS];
         const step = () => {
             for (const robot of queue.splice(0, 12)) {
@@ -252,7 +253,7 @@ function renderGallery() {
     syncTiles();
 }
 
-// Gallery re-renders are throttled: a dragged slider repaints the stage every frame, the 55 tiles follow shortly after.
+// Gallery re-renders are throttled: a dragged slider repaints the stage every frame, the 58 tiles follow shortly after.
 let galleryTimer = 0;
 let galleryAgain = false;
 function queueGallery() {

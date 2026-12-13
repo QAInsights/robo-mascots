@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="nova" data-robo-motion="off" role="img">
+        <title>Nova robot</title>
+        <defs>
+            <linearGradient id="robo-nova-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f4819b"/><stop offset="0.55" stop-color="#F15D7F"/><stop offset="1" stop-color="#c14a66"/></linearGradient>
+            <linearGradient id="robo-nova-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-nova-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-nova-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-nova-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-nova-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-nova-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-nova-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#8d59c5"/><stop offset="1" stop-color="#5f2b97"/></linearGradient>
+            <clipPath id="robo-nova-clip"><circle cx="100" cy="104" r="56"/></clipPath>
+
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-nova-shadow)"><polygon points="100.0,22.0 116.6,42.2 141.0,33.0 145.3,58.7 171.0,63.0 161.8,87.4 182.0,104.0 161.8,120.6 171.0,145.0 145.3,149.3 141.0,175.0 116.6,165.8 100.0,186.0 83.4,165.8 59.0,175.0 54.7,149.3 29.0,145.0 38.2,120.6 18.0,104.0 38.2,87.4 29.0,63.0 54.7,58.7 59.0,33.0 83.4,42.2"/><circle cx="100" cy="104" r="56"/></g>
+            <g fill="url(#robo-nova-alt)" stroke="url(#robo-nova-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><polygon points="100.0,22.0 116.6,42.2 141.0,33.0 145.3,58.7 171.0,63.0 161.8,87.4 182.0,104.0 161.8,120.6 171.0,145.0 145.3,149.3 141.0,175.0 116.6,165.8 100.0,186.0 83.4,165.8 59.0,175.0 54.7,149.3 29.0,145.0 38.2,120.6 18.0,104.0 38.2,87.4 29.0,63.0 54.7,58.7 59.0,33.0 83.4,42.2"/></g><g fill="#FFD36E" opacity="0.9"><circle cx="35" cy="48" r="3"/><circle cx="165" cy="48" r="3"/><circle cx="29" cy="137" r="2.6"/><circle cx="171" cy="137" r="2.6"/></g>
+            <g fill="url(#robo-nova-body)" stroke="url(#robo-nova-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="100" cy="104" r="56"/></g>
+            <g fill="none" stroke="#a43f56" stroke-width="2.4" opacity="0.55" transform="translate(100 104) scale(0.88) translate(-100 -104)"><circle cx="100" cy="104" r="56"/></g>
+            <g fill="none" stroke="#f7a6b9" stroke-width="1.6" opacity="0.6" transform="translate(100 105.6) scale(0.88) translate(-100 -104)"><circle cx="100" cy="104" r="56"/></g>
+            <g clip-path="url(#robo-nova-clip)"><ellipse cx="70" cy="34" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <circle cx="100" cy="143" r="19" fill="#a94159"/><circle cx="100" cy="143" r="14" fill="#FFD36E"/><circle cx="100" cy="143" r="8" fill="#FFF4BC"/><g fill="#FFF4BC"><path d="M60,140 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3Z"/><path d="M142,134 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z"/></g>
+            <g class="rb-light"></g>
+            <rect x="52" y="72" width="96" height="56" rx="25" fill="#a94159"/>
+            <rect x="52" y="72" width="96" height="56" rx="25" fill="none" stroke="#f696ac" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="78" width="84" height="44" rx="19" fill="url(#robo-nova-visor)"/>
+            <rect x="69.4" y="82" width="37.800000000000004" height="4.4" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-nova-glow)" opacity="0.9"><g fill="#32BFFF"></g><g stroke="#32BFFF"><path d="M70.88,105.696 Q81.44,90.912 92,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/><path d="M108,105.696 Q118.56,90.912 129.12,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/></g></g>
+                <g fill="url(#robo-nova-eye)"></g><g stroke="#D4F7FF"><path d="M70.88,105.696 Q81.44,90.912 92,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/><path d="M108,105.696 Q118.56,90.912 129.12,105.696" fill="none" stroke-linecap="round" stroke-width="5.7"/></g>
+
+            </g>
+    </svg>

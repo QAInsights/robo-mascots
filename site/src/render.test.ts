@@ -16,8 +16,8 @@ test('rotor and wheels are not part choices', () => {
     expect(partOptions.base).not.toContain('Wheels');
 });
 
-test('parts are opt-in and render only on the 22 robot shapes', () => {
-    expect(MASCOTS.filter(r => supportsParts(r.name))).toHaveLength(22);
+test('parts are opt-in and render only on the 25 supported robot shapes', () => {
+    expect(MASCOTS.filter(r => supportsParts(r.name))).toHaveLength(25);
     for (const r of MASCOTS) {
         const opts = { size: 200, id: 'a' };
         const head = mascotSvg(r, base(r.name), opts);
@@ -163,6 +163,19 @@ test('trim follows a custom grey body', () => {
     const svg = mascotSvg(robot('Fox'), { ...base('Fox'), color: '#333333' }, { size: 100, id: 'g' });
     expect(svg).toContain(mix('#333333', -0.5));
     expect(svg).not.toContain(grey(mix(robot('Fox').color, -0.5)));
+});
+
+test('special bot trim follows custom body colours', () => {
+    const cases: [string, number[]][] = [['Prism', [0.8]], ['Nova', [-0.3]], ['Echo', [-0.4, 0.45]]];
+    for (const [name, trims] of cases) {
+        const original = robot(name);
+        const svg = mascotSvg(original, { ...base(name), color: '#3366CC' }, { size: 64, id: 'a' });
+        expect(svg).toContain('stop-color="#3366CC"');
+        for (const trim of trims) {
+            expect(svg).toContain(mix('#3366CC', trim));
+            expect(svg).not.toContain(mix(original.color, trim));
+        }
+    }
 });
 
 test('Mono greys plush smiles independently of the eye colour', () => {

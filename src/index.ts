@@ -40,6 +40,14 @@ const scallops = (cx: number, cy: number, R: number, n: number, r: number) =>
         const a = (2 * Math.PI * i) / n - Math.PI / 2;
         return circ((cx + R * Math.cos(a)).toFixed(1), (cy + R * Math.sin(a)).toFixed(1), r);
     }).join('');
+const starburst = (cx: number, cy: number, outer: number, inner: number, points: number) => {
+    const coords = Array.from({ length: points * 2 }, (_, i) => {
+        const radius = i % 2 === 0 ? outer : inner;
+        const angle = (Math.PI * i) / points - Math.PI / 2;
+        return `${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`;
+    }).join(' ');
+    return poly(coords);
+};
 
 function mix(hex: string, t: number): string {
     const n = Number.parseInt(hex.slice(1), 16);
@@ -145,6 +153,44 @@ export const ORIGINALS: readonly Robot[] = [
     { name: 'Kettle', color: '#FF7A59', classic: true, body: '<path d="M78,44 C112,44 122,70 150,80 L182,92 Q190,100 182,108 L150,120 C122,130 112,156 78,156 A56,56 0 0 1 78,44 Z"/>', c: [96, 100], visor: [42, 64, 74, 72, 28], eyes: 'line', bar: [122, 95, 46, 7, -8], screws: [[176, 100]] },
 ];
 
+const prismBody = poly('100,24 154,56 168,116 132,170 68,170 32,116 46,56');
+const echoBody = rr(43, 42, 114, 130, 38);
+
+// Gallery-only robots. Keep them out of ROBOTS so existing name-to-robot mappings never change.
+export const SPECIALS: readonly Robot[] = [
+    {
+        name: 'Prism', color: '#53C7E8', body: prismBody, inset: prismBody, c: [100, 103], visor: [58, 78, 84, 46, 18], eyes: 'single',
+        deco: `<g fill="none" stroke="${mix('#53C7E8', 0.8)}" stroke-width="2" opacity="0.5" stroke-linejoin="round">`
+            + '<path d="M100,24 L82,78 L68,170"/><path d="M100,24 L118,78 L132,170"/><path d="M46,56 L82,78 L32,116"/><path d="M154,56 L118,78 L168,116"/>'
+            + '</g>'
+            + '<polygon points="100,24 154,56 118,78" fill="#FFFFFF" opacity="0.16"/>'
+            + '<polygon points="46,56 82,78 32,116" fill="#FFFFFF" opacity="0.1"/>'
+            + '<circle cx="145" cy="54" r="3" fill="#FFFFFF" opacity="0.8"/><path d="M145,45v18M136,54h18" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>',
+        pill: [78, 54, 44, 7, -12],
+    },
+    {
+        name: 'Nova', color: '#F15D7F', alt: '#7434B8', back: starburst(100, 104, 82, 64, 12),
+        backDeco: `<g fill="#FFD36E" opacity="0.9">${circ(35, 48, 3)}${circ(165, 48, 3)}${circ(29, 137, 2.6)}${circ(171, 137, 2.6)}</g>`,
+        body: circ(100, 104, 56), inset: circ(100, 104, 56), c: [100, 104], visor: [58, 78, 84, 44, 19], eyes: 'happy',
+        deco: `<circle cx="100" cy="143" r="19" fill="${mix('#F15D7F', -0.3)}"/>`
+            + '<circle cx="100" cy="143" r="14" fill="#FFD36E"/>'
+            + '<circle cx="100" cy="143" r="8" fill="#FFF4BC"/>'
+            + '<g fill="#FFF4BC"><path d="M60,140 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3Z"/><path d="M142,134 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z"/></g>',
+    },
+    {
+        name: 'Echo', color: '#25B8AA', alt: '#176B72', back: rr(25, 76, 25, 60, 12) + rr(150, 76, 25, 60, 12),
+        body: echoBody, inset: echoBody, c: [100, 106], visor: [58, 64, 84, 44, 18], eyes: 'line',
+        deco: `<g fill="none" stroke="${mix('#25B8AA', -0.4)}" stroke-linecap="round">`
+            + '<circle cx="100" cy="141" r="24" stroke-width="5"/>'
+            + '<circle cx="100" cy="141" r="14" stroke-width="4" opacity="0.75"/>'
+            + '</g>'
+            + `<circle cx="100" cy="141" r="6" fill="${mix('#25B8AA', 0.45)}"/>`
+            + '<g fill="#D9FFF8" opacity="0.78"><rect x="75" y="119" width="5" height="12" rx="2.5"/><rect x="85" y="115" width="5" height="16" rx="2.5"/><rect x="95" y="111" width="5" height="20" rx="2.5"/><rect x="105" y="115" width="5" height="16" rx="2.5"/><rect x="115" y="119" width="5" height="12" rx="2.5"/></g>'
+            + '<path d="M30,91 C22,99 22,113 30,121 M170,91 C178,99 178,113 170,121" fill="none" stroke="#7CF4E5" stroke-width="3" stroke-linecap="round" opacity="0.75"/>',
+        pill: [79, 50, 42, 6],
+    },
+];
+
 export const ROBOTS: readonly Robot[] = [...BASE_ROBOTS, ...ANIMALS, ...ORIGINALS];
 
 const PEOPLE_INK = '#2A2B33';
@@ -224,7 +270,7 @@ export const PEOPLE: readonly Robot[] = [
     }),
 ];
 
-export const MASCOTS: readonly Robot[] = [...ROBOTS, ...PEOPLE, ...JELLY_BOTS, ...PLUSH];
+export const MASCOTS: readonly Robot[] = [...ROBOTS, ...SPECIALS, ...PEOPLE, ...JELLY_BOTS, ...PLUSH];
 
 function hashName(name: string): number {
     let hash = 0x811c9dc5;
