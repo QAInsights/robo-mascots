@@ -532,7 +532,9 @@ const telemetry = createTelemetry({
 });
 $('bots-cta').addEventListener('click', (event) => {
     event.preventDefault();
-    $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const studio = $('studio');
+    studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    studio.querySelector<HTMLElement>('.tile[aria-pressed="true"], button, input')?.focus({ preventScroll: true });
 });
 
 async function download(
