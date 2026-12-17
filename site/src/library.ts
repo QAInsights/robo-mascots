@@ -102,7 +102,10 @@ export function initLibrary(options: {
             url.hidden = false;
             url.scrollIntoView({ block: 'nearest' });
             url.select();
-            options.onShare?.();
+            url.oncopy = () => {
+                options.onShare?.();
+                url.oncopy = null;
+            };
         }
     };
 
