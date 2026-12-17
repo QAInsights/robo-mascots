@@ -32,6 +32,51 @@ const ACTION_SET = new Set<string>(ACTIONS);
 const MASCOT_RE = /^[a-z0-9-]{1,40}$/;
 const COUNTER_KEY = 'bots_created';
 const DEFAULT_ORIGIN = 'https://robots.dosa.dev';
+const MAX_EVENT_BODY_BYTES = 512;
+
+async function readJsonWithLimit(
+    request: Request,
+    maxBytes: number,
+): Promise<{ ok: true; value: unknown } | { ok: false; status: 400 | 413; error: string }> {
+    const contentLength = request.headers.get('Content-Length');
+    if (contentLength !== null) {
+        const parsed = Number(contentLength);
+        if (Number.isFinite(parsed) && parsed > maxBytes) {
+            return { ok: false, status: 413, error: 'payload_too_large' };
+        }
+    }
+    if (!request.body) {
+        return { ok: false, status: 400, error: 'invalid_json' };
+    }
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            totalBytes += value.byteLength;
+            if (totalBytes > maxBytes) {
+                await reader.cancel();
+                return { ok: false, status: 413, error: 'payload_too_large' };
+            }
+            chunks.push(value);
+        }
+    } finally {
+        reader.releaseLock();
+    }
+    const merged = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+        merged.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+    try {
+        return { ok: true, value: JSON.parse(new TextDecoder().decode(merged)) };
+    } catch {
+        return { ok: false, status: 400, error: 'invalid_json' };
+    }
+}
 
 function parseAllowedOrigins(raw?: string): string[] {
     const origins = (raw ?? DEFAULT_ORIGIN)
@@ -137,12 +182,11 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
             }
         }
 
-        let payload: unknown;
-        try {
-            payload = await request.json();
-        } catch {
-            return json({ error: 'invalid_json' }, 400, { ...cors, 'Cache-Control': 'no-store' });
+        const parsed = await readJsonWithLimit(request, MAX_EVENT_BODY_BYTES);
+        if (!parsed.ok) {
+            return json({ error: parsed.error }, parsed.status, { ...cors, 'Cache-Control': 'no-store' });
         }
+        const payload = parsed.value;
 
         if (!payload || typeof payload !== 'object') {
             return json({ error: 'invalid_payload' }, 400, { ...cors, 'Cache-Control': 'no-store' });

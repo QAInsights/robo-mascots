@@ -150,6 +150,19 @@ describe('robo-mascots telemetry worker', () => {
             env,
         );
         expect(badAction.status).toBe(400);
+
+        const oversized = await handleRequest(
+            new Request('https://robots-api.dosa.dev/api/events', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Origin: 'https://robots.dosa.dev',
+                },
+                body: JSON.stringify({ action: 'download', mascot: 'a'.repeat(1024) }),
+            }),
+            env,
+        );
+        expect(oversized.status).toBe(413);
     });
 
     test('enforces rate limiter when configured', async () => {
