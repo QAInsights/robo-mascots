@@ -530,6 +530,10 @@ const telemetry = createTelemetry({
         $('bots-cta').hidden = false;
     },
 });
+$('bots-cta').addEventListener('click', (event) => {
+    event.preventDefault();
+    $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 async function download(
     jobs: Job[],
