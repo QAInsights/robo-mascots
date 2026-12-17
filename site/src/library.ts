@@ -20,6 +20,7 @@ export function initLibrary(options: {
     open: (job: Job) => void;
     exportSummary: () => string | null;
     download: (jobs: Job[]) => void;
+    onShare?: () => void;
 }) {
     const button = (id: string) => document.getElementById(id) as HTMLButtonElement;
     const library = document.getElementById('library') as HTMLDialogElement;
@@ -93,6 +94,7 @@ export function initLibrary(options: {
             announce('Editable link copied.');
             shareLabel.textContent = 'Copied';
             copyTimer = window.setTimeout(() => { shareLabel.textContent = 'Share'; }, 2000);
+            options.onShare?.();
         } catch {
             if (key !== designKey(options.current())) return;
             announce('Copy this editable link:');
@@ -100,6 +102,10 @@ export function initLibrary(options: {
             url.hidden = false;
             url.scrollIntoView({ block: 'nearest' });
             url.select();
+            url.oncopy = () => {
+                options.onShare?.();
+                url.oncopy = null;
+            };
         }
     };
 

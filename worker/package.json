@@ -1,0 +1,11 @@
+{
+  "name": "robo-mascots-telemetry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bunx wrangler dev",
+    "deploy": "bunx wrangler deploy",
+    "migrate:local": "bunx wrangler d1 migrations apply robo-mascots-telemetry --local",
+    "migrate:remote": "bunx wrangler d1 migrations apply robo-mascots-telemetry --remote"
+  }
+}
