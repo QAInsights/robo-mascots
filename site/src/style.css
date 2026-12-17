@@ -41,6 +41,20 @@ header.site nav a:hover { color: var(--text); }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: end; padding-block: 36px 32px; }
 h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 650; text-wrap: balance; }
 .top p { color: var(--muted); font-size: 17px; margin-top: 14px; max-width: 46ch; }
+.bots-cta {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+    font-size: 13.5px; color: var(--muted); text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+.bots-cta:hover { border-color: #58dfcc; background: #1c1e22; color: var(--text); }
+.bots-cta strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bots-cta-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #58dfcc;
+    box-shadow: 0 0 0 3px rgb(88 223 204 / 0.18); flex: none;
+}
+.bots-cta-action { color: #58dfcc; font-weight: 600; }
 .namebox label { display: block; font-weight: 600; margin-bottom: 8px; }
 .namebox p { min-height: 1.5em; margin-top: 8px; font-size: 15px; }
 

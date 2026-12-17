@@ -9,6 +9,7 @@ import { ICONS } from './icons.ts';
 import { initLibrary } from './library.ts';
 import { initShortcuts } from './shortcuts.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
+import { createTelemetry, formatBotsCount, formatBotsLabel, type TelemetryAction } from './telemetry.ts';
 
 const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
@@ -521,16 +522,30 @@ $('name').addEventListener('input', () => {
     select(robot);
 });
 
-async function download(jobs: Job[], zipName: string, kit = false) {
+const telemetry = createTelemetry({
+    onTotal: (total) => {
+        if (total <= 0) return;
+        $('bots-total').textContent = formatBotsCount(total);
+        $('bots-label').textContent = formatBotsLabel(total);
+        $('bots-cta').hidden = false;
+    },
+});
+
+async function download(
+    jobs: Job[],
+    zipName: string,
+    options: { kit?: boolean; action: TelemetryAction; mascot?: string },
+) {
     if (busy) return;
     busy = true;
     const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
-        const files = kit ? await websiteKit(jobs[0]!) : await buildFiles(jobs, formats(), sizes(), (done, total) => {
+        const files = options.kit ? await websiteKit(jobs[0]!) : await buildFiles(jobs, formats(), sizes(), (done, total) => {
             $('download').textContent = `Preparing ${done} of ${total}`;
         });
         save(files, zipName);
+        void telemetry.track(options.action, options.mascot);
         $('status').textContent = files.length === 1 ? `Downloaded ${files[0]!.name}` : `Downloaded ${files.length} files as ${zipName}.zip`;
     } catch (error) {
         console.error(error);
@@ -545,25 +560,35 @@ async function download(jobs: Job[], zipName: string, kit = false) {
 }
 
 $('download').addEventListener('click', () => {
-    void download([stageJob()], slug(stageRobot().name));
+    const mascot = slug(stageRobot().name);
+    void download([stageJob()], mascot, { action: 'download', mascot });
 });
-$('kit').addEventListener('click', () => void download([stageJob()], `${slug(stageRobot().name)}-icons`, true));
+$('kit').addEventListener('click', () => {
+    const mascot = slug(stageRobot().name);
+    void download([stageJob()], `${mascot}-icons`, { kit: true, action: 'kit', mascot });
+});
 $('download-all').addEventListener('click', () =>
-    download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'rob-the-bots'),
+    download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'rob-the-bots', { action: 'gallery' }),
 );
 
-async function copy(button: HTMLElement, text: string, label: string) {
+async function copy(button: HTMLElement, text: string, label: string, onCopied?: () => void) {
     try {
         await navigator.clipboard.writeText(text);
         button.textContent = 'Copied';
         $('status').textContent = `${label} copied`;
+        onCopied?.();
     } catch {
         button.textContent = 'Copy failed';
     }
     setTimeout(() => { button.textContent = button.id === 'copy' ? 'Copy SVG' : 'Copy'; }, 1600);
 }
 
-$('copy').addEventListener('click', () => copy($('copy'), exportSvg({ robot: stageRobot(), look: stageLook() }), 'SVG'));
+$('copy').addEventListener('click', () => {
+    const mascot = slug(stageRobot().name);
+    void copy($('copy'), exportSvg({ robot: stageRobot(), look: stageLook() }), 'SVG', () => {
+        void telemetry.track('copy_svg', mascot);
+    });
+});
 $('copy-code').addEventListener('click', () => copy($('copy-code'), $('snippet').textContent ?? '', 'Code'));
 
 for (const input of [$<HTMLInputElement>('color-custom'), $<HTMLInputElement>('eye-custom')]) {
@@ -580,7 +605,8 @@ const library = initLibrary({
         const pixels = types.some((f) => f !== 'svg' && f !== 'ico') ? ` · ${sizes().join(', ')} px` : '';
         return types.join(', ').toUpperCase() + pixels;
     },
-    download: (jobs) => void download(jobs, 'robo-favourites'),
+    download: (jobs) => void download(jobs, 'robo-favourites', { action: 'favourites' }),
+    onShare: () => void telemetry.track('share', slug(stageRobot().name)),
 });
 $('count').textContent = String(MASCOTS.length);
 initShortcuts();
@@ -588,3 +614,4 @@ renderSnippet();
 renderAll();
 library.openLink();
 updateCompactPreview();
+void telemetry.load();
