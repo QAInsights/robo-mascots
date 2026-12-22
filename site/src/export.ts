@@ -100,7 +100,7 @@ Set one of these still images as a Photos watch face:
 Included sizes:
 ${sizes}
 
-The selected backdrop colour fills the whole rectangular watch canvas. Black is used when the design has no backdrop. The square, rounded and circle shape choices do not apply to these watch images. Motion is not included because Photos watch faces use still images.
+The selected backdrop colour fills the whole rectangular watch canvas. Black is used when the design has no backdrop. The square, rounded and circle shape choices do not apply to these watch images. These PNG files are still images. Apple Watch motion requires a Live Photo, which this kit does not create.
 `;
 }
 

@@ -34,5 +34,6 @@ test('Apple Watch readme names the model sizes and Photos face setup', () => {
     expect(readme).toContain('ultra-1-2: 410 x 502');
     expect(readme).toContain('42mm-series-10-later: 374 x 446');
     expect(readme).toContain('Black is used when the design has no backdrop');
-    expect(readme).toContain('Motion is not included');
+    expect(readme).toContain('Apple Watch motion requires a Live Photo');
+    expect(readme).not.toContain('Photos watch faces use still images');
 });
