@@ -111,6 +111,8 @@ MIT
 
 Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes). **Apple Watch images** downloads a zip of portrait PNGs sized for Apple Watch models, with instructions for setting one through the Photos watch face. **Apple Watch motion** downloads experimental portrait MOV loops for conversion to Live Photos before using the same watch-face flow.
 
+The **Install on Apple Watch** guide below the download button gives step-by-step Photos setup instructions for image faces and the Live Photo conversion path for experimental motion faces.
+
 Below the preview, **Share** copies an editable link and **Save** adds the design to favourites in this browser. Press `?` or tap **Actions** to view favourites, see shortcuts or turn them off.
 
 The 22 robots and 3 special bots start in **Original** view. Choose **Full robot** below Face icon to customise the top, sides, torso, hands and base of just that robot. Switch back to **Original** to remove the parts. Shared links, favourites and downloads keep the selected view.

@@ -225,6 +225,18 @@ legend + * { clear: both; }
 .link { color: var(--muted); font-size: 13.5px; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
 .link:hover:not(:disabled) { color: var(--text); }
 
+.watch-guide { border: 1px solid var(--line); border-radius: 10px; background: var(--well); font-size: 13.5px; }
+.watch-guide summary { padding: 10px 12px; border-radius: inherit; color: var(--text); font-weight: 600; cursor: pointer; }
+.watch-guide summary:hover { color: #fff; }
+.watch-guide[open] summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.watch-guide-content { display: grid; gap: 14px; padding: 12px 12px 12px 30px; color: var(--muted); }
+.watch-guide-heading { color: var(--text); font-weight: 600; }
+.watch-guide-heading span { margin-left: 4px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.watch-guide ol { display: grid; gap: 4px; margin-top: 6px; padding-left: 18px; }
+.watch-guide li::marker { color: var(--edge); }
+.watch-guide strong { color: var(--text); font-weight: 600; }
+.watch-guide-note { margin-top: 8px; font-size: 12.5px; }
+
 .code { padding-block: 72px 24px; max-width: 760px; }
 .code h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 650; }
 .code > p { color: var(--muted); margin-top: 6px; }
