@@ -109,7 +109,7 @@ MIT
 
 ## Customizer site
 
-Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes).
+Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes). **Apple Watch images** downloads a zip of portrait PNGs sized for Apple Watch models, with instructions for setting one through the Photos watch face.
 
 Below the preview, **Share** copies an editable link and **Save** adds the design to favourites in this browser. Press `?` or tap **Actions** to view favourites, see shortcuts or turn them off.
 
