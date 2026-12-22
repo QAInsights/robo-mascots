@@ -1,6 +1,7 @@
 import { zipSync } from 'fflate';
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import type { Robot } from '../../src/index.ts';
+import { supportsParts } from './full-robot.ts';
 import { hasMotion, mascotSvg, slug, type Look } from './render.ts';
 
 export type Format = 'svg' | 'png' | 'webp' | 'gif' | 'ico';
@@ -9,6 +10,24 @@ export type OutFile = { name: string; data: Uint8Array };
 
 const GIF_FPS = 15;
 const ICO_SIZES = [16, 32, 48];
+const WATCH_BACKGROUND = '#000000';
+const WATCH_FILL_WIDTH = 0.9;
+const WATCH_CENTER_Y = 0.6;
+const WATCH_FULL_ROBOT_SCALE = 1.22;
+
+export type WatchSize = { width: number; height: number; label: string };
+export const APPLE_WATCH_SIZES: readonly WatchSize[] = [
+    { width: 422, height: 514, label: 'ultra-3-4' },
+    { width: 410, height: 502, label: 'ultra-1-2' },
+    { width: 416, height: 496, label: '46mm' },
+    { width: 396, height: 484, label: '45mm' },
+    { width: 368, height: 448, label: '44mm' },
+    { width: 374, height: 446, label: '42mm-series-10-later' },
+    { width: 352, height: 430, label: '41mm' },
+    { width: 324, height: 394, label: '40mm' },
+    { width: 312, height: 390, label: '42mm-series-1-3' },
+    { width: 272, height: 340, label: '38mm' },
+];
 
 export const canEncodeWebp = () => document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
 
@@ -48,6 +67,54 @@ async function raster(job: Job, size: number, type: 'image/png' | 'image/webp'):
     const blob = await new Promise<Blob | null>((resolve) => context.canvas.toBlob(resolve, type, 0.92));
     if (!blob) throw new Error(`Could not encode ${type}`);
     return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function watchRaster(job: Job, { width, height }: WatchSize): Promise<Uint8Array> {
+    const fullRobot = job.look.parts && supportsParts(job.robot.name);
+    const side = Math.round(width * WATCH_FILL_WIDTH * (fullRobot ? WATCH_FULL_ROBOT_SCALE : 1));
+    const artLook = { ...job.look, backdrop: null };
+    const art = await draw(mascotSvg(job.robot, artLook, { size: side, id: 'watch' }), side);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = job.look.backdrop ?? WATCH_BACKGROUND;
+    context.fillRect(0, 0, width, height);
+    context.drawImage(art.canvas, (width - side) / 2, height * WATCH_CENTER_Y - side / 2, side, side);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Could not encode Apple Watch PNG');
+    return new Uint8Array(await blob.arrayBuffer());
+}
+
+export function appleWatchReadme(job: Job): string {
+    const sizes = APPLE_WATCH_SIZES.map(({ width, height, label }) => `- ${label}: ${width} x ${height}`).join('\n');
+    return `Apple Watch face kit for ${job.robot.name}
+
+Set one of these still images as a Photos watch face:
+
+1. Unzip this download on your iPhone, or send the PNG files to it.
+2. Open the image that matches your watch in Photos.
+3. Tap Share, then choose Create Watch Face.
+4. Choose the Photos face, adjust the image if your iPhone offers cropping, then tap Add.
+
+Included sizes:
+${sizes}
+
+The selected backdrop colour fills the whole rectangular watch canvas. Black is used when the design has no backdrop. The square, rounded and circle shape choices do not apply to these watch images. These PNG files are still images. Apple Watch motion requires a Live Photo, which this kit does not create.
+`;
+}
+
+export async function appleWatchKit(job: Job): Promise<OutFile[]> {
+    const name = slug(job.robot.name);
+    const files: OutFile[] = [];
+    for (const size of APPLE_WATCH_SIZES) {
+        files.push({
+            name: `${name}-apple-watch-${size.width}x${size.height}-${size.label}.png`,
+            data: await watchRaster(job, size),
+        });
+    }
+    files.push({ name: 'README.txt', data: new TextEncoder().encode(appleWatchReadme(job)) });
+    return files;
 }
 
 async function gif(job: Job, size: number): Promise<Uint8Array> {
@@ -164,7 +231,7 @@ export async function buildFiles(
 }
 
 const MIME: Record<string, string> = {
-    svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', zip: 'application/zip',
+    svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', txt: 'text/plain', zip: 'application/zip',
 };
 
 export function save(files: readonly OutFile[], zipName: string): void {

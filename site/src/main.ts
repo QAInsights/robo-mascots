@@ -3,7 +3,7 @@ import './style.css';
 import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
-import { buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job } from './export.ts';
+import { appleWatchKit, buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job, type OutFile } from './export.ts';
 import { defaultParts, partKeys, partOptions, supportsParts, type RobotParts } from './full-robot.ts';
 import { ICONS } from './icons.ts';
 import { initLibrary } from './library.ts';
@@ -540,16 +540,21 @@ $('bots-cta').addEventListener('click', (event) => {
 async function download(
     jobs: Job[],
     zipName: string,
-    options: { kit?: boolean; action: TelemetryAction; mascot?: string },
+    options: { kit?: boolean; watch?: boolean; action: TelemetryAction; mascot?: string },
 ) {
     if (busy) return;
     busy = true;
-    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit'].map((id) => $<HTMLButtonElement>(id));
+    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit', 'watch'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
-        const files = options.kit ? await websiteKit(jobs[0]!) : await buildFiles(jobs, formats(), sizes(), (done, total) => {
-            $('download').textContent = `Preparing ${done} of ${total}`;
-        });
+        let files: OutFile[];
+        if (options.kit) files = await websiteKit(jobs[0]!);
+        else if (options.watch) files = await appleWatchKit(jobs[0]!);
+        else {
+            files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
+                $('download').textContent = `Preparing ${done} of ${total}`;
+            });
+        }
         save(files, zipName);
         void telemetry.track(options.action, options.mascot);
         $('status').textContent = files.length === 1 ? `Downloaded ${files[0]!.name}` : `Downloaded ${files.length} files as ${zipName}.zip`;
@@ -561,6 +566,7 @@ async function download(
         busy = false;
         $<HTMLButtonElement>('favourites').disabled = false;
         $<HTMLButtonElement>('kit').disabled = false;
+        $<HTMLButtonElement>('watch').disabled = false;
         renderDownload();
     }
 }
@@ -572,6 +578,10 @@ $('download').addEventListener('click', () => {
 $('kit').addEventListener('click', () => {
     const mascot = slug(stageRobot().name);
     void download([stageJob()], `${mascot}-icons`, { kit: true, action: 'kit', mascot });
+});
+$('watch').addEventListener('click', () => {
+    const mascot = slug(stageRobot().name);
+    void download([stageJob()], `${mascot}-apple-watch`, { watch: true, action: 'kit', mascot });
 });
 $('download-all').addEventListener('click', () =>
     download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'rob-the-bots', { action: 'gallery' }),
