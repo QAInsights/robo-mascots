@@ -10,7 +10,8 @@
   "dependencies": {
     "@fontsource-variable/onest": "^5.2.8",
     "fflate": "^0.8.2",
-    "gifenc": "^1.0.3"
+    "gifenc": "^1.0.3",
+    "mediabunny": "1.66.8"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

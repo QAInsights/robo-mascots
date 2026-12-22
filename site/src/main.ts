@@ -540,17 +540,22 @@ $('bots-cta').addEventListener('click', (event) => {
 async function download(
     jobs: Job[],
     zipName: string,
-    options: { kit?: boolean; watch?: boolean; action: TelemetryAction; mascot?: string },
+    options: { kit?: boolean; watch?: boolean; watchMotion?: boolean; action: TelemetryAction; mascot?: string },
 ) {
     if (busy) return;
     busy = true;
-    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit', 'watch'].map((id) => $<HTMLButtonElement>(id));
+    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit', 'watch', 'watch-motion'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
         let files: OutFile[];
         if (options.kit) files = await websiteKit(jobs[0]!);
         else if (options.watch) files = await appleWatchKit(jobs[0]!);
-        else {
+        else if (options.watchMotion) {
+            const { appleWatchMotionKit } = await import('./watch-motion.ts');
+            files = await appleWatchMotionKit(jobs[0]!, (done, total) => {
+                $('download').textContent = `Preparing motion ${Math.round((done / total) * 100)}%`;
+            });
+        } else {
             files = await buildFiles(jobs, formats(), sizes(), (done, total) => {
                 $('download').textContent = `Preparing ${done} of ${total}`;
             });
@@ -560,13 +565,16 @@ async function download(
         $('status').textContent = files.length === 1 ? `Downloaded ${files[0]!.name}` : `Downloaded ${files.length} files as ${zipName}.zip`;
     } catch (error) {
         console.error(error);
-        $('notice').textContent = 'The download could not be created. Try fewer or smaller sizes.';
+        $('notice').textContent = error instanceof Error && error.message.includes('H.264')
+            ? error.message
+            : 'The download could not be created. Try fewer or smaller sizes.';
         $('notice').hidden = false;
     } finally {
         busy = false;
         $<HTMLButtonElement>('favourites').disabled = false;
         $<HTMLButtonElement>('kit').disabled = false;
         $<HTMLButtonElement>('watch').disabled = false;
+        $<HTMLButtonElement>('watch-motion').disabled = false;
         renderDownload();
     }
 }
@@ -582,6 +590,10 @@ $('kit').addEventListener('click', () => {
 $('watch').addEventListener('click', () => {
     const mascot = slug(stageRobot().name);
     void download([stageJob()], `${mascot}-apple-watch`, { watch: true, action: 'kit', mascot });
+});
+$('watch-motion').addEventListener('click', () => {
+    const mascot = slug(stageRobot().name);
+    void download([stageJob()], `${mascot}-apple-watch-motion`, { watchMotion: true, action: 'kit', mascot });
 });
 $('download-all').addEventListener('click', () =>
     download(MASCOTS.map((robot) => ({ robot, look: lookFor(robot) })), 'rob-the-bots', { action: 'gallery' }),

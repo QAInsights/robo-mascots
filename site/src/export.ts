@@ -69,19 +69,28 @@ async function raster(job: Job, size: number, type: 'image/png' | 'image/webp'):
     return new Uint8Array(await blob.arrayBuffer());
 }
 
-async function watchRaster(job: Job, { width, height }: WatchSize): Promise<Uint8Array> {
+export async function watchCanvas(
+    job: Job,
+    { width, height }: WatchSize,
+    frame = 0,
+    canvas = document.createElement('canvas'),
+): Promise<CanvasRenderingContext2D> {
     const fullRobot = job.look.parts && supportsParts(job.robot.name);
     const side = Math.round(width * WATCH_FILL_WIDTH * (fullRobot ? WATCH_FULL_ROBOT_SCALE : 1));
     const artLook = { ...job.look, backdrop: null };
-    const art = await draw(mascotSvg(job.robot, artLook, { size: side, id: 'watch' }), side);
-    const canvas = document.createElement('canvas');
+    const art = await draw(mascotSvg(job.robot, artLook, { size: side, id: 'watch', frame }), side);
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext('2d')!;
     context.fillStyle = job.look.backdrop ?? WATCH_BACKGROUND;
     context.fillRect(0, 0, width, height);
     context.drawImage(art.canvas, (width - side) / 2, height * WATCH_CENTER_Y - side / 2, side, side);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+    return context;
+}
+
+async function watchRaster(job: Job, size: WatchSize): Promise<Uint8Array> {
+    const context = await watchCanvas(job, size);
+    const blob = await new Promise<Blob | null>((resolve) => context.canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('Could not encode Apple Watch PNG');
     return new Uint8Array(await blob.arrayBuffer());
 }
