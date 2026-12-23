@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
+import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { appleWatchKit, buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job, type OutFile } from './export.ts';
@@ -11,7 +11,6 @@ import { initShortcuts } from './shortcuts.ts';
 import { DEFAULT_EYE_COLOR, EYE_KINDS, grey, hasMotion, isHex, mascotSvg, mix, slug, type EyeKind, type Look, type Shape } from './render.ts';
 import { createTelemetry, formatBotsCount, formatBotsLabel, type TelemetryAction } from './telemetry.ts';
 
-const ANIMALS = new Set(['Cat', 'Dog', 'Rabbit', 'Hamster', 'Fox', 'Bear', 'Owl', 'Panda', 'Lion', 'Peacock']);
 const BODY_COLORS = ['#F5BF3C', '#FF8A1C', '#EC5230', '#E0478F', '#8C7BF2', '#2F6BE0', '#4FB3F0', '#17AFA6', '#38B865', '#6A7A9C', '#2E3140', '#F1F0EC'];
 const EYE_COLORS = [DEFAULT_EYE_COLOR, '#FFFFFF', '#FFC940', '#5CF08A', '#FF6FA8', '#FF5A47'];
 type Edit = Partial<Pick<Look, 'color' | 'eyes' | 'icon' | 'parts'>>;
@@ -231,8 +230,8 @@ function syncTiles() {
 function renderGallery() {
     if (!form.querySelector('.tile')) {
         const groups: [string, readonly Robot[]][] = [
-            ['robots', ROBOTS.filter((robot) => !ANIMALS.has(robot.name))],
-            ['animals', ROBOTS.filter((robot) => ANIMALS.has(robot.name))],
+            ['robots', ROBOTS.filter((robot) => !ANIMALS.includes(robot))],
+            ['animals', ANIMALS],
             ['special-bots', SPECIALS],
             ['people', PEOPLE], ['jelly-bots', JELLY_BOTS], ['plush', PLUSH],
         ];
@@ -240,7 +239,7 @@ function renderGallery() {
             $(id).innerHTML = robots.map((robot) =>
                 `<button type="button" class="tile" data-name="${robot.name}" aria-pressed="${robot === selected}"><span>${robot.name}</span></button>`).join('');
         }
-        // Fill artwork progressively so the first paint is not blocked by 58 SVG builds.
+        // Fill artwork progressively so the first paint is not blocked by SVG builds.
         const queue = [...MASCOTS];
         const step = () => {
             for (const robot of queue.splice(0, 12)) {
@@ -254,7 +253,7 @@ function renderGallery() {
     syncTiles();
 }
 
-// Gallery re-renders are throttled: a dragged slider repaints the stage every frame, the 58 tiles follow shortly after.
+// Gallery re-renders are throttled: a dragged slider repaints the stage every frame, the tiles follow shortly after.
 let galleryTimer = 0;
 let galleryAgain = false;
 function queueGallery() {

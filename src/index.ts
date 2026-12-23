@@ -92,7 +92,7 @@ const BASE_ROBOTS: Robot[] = [
     { name: 'Comet', color: '#C2223F', body: circ(118, 98, 54) + '<path d="M80,72 C52,92 36,128 22,168 C54,144 78,132 94,132 Z"/>', inset: circ(118, 98, 54), c: [118, 98], visor: [82, 72, 72, 52, 22], eyes: 'line', pill: [104, 54, 28, 6] },
 ];
 
-const ANIMALS: Robot[] = [
+const NAMED_ANIMALS: Robot[] = [
     {
         name: 'Cat', color: '#2E3140', body: rr(42, 70, 116, 96, 44) + poly('46,96 52,32 94,66') + poly('154,96 148,32 106,66'), inset: rr(42, 70, 116, 96, 44), c: [100, 118],
         deco: `<polygon points="60,80 60,50 82,68" fill="#F28FB0" stroke="#F28FB0" stroke-width="4" stroke-linejoin="round" opacity="0.9"/><polygon points="140,80 140,50 118,68" fill="#F28FB0" stroke="#F28FB0" stroke-width="4" stroke-linejoin="round" opacity="0.9"/><path d="M94,142 L106,142 L100,149 Z" fill="#F28FB0" stroke="#F28FB0" stroke-width="3" stroke-linejoin="round"/>` + whisk(70, 146, 32, 140) + whisk(70, 153, 34, 158) + whisk(130, 146, 168, 140) + whisk(130, 153, 166, 158),
@@ -145,6 +145,28 @@ const ANIMALS: Robot[] = [
     },
 ];
 
+// Add new animals outside the fixed name picker to preserve existing avatars.
+const EXTRA_ANIMALS: Robot[] = [
+    {
+        name: 'Tiger', color: '#F78B32', alt: INK,
+        back: circ(49, 55, 22) + circ(151, 55, 22),
+        backDeco: `<g fill="#FFF1D9">${circ(49, 55, 15)}${circ(151, 55, 15)}</g>`,
+        body: rr(33, 43, 134, 128, 57), c: [100, 107],
+        deco: `<g fill="${INK}">
+            <path d="M92,39 Q100,91 108,39 Z M69,43 Q74,40 82,40 L87,61 Q75,54 69,43 Z M131,43 Q126,40 118,40 L113,61 Q125,54 131,43 Z"/>
+            <path d="M32,83 Q42,86 50,95 Q39,95 31,92 Z M30,109 Q41,107 50,110 Q41,117 30,120 Z"/>
+            <path d="M168,83 Q158,86 150,95 Q161,95 169,92 Z M170,109 Q159,107 150,110 Q159,117 170,120 Z"/>
+        </g>
+        <path d="M41,127 Q63,137 82,126 Q100,120 118,126 Q137,137 159,127 Q144,157 116,158 Q100,164 84,158 Q56,157 41,127 Z" fill="#FFF1D9"/>
+        <path d="M91,133 Q100,130 109,133 Q100,150 91,133 Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100,140 V146 M88,147 Q94,153 100,146 Q106,153 112,147" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="${INK}" opacity="0.55">${circ(69, 140, 1.8)}${circ(77, 144, 1.8)}${circ(131, 140, 1.8)}${circ(123, 144, 1.8)}</g>`,
+        visor: [58, 82, 84, 42, 19], eyes: 'round',
+    },
+];
+
+export const ANIMALS: readonly Robot[] = [...NAMED_ANIMALS, ...EXTRA_ANIMALS];
+
 export const ORIGINALS: readonly Robot[] = [
     { name: 'Arch', color: '#5ED3B0', classic: true, body: '<path d="M52,100 A58,58 0 0 1 168,100 L168,128 L140,128 L140,160 L24,160 L24,132 L52,132 Z"/>', c: [104, 110], visor: [80, 76, 62, 58, 18], eyes: 'single', pill: [93, 60, 36, 7], screws: [[36, 148], [158, 116]] },
     { name: 'Block', color: '#4B4FD6', classic: true, body: poly('38,48 62,48 62,34 138,34 138,48 162,48 166,52 166,138 140,168 60,168 34,138 34,52'), c: [100, 104], visor: [46, 82, 108, 62, 22], eyes: 'pair', pill: [72, 60, 56, 9], screws: [[48, 58], [152, 58]] },
@@ -191,7 +213,7 @@ export const SPECIALS: readonly Robot[] = [
     },
 ];
 
-export const ROBOTS: readonly Robot[] = [...BASE_ROBOTS, ...ANIMALS, ...ORIGINALS];
+export const ROBOTS: readonly Robot[] = [...BASE_ROBOTS, ...NAMED_ANIMALS, ...ORIGINALS];
 
 const PEOPLE_INK = '#2A2B33';
 const PEOPLE_BROWN = '#5B3B2A';
@@ -270,7 +292,7 @@ export const PEOPLE: readonly Robot[] = [
     }),
 ];
 
-export const MASCOTS: readonly Robot[] = [...ROBOTS, ...SPECIALS, ...PEOPLE, ...JELLY_BOTS, ...PLUSH];
+export const MASCOTS: readonly Robot[] = [...ROBOTS, ...SPECIALS, ...PEOPLE, ...JELLY_BOTS, ...PLUSH, ...EXTRA_ANIMALS];
 
 function hashName(name: string): number {
     let hash = 0x811c9dc5;

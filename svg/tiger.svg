@@ -1,0 +1,43 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="tiger" data-robo-motion="off" role="img">
+        <title>Tiger robot</title>
+        <defs>
+            <linearGradient id="robo-tiger-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#f9a55f"/><stop offset="0.55" stop-color="#F78B32"/><stop offset="1" stop-color="#c66f28"/></linearGradient>
+            <linearGradient id="robo-tiger-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-tiger-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-tiger-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-tiger-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-tiger-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-tiger-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-tiger-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#45464b"/><stop offset="1" stop-color="#17181e"/></linearGradient>
+            <clipPath id="robo-tiger-clip"><rect x="33" y="43" width="134" height="128" rx="57"/></clipPath>
+            <clipPath id="robo-tiger-eyeclip"><circle cx="82.66" cy="103" r="11.34"/><circle cx="117.34" cy="103" r="11.34"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-tiger-shadow)"><circle cx="49" cy="55" r="22"/><circle cx="151" cy="55" r="22"/><rect x="33" y="43" width="134" height="128" rx="57"/></g>
+            <g fill="url(#robo-tiger-alt)" stroke="url(#robo-tiger-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="49" cy="55" r="22"/><circle cx="151" cy="55" r="22"/></g><g fill="#FFF1D9"><circle cx="49" cy="55" r="15"/><circle cx="151" cy="55" r="15"/></g>
+            <g fill="url(#robo-tiger-body)" stroke="url(#robo-tiger-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="33" y="43" width="134" height="128" rx="57"/></g>
+            <g fill="none" stroke="#a85f22" stroke-width="2.4" opacity="0.55" transform="translate(100 107) scale(0.88) translate(-100 -107)"><rect x="33" y="43" width="134" height="128" rx="57"/></g>
+            <g fill="none" stroke="#fbbf8e" stroke-width="1.6" opacity="0.6" transform="translate(100 108.6) scale(0.88) translate(-100 -107)"><rect x="33" y="43" width="134" height="128" rx="57"/></g>
+            <g clip-path="url(#robo-tiger-clip)"><ellipse cx="70" cy="37" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <g fill="#1C1D24">
+            <path d="M92,39 Q100,91 108,39 Z M69,43 Q74,40 82,40 L87,61 Q75,54 69,43 Z M131,43 Q126,40 118,40 L113,61 Q125,54 131,43 Z"/>
+            <path d="M32,83 Q42,86 50,95 Q39,95 31,92 Z M30,109 Q41,107 50,110 Q41,117 30,120 Z"/>
+            <path d="M168,83 Q158,86 150,95 Q161,95 169,92 Z M170,109 Q159,107 150,110 Q159,117 170,120 Z"/>
+        </g>
+        <path d="M41,127 Q63,137 82,126 Q100,120 118,126 Q137,137 159,127 Q144,157 116,158 Q100,164 84,158 Q56,157 41,127 Z" fill="#FFF1D9"/>
+        <path d="M91,133 Q100,130 109,133 Q100,150 91,133 Z" fill="#1C1D24" stroke="#1C1D24" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100,140 V146 M88,147 Q94,153 100,146 Q106,153 112,147" fill="none" stroke="#1C1D24" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="#1C1D24" opacity="0.55"><circle cx="69" cy="140" r="1.8"/><circle cx="77" cy="144" r="1.8"/><circle cx="131" cy="140" r="1.8"/><circle cx="123" cy="144" r="1.8"/></g>
+            <g class="rb-light"></g>
+            <rect x="52" y="76" width="96" height="54" rx="25" fill="#ad6123"/>
+            <rect x="52" y="76" width="96" height="54" rx="25" fill="none" stroke="#fab47a" stroke-width="1.4" opacity="0.7"/>
+            <rect x="58" y="82" width="84" height="42" rx="19" fill="url(#robo-tiger-visor)"/>
+            <rect x="69.4" y="86" width="37.800000000000004" height="4.2" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-tiger-glow)" opacity="0.9"><g fill="#32BFFF"><circle cx="82.66" cy="103" r="11.34"/><circle cx="117.34" cy="103" r="11.34"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-tiger-eye)"><circle cx="82.66" cy="103" r="11.34"/><circle cx="117.34" cy="103" r="11.34"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-tiger-eyeclip)"><rect x="58" y="82" width="84" height="42" fill="url(#robo-tiger-dots)"/></g>
+            </g>
+    </svg>
