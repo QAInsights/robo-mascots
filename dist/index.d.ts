@@ -23,6 +23,7 @@ export type Robot = {
     /** Use a stitched face instead of a visor, with this thread colour. */
     plushInk?: string;
 };
+export declare const ANIMALS: readonly Robot[];
 export declare const ORIGINALS: readonly Robot[];
 export declare const SPECIALS: readonly Robot[];
 export declare const ROBOTS: readonly Robot[];

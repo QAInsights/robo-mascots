@@ -2,11 +2,13 @@
 
 [Pick a bot. Make it yours. Get away with it for free.](https://robots.dosa.dev/)
 
-58 mascots as SVG: 22 robots, 10 robot animals, 3 special bots, 11 robot people and 12 squishy toys. Names always pick the same robot or animal; special bots, people and toys are available in the gallery and Random.
+Choose from 59 SVG mascots, including 22 robots, 11 robot animals, 3 special bots, 11 robot people and 12 squishy toys. Names always pick the same robot or animal. Tiger, special bots, people and toys are available in the gallery and Random.
 
 ![The 17 robots](docs/sheet.png)
 
-![The 10 animals](docs/animals.png)
+![The original 10 animals](docs/animals.png)
+
+![Tiger](svg/tiger.svg)
 
 ![The 5 originals](docs/originals.png)
 
@@ -21,10 +23,11 @@ pnpm add github:QAInsights/robo-mascots
 ## Usage
 
 ```ts
-import { JELLY_BOTS, PEOPLE, PLUSH, SPECIALS, robotFor, robotSvg } from 'robo-mascots';
+import { ANIMALS, JELLY_BOTS, PEOPLE, PLUSH, SPECIALS, robotFor, robotSvg } from 'robo-mascots';
 
 const robot = robotFor('OpenAI');
 const svg = robotSvg('OpenAI', { size: 48 });
+const tiger = robotSvg(ANIMALS.find((animal) => animal.name === 'Tiger')!);
 const grandma = robotSvg(PEOPLE.find((p) => p.name === 'Grandma')!);
 const mochi = robotSvg(JELLY_BOTS.find((t) => t.name === 'Mochi')!);
 const plush = robotSvg(PLUSH.find((t) => t.name === 'Plush Mochi')!);
@@ -44,7 +47,7 @@ const svg = robotSvg('OpenAI', { motion: 'hover' });
 
 The SVG files are also available directly in `svg/`, with one file per mascot and a full sheet at `svg/sheet.svg`.
 
-## The 58 mascots
+## The 59 mascots
 
 | Name | Colour | Face |
 | --- | --- | --- |
@@ -75,6 +78,7 @@ The SVG files are also available directly in `svg/`, with one file per mascot an
 | Panda | `#F1F0EC` | Pair |
 | Lion | `#E6A93E` | Happy |
 | Peacock | `#0F6E8C` | Wink |
+| Tiger | `#F78B32` | Round |
 | Arch | `#5ED3B0` | Single |
 | Block | `#4B4FD6` | Pair |
 | Reel | `#8A9A3B` | Pair |
