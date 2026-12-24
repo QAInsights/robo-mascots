@@ -123,6 +123,33 @@ const EXTRA_ANIMALS = [
         <g fill="${INK}" opacity="0.55">${circ(69, 140, 1.8)}${circ(77, 144, 1.8)}${circ(131, 140, 1.8)}${circ(123, 144, 1.8)}</g>`,
         visor: [58, 82, 84, 42, 19], eyes: 'round',
     },
+    {
+        name: 'Parrot', color: '#20B795', alt: '#145389',
+        back: '<path d="M92,133 Q71,170 19,176 Q28,156 71,124 Z"/>',
+        backDeco: `<path d="M39,149 Q62,122 92,133 Q76,161 19,176 Z" fill="#2A92D1"/>
+        <path d="M51,145 L87,136 Q79,159 32,163 Z" fill="#0F70AC"/>
+        <path d="M138,57 Q179,53 186,91 Q192,116 166,133 Q172,101 138,101 Z" fill="#F43D37"/>
+        <path d="M138,57 Q178,53 186,91 Q165,82 140,100 Z" fill="#FF8541"/>
+        <path d="M157,64 Q170,68 175,78" stroke="#FFDC91" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <path d="M138,94 Q153,106 163,106 Q157,125 131,116" fill="#342536"/>`,
+        body: '<path d="M47,102 Q48,64 76,46 Q68,38 49,38 Q60,26 86,32 Q79,23 66,20 Q95,13 111,35 Q149,37 149,80 V105 C149,141 126,163 93,163 Q42,163 47,102 Z"/>',
+        inset: rr(48, 38, 101, 125, 50), c: [100, 102],
+        deco: `<path d="M92,80 C92,49 136,41 149,63 L150,99 Q142,124 111,122 Q86,116 92,80" fill="#FFF6DD"/>
+        <path d="M103,106 l18,4 M107,113 l10,2" fill="none" stroke="#EE7956" stroke-width="2.6" stroke-linecap="round"/>
+        <g transform="translate(-5 4)">
+            <path d="M70,88 C42,94 46,116 24,150 Q96,152 100,112 Q100,87 70,88 Z" fill="#104C81"/>
+            <path d="M69,90 C47,97 45,122 24,143 Q78,145 94,111 Q96,88 69,90" fill="#108BBA"/>
+            <path d="M68,84 C46,86 43,113 33,127 Q83,132 97,105 Q97,80 68,84" fill="#9BDA47"/>
+            <path d="M66,83 Q48,88 43,110 Q70,120 94,100 Q94,79 66,83" fill="#E3ED57"/>
+            <circle cx="73" cy="99" r="17" fill="#0D606B"/>
+            <circle cx="73" cy="99" r="13" fill="#163443"/>
+            <circle cx="73" cy="99" r="8" fill="#49D2BF"/>
+            <circle cx="73" cy="99" r="4" fill="#E2FFED"/>
+        </g>
+        <path d="M55,67 Q62,52 78,49" stroke="#C2F8AC" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/>
+        <g stroke="#FFAD2D" stroke-width="8" stroke-linecap="round"><path d="M85,161 v7 M94,162 v8 M116,158 v7 M125,155 v7"/></g>`,
+        visor: [95, 57, 49, 43, 21], eyes: 'single',
+    },
 ];
 export const ANIMALS = [...NAMED_ANIMALS, ...EXTRA_ANIMALS];
 export const ORIGINALS = [

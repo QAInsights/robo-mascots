@@ -8,10 +8,10 @@ describe('Rob the Bots', () => {
             'Man', 'Woman', 'Girl', 'Boy', 'Baby', 'Grandpa', 'Grandma', 'Uncle', 'Aunt', 'Sister', 'Brother',
         ]);
         expect(PEOPLE).toHaveLength(11);
-        expect(MASCOTS).toHaveLength(59);
-        expect(ANIMALS).toHaveLength(11);
+        expect(MASCOTS).toHaveLength(60);
+        expect(ANIMALS).toHaveLength(12);
         expect(ANIMALS.every((animal) => MASCOTS.includes(animal))).toBe(true);
-        expect(ANIMALS.filter((animal) => !ROBOTS.includes(animal)).map((animal) => animal.name)).toEqual(['Tiger']);
+        expect(ANIMALS.filter((animal) => !ROBOTS.includes(animal)).map((animal) => animal.name)).toEqual(['Tiger', 'Parrot']);
         expect(new Set(MASCOTS.map((robot) => robot.name)).size).toBe(MASCOTS.length);
         expect(ORIGINALS).toHaveLength(5);
         expect(SPECIALS.map((robot) => robot.name)).toEqual(['Prism', 'Nova', 'Echo']);

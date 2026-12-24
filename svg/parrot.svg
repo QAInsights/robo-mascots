@@ -1,0 +1,53 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" data-robo="parrot" data-robo-motion="off" role="img">
+        <title>Parrot robot</title>
+        <defs>
+            <linearGradient id="robo-parrot-body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#51c7ac"/><stop offset="0.55" stop-color="#20B795"/><stop offset="1" stop-color="#1a9277"/></linearGradient>
+            <linearGradient id="robo-parrot-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262A33"/><stop offset="0.5" stop-color="#0B0D12"/><stop offset="1" stop-color="#030405"/></linearGradient>
+            <radialGradient id="robo-parrot-eye" cx="0.45" cy="0.42" r="0.7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E4FAFF"/><stop offset="0.8" stop-color="#8EE0FF"/><stop offset="1" stop-color="#3CB8F5"/></radialGradient>
+            <pattern id="robo-parrot-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.75" fill="#0A3A5C" opacity="0.28"/></pattern>
+            <filter id="robo-parrot-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="robo-parrot-soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="robo-parrot-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <linearGradient id="robo-parrot-alt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#3e729e"/><stop offset="1" stop-color="#104470"/></linearGradient>
+            <clipPath id="robo-parrot-clip"><path d="M47,102 Q48,64 76,46 Q68,38 49,38 Q60,26 86,32 Q79,23 66,20 Q95,13 111,35 Q149,37 149,80 V105 C149,141 126,163 93,163 Q42,163 47,102 Z"/></clipPath>
+            <clipPath id="robo-parrot-eyeclip"><rect x="106.6" y="65.6" width="25.8" height="25.8" rx="8.3"/></clipPath>
+        </defs>
+        <g class="rb-body">
+            <g transform="translate(0 6)" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round" opacity="0.35" filter="url(#robo-parrot-shadow)"><path d="M92,133 Q71,170 19,176 Q28,156 71,124 Z"/><path d="M47,102 Q48,64 76,46 Q68,38 49,38 Q60,26 86,32 Q79,23 66,20 Q95,13 111,35 Q149,37 149,80 V105 C149,141 126,163 93,163 Q42,163 47,102 Z"/></g>
+            <g fill="url(#robo-parrot-alt)" stroke="url(#robo-parrot-alt)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M92,133 Q71,170 19,176 Q28,156 71,124 Z"/></g><path d="M39,149 Q62,122 92,133 Q76,161 19,176 Z" fill="#2A92D1"/>
+        <path d="M51,145 L87,136 Q79,159 32,163 Z" fill="#0F70AC"/>
+        <path d="M138,57 Q179,53 186,91 Q192,116 166,133 Q172,101 138,101 Z" fill="#F43D37"/>
+        <path d="M138,57 Q178,53 186,91 Q165,82 140,100 Z" fill="#FF8541"/>
+        <path d="M157,64 Q170,68 175,78" stroke="#FFDC91" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <path d="M138,94 Q153,106 163,106 Q157,125 131,116" fill="#342536"/>
+            <g fill="url(#robo-parrot-body)" stroke="url(#robo-parrot-body)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M47,102 Q48,64 76,46 Q68,38 49,38 Q60,26 86,32 Q79,23 66,20 Q95,13 111,35 Q149,37 149,80 V105 C149,141 126,163 93,163 Q42,163 47,102 Z"/></g>
+            <g fill="none" stroke="#167c65" stroke-width="2.4" opacity="0.55" transform="translate(100 102) scale(0.88) translate(-100 -102)"><rect x="48" y="38" width="101" height="125" rx="50"/></g>
+            <g fill="none" stroke="#84d7c5" stroke-width="1.6" opacity="0.6" transform="translate(100 103.6) scale(0.88) translate(-100 -102)"><rect x="48" y="38" width="101" height="125" rx="50"/></g>
+            <g clip-path="url(#robo-parrot-clip)"><ellipse cx="70" cy="32" rx="90" ry="40" fill="#FFFFFF" opacity="0.14"/></g>
+            <path d="M92,80 C92,49 136,41 149,63 L150,99 Q142,124 111,122 Q86,116 92,80" fill="#FFF6DD"/>
+        <path d="M103,106 l18,4 M107,113 l10,2" fill="none" stroke="#EE7956" stroke-width="2.6" stroke-linecap="round"/>
+        <g transform="translate(-5 4)">
+            <path d="M70,88 C42,94 46,116 24,150 Q96,152 100,112 Q100,87 70,88 Z" fill="#104C81"/>
+            <path d="M69,90 C47,97 45,122 24,143 Q78,145 94,111 Q96,88 69,90" fill="#108BBA"/>
+            <path d="M68,84 C46,86 43,113 33,127 Q83,132 97,105 Q97,80 68,84" fill="#9BDA47"/>
+            <path d="M66,83 Q48,88 43,110 Q70,120 94,100 Q94,79 66,83" fill="#E3ED57"/>
+            <circle cx="73" cy="99" r="17" fill="#0D606B"/>
+            <circle cx="73" cy="99" r="13" fill="#163443"/>
+            <circle cx="73" cy="99" r="8" fill="#49D2BF"/>
+            <circle cx="73" cy="99" r="4" fill="#E2FFED"/>
+        </g>
+        <path d="M55,67 Q62,52 78,49" stroke="#C2F8AC" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/>
+        <g stroke="#FFAD2D" stroke-width="8" stroke-linecap="round"><path d="M85,161 v7 M94,162 v8 M116,158 v7 M125,155 v7"/></g>
+            <g class="rb-light"></g>
+            <rect x="89" y="51" width="61" height="55" rx="27" fill="#168068"/>
+            <rect x="89" y="51" width="61" height="55" rx="27" fill="none" stroke="#6ed0ba" stroke-width="1.4" opacity="0.7"/>
+            <rect x="95" y="57" width="49" height="43" rx="21" fill="url(#robo-parrot-visor)"/>
+            <rect x="107.6" y="61" width="22.05" height="4.3" rx="3" fill="#FFFFFF" opacity="0.1"/>
+        </g>
+
+            <g class="rb-eyes">
+                <g filter="url(#robo-parrot-glow)" opacity="0.9"><g fill="#32BFFF"><rect x="106.6" y="65.6" width="25.8" height="25.8" rx="8.3"/></g><g stroke="#32BFFF"></g></g>
+                <g fill="url(#robo-parrot-eye)"><rect x="106.6" y="65.6" width="25.8" height="25.8" rx="8.3"/></g><g stroke="#D4F7FF"></g>
+                <g clip-path="url(#robo-parrot-eyeclip)"><rect x="95" y="57" width="49" height="43" fill="url(#robo-parrot-dots)"/></g>
+            </g>
+    </svg>
