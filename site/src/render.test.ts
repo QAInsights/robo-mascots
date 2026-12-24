@@ -150,7 +150,7 @@ test('grey keeps lightness order', () => {
 });
 
 test('a grey body greys the parts that have their own colour', () => {
-    for (const name of ['Dog', 'Lion', 'Peacock', 'Tiger']) {
+    for (const name of ['Dog', 'Lion', 'Peacock', 'Tiger', 'Parrot']) {
         const r = robot(name);
         const svg = mascotSvg(r, { ...base(name), color: grey(r.color) }, { size: 100, id: 'g' });
         expect(svg.toLowerCase()).not.toContain(r.alt!.toLowerCase());

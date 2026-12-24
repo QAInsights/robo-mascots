@@ -2,13 +2,13 @@
 
 [Pick a bot. Make it yours. Get away with it for free.](https://robots.dosa.dev/)
 
-Choose from 59 SVG mascots, including 22 robots, 11 robot animals, 3 special bots, 11 robot people and 12 squishy toys. Names always pick the same robot or animal. Tiger, special bots, people and toys are available in the gallery and Random.
+Choose from 60 SVG mascots, including 22 robots, 12 robot animals, 3 special bots, 11 robot people and 12 squishy toys. Names always pick the same robot or animal. Tiger, Parrot, special bots, people and toys are available in the gallery and Random.
 
 ![The 17 robots](docs/sheet.png)
 
 ![The original 10 animals](docs/animals.png)
 
-![Tiger](svg/tiger.svg)
+![Tiger](svg/tiger.svg) ![Parrot](svg/parrot.svg)
 
 ![The 5 originals](docs/originals.png)
 
@@ -47,7 +47,7 @@ const svg = robotSvg('OpenAI', { motion: 'hover' });
 
 The SVG files are also available directly in `svg/`, with one file per mascot and a full sheet at `svg/sheet.svg`.
 
-## The 59 mascots
+## The 60 mascots
 
 | Name | Colour | Face |
 | --- | --- | --- |
@@ -79,6 +79,7 @@ The SVG files are also available directly in `svg/`, with one file per mascot an
 | Lion | `#E6A93E` | Happy |
 | Peacock | `#0F6E8C` | Wink |
 | Tiger | `#F78B32` | Round |
+| Parrot | `#20B795` | Single |
 | Arch | `#5ED3B0` | Single |
 | Block | `#4B4FD6` | Pair |
 | Reel | `#8A9A3B` | Pair |
