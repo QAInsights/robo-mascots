@@ -274,65 +274,102 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     #pause-robots { display: none; }
 }
 #robot-pile {
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-    place-items: end center; height: max(184px, 13vw);
+    --unit: 1vw;
+    position: relative; isolation: isolate; height: calc(22vw + 24px);
+    background: url('./grass.svg') bottom / 22vw 5vw repeat-x,
+        url('./mountains.webp') center bottom / 100% 22vw no-repeat;
 }
 #robot-pile button {
-    display: grid; place-items: center; width: 100%; aspect-ratio: 1;
-    position: relative; border-radius: 35%; translate: 0 calc(-1 * var(--depth));
+    --width: calc(var(--size) * var(--unit));
+    position: absolute; left: var(--left); margin-left: calc(var(--width) / -2);
+    bottom: calc(var(--lift) * var(--unit)); width: var(--width); aspect-ratio: 1;
+    display: grid; place-items: end center; border-radius: 45%; touch-action: manipulation;
 }
 #robot-pile button::before {
-    content: ''; position: absolute; bottom: 4%; width: 75%; height: 10%;
-    background: radial-gradient(ellipse, #000b, transparent 70%);
+    content: ''; position: absolute; bottom: 0; width: 78%; height: 13%;
+    background: radial-gradient(ellipse, #040506c9 0%, transparent 70%);
 }
-#robot-pile span { position: absolute; bottom: 0; pointer-events: none; }
-#robot-pile .lounge span { width: 102%; bottom: -7%; }
+#robot-pile span {
+    position: absolute; width: 138%; bottom: -8%; pointer-events: none; transform-origin: 50% 93%;
+    /* Paint every toy above the transparent hit areas of neighbouring buttons. */
+    z-index: calc(16 - var(--lift));
+}
+#robot-pile .head span { width: 110%; bottom: -11%; transform-origin: center; }
 /* Let protruding parts receive taps without blocking neighbours at transparent corners. */
-#robot-pile svg { display: block; width: 100%; height: auto; }
+#robot-pile svg { display: block; width: 100%; height: auto; transform-origin: 50% 93%; }
 #robot-pile svg > g { pointer-events: visiblePainted; }
-#robot-pile button:focus-visible { z-index: 3; outline-offset: -5px; }
+#robot-pile button:focus-visible { outline-offset: -2px; }
+#robot-pile button:focus-visible span { z-index: 17; }
 #robot-pile button:hover svg { filter: brightness(1.15); }
-#robot-pile button:active svg { filter: brightness(1.35); }
+#robot-pile button:is(:active, .held) svg { filter: brightness(1.35); }
+
+/* Reflow the same toys into two rows of eleven, then seven, eight and seven. */
+@media (width < 1000px) {
+    #robot-pile {
+        --unit: 1.24vw;
+        height: 32vw; padding-inline: 2vw;
+        display: grid; grid-template-columns: repeat(11, minmax(0, 1fr));
+        grid-auto-rows: 9.3vw; align-content: end; place-items: end center;
+        background-size: 48vw 15vw, 100% 100%;
+    }
+    #robot-pile button {
+        position: relative; left: auto; margin-left: 0;
+        bottom: 1.6vw;
+    }
+}
+@media (width <= 560px) {
+    .footer-links { display: grid; grid-template-columns: auto 1fr; }
+    #pause-robots { grid-area: 1 / 2; }
+    #robot-pile {
+        --unit: 1.77vw;
+        height: 55vw; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-rows: 13.5vw;
+        background-size: 94vw 29vw, 100% 75%;
+        background-position: center bottom, center top;
+    }
+    #robot-pile button { grid-column: span 2; bottom: 2.7vw; }
+    #robot-pile button:is(:nth-child(8), :nth-child(15)) { --unit: 1.53vw; }
+    #robot-pile button:is(:first-child, :nth-child(16)) { grid-column: 2 / span 2; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-    #robot-pile .wave .rb-wave { animation: hello 4s ease-in-out var(--delay) infinite; }
-    #robot-pile .hop span { animation: hop 3.4s ease-in-out var(--delay) infinite; transform-origin: 50% 92%; }
-    #robot-pile .hop::before { animation: hop-shadow 3.4s ease-in-out var(--delay) infinite; }
-    #robot-pile .walk::before { animation: stroll 4s ease-in-out var(--delay) infinite; }
-    #robot-pile .walk span {
-        animation: stroll 4s ease-in-out var(--delay) infinite, stride 0.6s ease-in-out var(--delay) infinite;
+    #robot-pile svg { animation: bob var(--pace) ease-in-out var(--delay) infinite; }
+    #robot-pile .head { --rise: -9%; }
+    #robot-pile .rb-eyes {
+        transform-box: fill-box; transform-origin: center;
+        animation: blink var(--interval) linear var(--delay) infinite;
     }
-    #robot-pile .walk .rb-boot-l { animation: step 0.6s ease-in-out var(--delay) infinite; }
-    #robot-pile .walk .rb-boot-r { animation: step 0.6s ease-in-out calc(var(--delay) - 0.3s) infinite; }
-    #robot-pile.paused button::before, #robot-pile.paused button * { animation-play-state: paused !important; }
+    #robot-pile .wave .rb-wave { animation: hello 6s ease-in-out var(--delay) infinite; }
+    #robot-pile .hop span { animation: hop 5.8s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk span, #robot-pile .walk::before { animation: stroll 7s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk .rb-boot-l { animation: step 7s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk .rb-boot-r { animation: step 7s ease-in-out calc(var(--delay) - 0.24s) infinite; }
+    /* Keep protruding hands and antennae under the pointer until release. */
+    #robot-pile button:is(:active, .held) *, #robot-pile.paused button::before, #robot-pile.paused button * {
+        animation-play-state: paused !important;
+    }
+}
+@keyframes bob { 50% { translate: 0 var(--rise, -5%); } }
+@keyframes blink {
+    42%, 51% { scale: 1; }
+    45%, 48% { scale: 1 0.06; }
 }
 @keyframes hello {
-    0%, 42%, 100% { rotate: 0deg; }
-    8%, 24% { rotate: -34deg; }
-    16%, 32% { rotate: 30deg; }
+    60%, 85% { rotate: 0deg; }
+    65%, 75% { rotate: -25deg; }
+    70%, 80% { rotate: 23deg; }
 }
 @keyframes hop {
-    0%, 38%, 100% { translate: 0 0; scale: 1; }
-    6%, 27% { translate: 0 0; scale: 1.08 0.84; }
-    16% { translate: 0 -23%; scale: 0.94 1.06; }
-    32% { translate: 0 -5%; scale: 1; }
+    80%, 97% { translate: 0 0; scale: 1; }
+    84%, 94% { translate: 0 0; scale: 1.05 0.92; }
+    89% { translate: 0 -13%; scale: 1; }
 }
 @keyframes stroll {
-    0%, 100% { translate: -14% 0; }
-    50% { translate: 14% 0; }
-}
-@keyframes hop-shadow {
-    0%, 6%, 27%, 100% { scale: 1; opacity: 1; }
-    16% { scale: 0.6; opacity: 0.35; }
-}
-@keyframes stride {
-    0%, 100% { transform: rotate(-5deg); }
-    25%, 75% { transform: translateY(-3%); }
-    50% { transform: rotate(5deg); }
+    0%, 18%, 80%, 100% { translate: -5% 0; }
+    36%, 62% { translate: 5% 0; }
 }
 @keyframes step {
-    0%, 50%, 100% { translate: 0 0; }
-    25% { translate: 0 -22px; }
+    18%, 25%, 32%, 62%, 69%, 76% { translate: 0 0; }
+    21.5%, 28.5%, 65.5%, 72.5% { translate: 0 -19px; }
 }
 
 @media (width >= 980px) {

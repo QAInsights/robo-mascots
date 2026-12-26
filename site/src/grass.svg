@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="bank" x2="0" y2="1">
+            <stop stop-color="#315e43"/>
+            <stop offset=".28" stop-color="#234436"/>
+            <stop offset="1" stop-color="#132821"/>
+        </linearGradient>
+    </defs>
+    <path fill="url(#bank)" d="M0 31Q54 24 100 30T209 29Q265 22 320 31V100H0Z"/>
+</svg>
