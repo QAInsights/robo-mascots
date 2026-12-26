@@ -262,20 +262,25 @@ legend + * { clear: both; }
 .faq details[open] summary::after { transform: rotate(225deg); }
 .faq p { color: var(--muted); max-width: 68ch; padding-bottom: 16px; overflow-wrap: anywhere; }
 
+footer.site { overflow: clip; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 24px; color: var(--muted); font-size: 13.5px; }
+.footer-links a { z-index: 4; }
 .footer-links a:hover { color: var(--text); }
 #robot-pile {
-    --size: max(96px, 10vw);
-    display: flex; align-items: end; justify-content: center;
-    height: calc(var(--size) * 1.5); overflow: clip; pointer-events: none;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    place-items: end center; height: max(184px, 14vw);
 }
 /* Tuck alternate robots behind the front layer, leaving their faces peeking out. */
-#robot-pile img {
-    flex: none; width: var(--size); height: var(--size);
-    margin-inline: calc(var(--size) * -0.34);
-    margin-bottom: calc(var(--size) * 0.28);
+#robot-pile button {
+    display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    width: 170%; aspect-ratio: 1; min-height: 0; border-radius: 50%;
+    translate: 0 calc(var(--offset) - 35%);
 }
-#robot-pile img:nth-child(even) { z-index: 1; margin-bottom: calc(var(--size) * -0.16); }
+#robot-pile button:nth-child(even) { z-index: 1; translate: 0 var(--offset); }
+#robot-pile img { width: 125%; height: auto; pointer-events: none; }
+#robot-pile button:focus-visible { z-index: 3; outline-offset: -5px; }
+#robot-pile button:hover img { filter: brightness(1.15); }
+#robot-pile button:active img { filter: brightness(1.35); }
 
 @media (width >= 980px) {
     .gallery {

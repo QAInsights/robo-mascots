@@ -381,20 +381,48 @@ function renderDownload() {
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
+const robotTricks: PropertyIndexedKeyframes[] = [
+    { translate: ['0 0', '0 -62%', '0 0', '0 -18%', '0 0'], scale: ['1', '1.1', '1.15 0.8', '1', '1'] },
+    { translate: ['0 0', '0 -52%', '0 0'], rotate: ['0deg', '360deg'] },
+    { translate: ['0 0', '-18% -32%', '18% -32%', '0 0'], rotate: ['0deg', '-35deg', '35deg', '0deg'] },
+    { translate: ['0 0', '0 -38%', '0 0'], scale: ['1', '-1 1', '1'] },
+];
+
+function playRobotTrick(button: HTMLButtonElement, image: HTMLImageElement) {
+    for (const animation of image.getAnimations()) animation.cancel();
+    const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? image.animate({ opacity: [1, 0.6, 1] }, 320)
+        : image.animate(randomItem(robotTricks), { duration: 720, easing: 'ease-in-out' });
+    button.style.zIndex = '2';
+    trick.onfinish = () => { button.style.zIndex = ''; };
+}
+
 function renderRobotPile() {
     const pile = $('robot-pile');
     const remaining = [...ROBOTS];
-    while (remaining.length) {
+    const buttons: HTMLButtonElement[] = [];
+    while (buttons.length < 20 && remaining.length) {
         const [robot] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', `Play a trick with ${robot.name}`);
+        button.style.setProperty('--offset', `${Math.random() * 24 - 12}%`);
         const image = new Image();
         image.alt = '';
         image.loading = 'lazy';
         image.src = `data:image/svg+xml,${encodeURIComponent(robotSvg(robot))}`;
-        image.style.rotate = `${Math.random() * 150 - 75}deg`;
-        image.style.scale = String(0.85 + Math.random() * 0.3);
-        image.style.translate = `${Math.random() * 12 - 6}% ${Math.random() * 22 - 11}%`;
-        pile.append(image);
+        image.style.transform = `rotate(${Math.random() * 150 - 75}deg) scale(${0.9 + Math.random() * 0.22})`;
+        button.append(image);
+        button.addEventListener('click', () => playRobotTrick(button, image));
+        buttons.push(button);
     }
+
+    // Only mount visible buttons so keyboard focus never lands outside the pile.
+    new ResizeObserver(([entry]) => {
+        const count = Math.min(buttons.length, Math.max(1, Math.round(entry.contentRect.width / 64)));
+        while (pile.childElementCount > count) pile.lastElementChild!.remove();
+        for (const button of buttons.slice(pile.childElementCount, count)) pile.append(button);
+    }).observe(pile);
 }
 
 function renderSnippet() {
