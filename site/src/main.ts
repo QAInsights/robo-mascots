@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
+import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, robotSvg, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { appleWatchKit, buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job, type OutFile } from './export.ts';
@@ -381,6 +381,81 @@ function renderDownload() {
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
+const robotTricks: PropertyIndexedKeyframes[] = [
+    { translate: ['0 0', '0 -62%', '0 0', '0 -18%', '0 0'], scale: ['1', '1.1', '1.15 0.8', '1', '1'] },
+    { translate: ['0 0', '0 -52%', '0 0'], rotate: ['0deg', '360deg'] },
+    { translate: ['0 0', '-18% -32%', '18% -32%', '0 0'], rotate: ['0deg', '-35deg', '35deg', '0deg'] },
+    { translate: ['0 0', '0 -38%', '0 0'], scale: ['1', '-1 1', '1'] },
+];
+
+function playRobotTrick(button: HTMLButtonElement, image: SVGSVGElement) {
+    for (const animation of image.getAnimations()) animation.cancel();
+    const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? image.animate({ opacity: [1, 0.6, 1] }, 320)
+        : image.animate(randomItem(robotTricks), { duration: 720, easing: 'ease-in-out' });
+    button.style.zIndex = '2';
+    trick.onfinish = () => { button.style.zIndex = ''; };
+}
+
+function takeRandom<T>(items: T[]): T {
+    return items.splice(Math.floor(Math.random() * items.length), 1)[0];
+}
+
+function renderRobotPile() {
+    const pile = $('robot-pile');
+    const robots = ROBOTS.filter(robot => supportsParts(robot.name));
+    const loungers = [...ANIMALS];
+    const poses: string[] = [];
+    const buttons: HTMLButtonElement[] = [];
+    while (buttons.length < 16) {
+        // Shuffle small groups so even phone-sized footers get a mix of poses.
+        if (!poses.length) poses.push('wave', 'walk', 'hop', 'lounge');
+        const pose = takeRandom(poses);
+        const robot = takeRandom(pose === 'lounge' ? loungers : robots);
+        const id = `pile-${buttons.length}`;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = pose;
+        button.setAttribute('aria-label', `Play a trick with ${robot.name}`);
+        button.style.setProperty('--delay', `${-Math.random() * 6}s`);
+        button.style.setProperty('--depth', `${Math.random() * 18}%`);
+        const figure = document.createElement('span');
+        if (pose === 'lounge') {
+            figure.innerHTML = robotSvg(robot, { idPrefix: id });
+            figure.style.rotate = `${randomItem([-1, 1]) * (25 + Math.random() * 40)}deg`;
+        } else {
+            figure.style.width = `${125 + Math.random() * 24}%`;
+            const parts: RobotParts = {
+                top: randomItem(partOptions.top),
+                sides: randomItem(partOptions.sides),
+                torso: randomItem(partOptions.torso),
+                hands: pose === 'wave' ? 'Wave' : randomItem(['Claws', 'Mitts'] as const),
+                base: 'Boots',
+            };
+            const look = { ...lookFor(robot), parts, backdrop: null, padding: 0, shadow: false };
+            figure.innerHTML = mascotSvg(robot, look, { id, size: 128 });
+        }
+        button.append(figure);
+        const image = button.querySelector('svg')!;
+        button.addEventListener('click', () => playRobotTrick(button, image));
+        buttons.push(button);
+    }
+
+    // Only mount visible buttons so keyboard focus never lands outside the pile.
+    new ResizeObserver(([entry]) => {
+        const count = Math.min(buttons.length, Math.max(4, Math.round(entry.contentRect.width / 80)));
+        while (pile.childElementCount > count) pile.lastElementChild!.remove();
+        for (const button of buttons.slice(pile.childElementCount, count)) pile.append(button);
+    }).observe(pile);
+
+    const pause = $('pause-robots');
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+        const stopped = pile.classList.toggle('paused');
+        pause.textContent = stopped ? 'Play robots' : 'Pause robots';
+    });
+}
+
 function renderSnippet() {
     const name = $<HTMLInputElement>('name').value.trim() || 'Ada';
     $('snippet').textContent = [
@@ -637,6 +712,7 @@ const library = initLibrary({
 });
 $('count').textContent = String(MASCOTS.length);
 initShortcuts();
+renderRobotPile();
 renderSnippet();
 renderAll();
 library.openLink();

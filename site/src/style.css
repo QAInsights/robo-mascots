@@ -31,7 +31,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 
-header.site, main, footer.site { max-width: 1360px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+header.site, main, .footer-links { max-width: 1360px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
 header.site { display: flex; align-items: center; min-height: 60px; flex-wrap: wrap; gap: 8px 16px; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; letter-spacing: -0.035em; text-decoration: none; }
 header.site nav { margin-left: auto; display: flex; gap: 24px; color: var(--muted); }
@@ -237,20 +237,103 @@ legend + * { clear: both; }
 .watch-guide strong { color: var(--text); font-weight: 600; }
 .watch-guide-note { margin-top: 8px; font-size: 12.5px; }
 
-.code { padding-block: 72px 24px; max-width: 760px; }
-.code h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 650; }
+.resources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 72px 24px; }
+.resources h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 650; }
+@media (width >= 1080px) {
+    .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .code > p { color: var(--muted); margin-top: 6px; }
 .snippet { position: relative; margin-top: 18px; background: var(--well); border: 1px solid var(--line); border-radius: 12px; }
 .snippet pre { padding: 18px 20px; overflow-x: auto; font: 13.5px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 .snippet .link { position: absolute; top: 10px; right: 10px; padding: 4px 8px; border-radius: 6px; background: var(--well); }
 
-.faq { padding-block: 48px 24px; }
-.faq h2 { font-size: 26px; letter-spacing: -0.02em; font-weight: 650; }
-.faq dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; margin-top: 22px; }
-.faq dt { font-weight: 600; }
-.faq dd { color: var(--muted); margin-top: 6px; max-width: 52ch; }
+.faq h2 { margin-bottom: 12px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-block: 14px; font-weight: 600; cursor: pointer; list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+    content: ''; flex: none; width: 9px; height: 9px; margin-inline-end: 6px;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.faq summary:hover, .faq details[open] summary { color: #58dfcc; }
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq p { color: var(--muted); max-width: 68ch; padding-bottom: 16px; overflow-wrap: anywhere; }
 
-footer.site { display: flex; gap: 24px; padding-block: 28px 40px; color: var(--muted); font-size: 13.5px; }
+footer.site { overflow: clip; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding-block: 16px; color: var(--muted); font-size: 13.5px; }
+.footer-links > * { z-index: 4; }
+.footer-links a:hover { color: var(--text); }
+#pause-robots { margin-left: auto; min-height: 36px; display: flex; gap: 7px; align-items: center; }
+#pause-robots:hover { color: var(--text); }
+#pause-robots::before { content: ''; width: 8px; height: 10px; border-inline: 3px solid; }
+footer:has(.paused) #pause-robots::before { background: currentColor; border: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+    #pause-robots { display: none; }
+}
+#robot-pile {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    place-items: end center; height: max(184px, 13vw);
+}
+#robot-pile button {
+    display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+    position: relative; border-radius: 35%; translate: 0 calc(-1 * var(--depth));
+}
+#robot-pile button::before {
+    content: ''; position: absolute; bottom: 4%; width: 75%; height: 10%;
+    background: radial-gradient(ellipse, #000b, transparent 70%);
+}
+#robot-pile span { position: absolute; bottom: 0; pointer-events: none; }
+#robot-pile .lounge span { width: 102%; bottom: -7%; }
+/* Let protruding parts receive taps without blocking neighbours at transparent corners. */
+#robot-pile svg { display: block; width: 100%; height: auto; }
+#robot-pile svg > g { pointer-events: visiblePainted; }
+#robot-pile button:focus-visible { z-index: 3; outline-offset: -5px; }
+#robot-pile button:hover svg { filter: brightness(1.15); }
+#robot-pile button:active svg { filter: brightness(1.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+    #robot-pile .wave .rb-wave { animation: hello 4s ease-in-out var(--delay) infinite; }
+    #robot-pile .hop span { animation: hop 3.4s ease-in-out var(--delay) infinite; transform-origin: 50% 92%; }
+    #robot-pile .hop::before { animation: hop-shadow 3.4s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk::before { animation: stroll 4s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk span {
+        animation: stroll 4s ease-in-out var(--delay) infinite, stride 0.6s ease-in-out var(--delay) infinite;
+    }
+    #robot-pile .walk .rb-boot-l { animation: step 0.6s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk .rb-boot-r { animation: step 0.6s ease-in-out calc(var(--delay) - 0.3s) infinite; }
+    #robot-pile.paused button::before, #robot-pile.paused button * { animation-play-state: paused !important; }
+}
+@keyframes hello {
+    0%, 42%, 100% { rotate: 0deg; }
+    8%, 24% { rotate: -34deg; }
+    16%, 32% { rotate: 30deg; }
+}
+@keyframes hop {
+    0%, 38%, 100% { translate: 0 0; scale: 1; }
+    6%, 27% { translate: 0 0; scale: 1.08 0.84; }
+    16% { translate: 0 -23%; scale: 0.94 1.06; }
+    32% { translate: 0 -5%; scale: 1; }
+}
+@keyframes stroll {
+    0%, 100% { translate: -14% 0; }
+    50% { translate: 14% 0; }
+}
+@keyframes hop-shadow {
+    0%, 6%, 27%, 100% { scale: 1; opacity: 1; }
+    16% { scale: 0.6; opacity: 0.35; }
+}
+@keyframes stride {
+    0%, 100% { transform: rotate(-5deg); }
+    25%, 75% { transform: translateY(-3%); }
+    50% { transform: rotate(5deg); }
+}
+@keyframes step {
+    0%, 50%, 100% { translate: 0 0; }
+    25% { translate: 0 -22px; }
+}
 
 @media (width >= 980px) {
     .gallery {
