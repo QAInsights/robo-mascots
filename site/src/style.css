@@ -305,7 +305,7 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 @media (width < 1000px) {
     #robot-pile {
         --unit: 1.82vw;
-        height: 32vw; display: grid; grid-template-columns: repeat(11, 1fr);
+        height: 32vw; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr));
         grid-auto-rows: 11.6vw; align-content: end; place-items: end center;
         background-size: 48vw 15vw, 100% 100%;
     }
@@ -317,7 +317,7 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 @media (width <= 560px) {
     #robot-pile {
         --unit: 2.69vw;
-        height: 64vw; grid-template-columns: repeat(16, 1fr); grid-auto-rows: 16.5vw;
+        height: 64vw; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-rows: 16.5vw;
         background-size: 94vw 37vw, 100% 100%;
     }
     #robot-pile button { grid-column: span 2; }
