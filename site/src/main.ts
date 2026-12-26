@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, robotSvg, type Robot } from '../../src/index.ts';
+import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { appleWatchKit, buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job, type OutFile } from './export.ts';
@@ -382,20 +382,36 @@ function renderDownload() {
 }
 
 const robotTricks: PropertyIndexedKeyframes[] = [
-    { translate: ['0 0', '0 -62%', '0 0', '0 -18%', '0 0'], scale: ['1', '1.1', '1.15 0.8', '1', '1'] },
-    { translate: ['0 0', '0 -52%', '0 0'], rotate: ['0deg', '360deg'] },
-    { translate: ['0 0', '-18% -32%', '18% -32%', '0 0'], rotate: ['0deg', '-35deg', '35deg', '0deg'] },
-    { translate: ['0 0', '0 -38%', '0 0'], scale: ['1', '-1 1', '1'] },
+    { translate: ['0 0', '0 3%', '0 -62%', '0 0', '0 -10%', '0 0'] },
+    { translate: ['0 0', '-6% -15%', '5% -30%', '0 0', '0 -4%', '0 0'], rotate: ['0deg', '-14deg', '11deg', '0deg', '-2deg', '0deg'] },
+    { translate: ['0 0', '0 -8%', '12% -48%', '-7% -22%', '0 0'], rotate: ['0deg', '4deg', '10deg', '-7deg', '0deg'] },
 ];
 
-function playRobotTrick(button: HTMLButtonElement, image: SVGSVGElement) {
-    for (const animation of image.getAnimations()) animation.cancel();
+function playRobotTrick(button: HTMLButtonElement) {
+    // Queue one encore on repeated taps instead of snapping back mid-jump.
+    const [active] = button.getAnimations();
+    if (active) {
+        active.onfinish = () => playRobotTrick(button);
+        return;
+    }
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? image.animate({ opacity: [1, 0.6, 1] }, 320)
-        : image.animate(randomItem(robotTricks), { duration: 720, easing: 'ease-in-out' });
-    button.style.zIndex = '2';
+        ? button.animate({ opacity: [1, 0.6, 1] }, 280)
+        : button.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
+    button.style.zIndex = '3';
     trick.onfinish = () => { button.style.zIndex = ''; };
 }
+
+// Each cluster has one upright robot (zero tilt). Shuffle the artwork without
+// changing the space left for neighbouring faces, boots and waving hands.
+const meadowSlots: [left: number, lift: number, size: number, tilt: number][] = [
+    [4, 1.2, 5.4, -29], [8.1, 2.2, 5.8, 0], [11.3, 0.7, 4.6, 23],
+    [15.8, 1, 5.7, -16], [20, 1.1, 6.1, 0], [25.2, 1, 5.1, 34],
+    [28.3, 3.4, 4.6, -21], [32.5, 1.1, 5.3, 0], [37.5, 1.1, 6, -32],
+    [42, 1.9, 4.6, 21], [46.3, 2.4, 6, 0], [49.7, 0.85, 4.7, -28],
+    [54, 1.55, 5.9, 16], [59, 0.9, 5.4, 0], [63.8, 1.2, 5.7, -32],
+    [68, 2.8, 4.9, 29], [72.4, 2, 6.2, 0], [76, 0.92, 4.8, 35],
+    [81.5, 1.1, 5.4, -26], [86.3, 1.8, 6, 0], [90.7, 2.55, 5.5, -18], [95.3, 0.88, 5.4, 37],
+];
 
 function takeRandom<T>(items: T[]): T {
     return items.splice(Math.floor(Math.random() * items.length), 1)[0];
@@ -404,49 +420,42 @@ function takeRandom<T>(items: T[]): T {
 function renderRobotPile() {
     const pile = $('robot-pile');
     const robots = ROBOTS.filter(robot => supportsParts(robot.name));
-    const loungers = [...ANIMALS];
-    const poses: string[] = [];
-    const buttons: HTMLButtonElement[] = [];
-    while (buttons.length < 16) {
-        // Shuffle small groups so even phone-sized footers get a mix of poses.
-        if (!poses.length) poses.push('wave', 'walk', 'hop', 'lounge');
-        const pose = takeRandom(poses);
-        const robot = takeRandom(pose === 'lounge' ? loungers : robots);
-        const id = `pile-${buttons.length}`;
+    const poses = ['wave', 'wave', 'hop', 'walk', 'walk', 'walk', 'walk'];
+
+    for (const [left, lift, size, tilt] of meadowSlots) {
+        const robot = takeRandom(robots);
+        const pose = tilt === 0 ? takeRandom(poses) : 'head';
         const button = document.createElement('button');
         button.type = 'button';
         button.className = pose;
         button.setAttribute('aria-label', `Play a trick with ${robot.name}`);
+        button.style.setProperty('--left', `${left}%`);
+        button.style.setProperty('--lift', String(lift));
+        button.style.setProperty('--size', String(size));
         button.style.setProperty('--delay', `${-Math.random() * 6}s`);
-        button.style.setProperty('--depth', `${Math.random() * 18}%`);
+        button.style.setProperty('--pace', `${2 + Math.random() * 1.3}s`);
+        button.style.setProperty('--interval', `${3 + Math.random() * 2}s`);
+
         const figure = document.createElement('span');
-        if (pose === 'lounge') {
-            figure.innerHTML = robotSvg(robot, { idPrefix: id });
-            figure.style.rotate = `${randomItem([-1, 1]) * (25 + Math.random() * 40)}deg`;
-        } else {
-            figure.style.width = `${125 + Math.random() * 24}%`;
-            const parts: RobotParts = {
+        figure.style.rotate = `${tilt}deg`;
+        const look: Look = {
+            ...lookFor(robot), backdrop: null, padding: 0, shadow: false, parts: undefined,
+            eyes: robot.eyes === 'line' || robot.eyes === 'sleepy' ? 'pair' : robot.eyes,
+        };
+        if (pose !== 'head') {
+            look.parts = {
                 top: randomItem(partOptions.top),
                 sides: randomItem(partOptions.sides),
                 torso: randomItem(partOptions.torso),
                 hands: pose === 'wave' ? 'Wave' : randomItem(['Claws', 'Mitts'] as const),
                 base: 'Boots',
             };
-            const look = { ...lookFor(robot), parts, backdrop: null, padding: 0, shadow: false };
-            figure.innerHTML = mascotSvg(robot, look, { id, size: 128 });
         }
+        figure.innerHTML = mascotSvg(robot, look, { id: `pile-${robot.name}`, size: 128 });
         button.append(figure);
-        const image = button.querySelector('svg')!;
-        button.addEventListener('click', () => playRobotTrick(button, image));
-        buttons.push(button);
+        button.addEventListener('click', () => playRobotTrick(button));
+        pile.append(button);
     }
-
-    // Only mount visible buttons so keyboard focus never lands outside the pile.
-    new ResizeObserver(([entry]) => {
-        const count = Math.min(buttons.length, Math.max(4, Math.round(entry.contentRect.width / 80)));
-        while (pile.childElementCount > count) pile.lastElementChild!.remove();
-        for (const button of buttons.slice(pile.childElementCount, count)) pile.append(button);
-    }).observe(pile);
 
     const pause = $('pause-robots');
     pause.hidden = false;

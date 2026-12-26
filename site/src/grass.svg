@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 100" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="bank" x2="0" y2="1">
+            <stop stop-color="#315e43"/>
+            <stop offset=".28" stop-color="#234436"/>
+            <stop offset="1" stop-color="#132821"/>
+        </linearGradient>
+        <path id="tuft" d="M0 0q-1-6-5-10 5 2 6 6 0-6 2-10 2 6 1 10 3-5 7-5-5 5-6 9Z"/>
+        <pattern id="blades" width="80" height="32" patternUnits="userSpaceOnUse">
+            <use xlink:href="#tuft" x="9" y="30" fill="#538751"/>
+            <use xlink:href="#tuft" transform="translate(53 16) scale(.55)" fill="#6da45c"/>
+            <use xlink:href="#tuft" transform="translate(36 25) scale(-.7 .7)" fill="#0d291b"/>
+            <use xlink:href="#tuft" transform="translate(74 21) scale(.4)" fill="#132821"/>
+        </pattern>
+        <path id="slope" d="M0 31Q54 24 100 30T209 29Q265 22 320 31V100H0Z"/>
+    </defs>
+    <g fill="#315e43">
+        <use xlink:href="#tuft" x="18" y="33"/>
+        <use xlink:href="#tuft" x="79" y="31"/>
+        <use xlink:href="#tuft" transform="translate(96 32) scale(-.6 .6)"/>
+        <use xlink:href="#tuft" x="151" y="37"/>
+        <use xlink:href="#tuft" x="234" y="30"/>
+        <use xlink:href="#tuft" x="248" y="30"/>
+        <use xlink:href="#tuft" transform="translate(298 31) scale(.7)"/>
+    </g>
+    <use xlink:href="#slope" fill="url(#bank)"/>
+    <use xlink:href="#slope" fill="url(#blades)" opacity=".55"/>
+</svg>
