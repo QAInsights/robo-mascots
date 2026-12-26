@@ -398,8 +398,9 @@ function playRobotTrick(button: HTMLButtonElement) {
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
         ? image.animate({ opacity: [1, 0.6, 1] }, 280)
         : image.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
-    button.style.zIndex = '3';
-    trick.onfinish = () => { button.style.zIndex = ''; };
+    const figure = button.querySelector('span')!;
+    figure.style.zIndex = '12';
+    trick.onfinish = () => { figure.style.zIndex = ''; };
 }
 
 // Each cluster has one upright robot (zero tilt). Shuffle the artwork without

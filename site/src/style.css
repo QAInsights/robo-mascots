@@ -284,7 +284,6 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     position: absolute; left: var(--left); margin-left: calc(var(--width) / -2);
     bottom: calc(var(--lift) * var(--unit)); width: var(--width); aspect-ratio: 1;
     display: grid; place-items: end center; border-radius: 45%; touch-action: manipulation;
-    z-index: round(nearest, calc(2 - var(--lift)), 1);
 }
 #robot-pile button::before {
     content: ''; position: absolute; bottom: 0; width: 78%; height: 13%;
@@ -292,12 +291,15 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 }
 #robot-pile span {
     position: absolute; width: 138%; bottom: -8%; pointer-events: none; transform-origin: 50% 93%;
+    /* Paint every toy above the transparent hit areas of neighbouring buttons. */
+    z-index: round(nearest, calc(10 - var(--lift)), 1);
 }
 #robot-pile .head span { width: 110%; bottom: -11%; transform-origin: center; }
 /* Let protruding parts receive taps without blocking neighbours at transparent corners. */
 #robot-pile svg { display: block; width: 100%; height: auto; transform-origin: 50% 93%; }
 #robot-pile svg > g { pointer-events: visiblePainted; }
-#robot-pile button:focus-visible { z-index: 2; outline-offset: -2px; }
+#robot-pile button:focus-visible { outline-offset: -2px; }
+#robot-pile button:focus-visible span { z-index: 11; }
 #robot-pile button:hover svg { filter: brightness(1.15); }
 #robot-pile button:active svg { filter: brightness(1.35); }
 
