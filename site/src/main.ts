@@ -430,6 +430,9 @@ function renderRobotPile() {
     const pile = $('robot-pile');
     const robots = ROBOTS.filter(robot => supportsParts(robot.name));
     const poses = ['wave', 'wave', 'hop', 'walk', 'walk', 'walk', 'walk'];
+    // Cycle through the blinkable expressions so neighbours have different faces.
+    const expressions = EYE_KINDS.filter(kind => kind !== 'line');
+    let face = Math.floor(Math.random() * expressions.length);
 
     for (const [left, lift, size, tilt] of meadowSlots) {
         const robot = takeRandom(robots);
@@ -449,7 +452,7 @@ function renderRobotPile() {
         figure.style.rotate = `${tilt}deg`;
         const look: Look = {
             ...lookFor(robot), backdrop: null, padding: 0, shadow: false, parts: undefined,
-            eyes: robot.eyes === 'line' || robot.eyes === 'sleepy' ? 'pair' : robot.eyes,
+            eyes: expressions[face++ % expressions.length], eyeColor: randomItem(EYE_COLORS),
         };
         if (pose !== 'head') {
             look.parts = {
