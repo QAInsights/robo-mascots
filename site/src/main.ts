@@ -1,6 +1,6 @@
 import '@fontsource-variable/onest';
 import './style.css';
-import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, type Robot } from '../../src/index.ts';
+import { ANIMALS, JELLY_BOTS, MASCOTS, PEOPLE, PLUSH, ROBOTS, SPECIALS, robotFor, robotSvg, type Robot } from '../../src/index.ts';
 import { stitchedEyes } from '../../src/toys.ts';
 import { applyLocks, RollHistory } from './design.ts';
 import { appleWatchKit, buildFiles, canEncodeWebp, exportSvg, faviconUrl, fileCount, save, websiteKit, type Format, type Job, type OutFile } from './export.ts';
@@ -381,6 +381,22 @@ function renderDownload() {
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
+function renderRobotPile() {
+    const pile = $('robot-pile');
+    const remaining = [...ROBOTS];
+    while (remaining.length) {
+        const [robot] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+        const image = new Image();
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = `data:image/svg+xml,${encodeURIComponent(robotSvg(robot))}`;
+        image.style.rotate = `${Math.random() * 150 - 75}deg`;
+        image.style.scale = String(0.85 + Math.random() * 0.3);
+        image.style.translate = `${Math.random() * 12 - 6}% ${Math.random() * 22 - 11}%`;
+        pile.append(image);
+    }
+}
+
 function renderSnippet() {
     const name = $<HTMLInputElement>('name').value.trim() || 'Ada';
     $('snippet').textContent = [
@@ -637,6 +653,7 @@ const library = initLibrary({
 });
 $('count').textContent = String(MASCOTS.length);
 initShortcuts();
+renderRobotPile();
 renderSnippet();
 renderAll();
 library.openLink();
