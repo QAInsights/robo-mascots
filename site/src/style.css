@@ -329,8 +329,10 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    #robot-pile .head span { animation: drift var(--pace) ease-in-out var(--delay) infinite; }
-    #robot-pile button:not(.head) svg { animation: bob var(--pace) ease-in-out var(--delay) infinite; }
+    #robot-pile span { transition: transform 90ms ease-out; }
+    #robot-pile button:active span { transform: scale(1.04, 0.89); }
+    #robot-pile svg { animation: bob var(--pace) ease-in-out var(--delay) infinite; }
+    #robot-pile .head { --rise: -9%; }
     #robot-pile .rb-eyes {
         transform-box: fill-box; transform-origin: center;
         animation: blink var(--interval) linear var(--delay) infinite;
@@ -342,11 +344,10 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     #robot-pile .walk .rb-boot-r { animation: step 7s ease-in-out calc(var(--delay) - 0.24s) infinite; }
     #robot-pile.paused button::before, #robot-pile.paused button * { animation-play-state: paused !important; }
 }
-@keyframes drift { 50% { translate: 0 -4%; } }
-@keyframes bob { 50% { scale: 1.01 0.948; } }
+@keyframes bob { 50% { translate: 0 var(--rise, -5%); } }
 @keyframes blink {
-    44%, 49% { scale: 1; }
-    46.5% { scale: 1 0.08; }
+    42%, 51% { scale: 1; }
+    45%, 48% { scale: 1 0.06; }
 }
 @keyframes hello {
     60%, 85% { rotate: 0deg; }

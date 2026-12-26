@@ -381,24 +381,28 @@ function renderDownload() {
     $<HTMLButtonElement>('copy').disabled = false;
 }
 
-const robotTricks: PropertyIndexedKeyframes[] = [
-    { translate: ['0 0', '0 3%', '0 -62%', '0 0', '0 -10%', '0 0'] },
-    { translate: ['0 0', '-6% -15%', '5% -30%', '0 0', '0 -4%', '0 0'], rotate: ['0deg', '-14deg', '11deg', '0deg', '-2deg', '0deg'] },
-    { translate: ['0 0', '0 -8%', '12% -48%', '-7% -22%', '0 0'], rotate: ['0deg', '4deg', '10deg', '-7deg', '0deg'] },
+const robotTricks = [
+    'translateY(-52%) scale(0.98, 1.04)',
+    'translate(-9%, -33%) rotate(-14deg)',
+    'translate(10%, -40%) rotate(12deg)',
 ];
 
-function playRobotTrick(button: HTMLButtonElement) {
-    // Queue one encore on repeated taps instead of snapping back mid-jump.
-    const image = button.querySelector('svg')!;
-    const active = image.getAnimations().find(animation => !(animation instanceof CSSAnimation));
-    if (active) {
-        active.onfinish = () => playRobotTrick(button);
-        return;
+function playRobotTrick(figure: HTMLElement) {
+    const image = figure.querySelector('svg')!;
+    // Pick up repeated taps at the current pose, even halfway through a jump.
+    const pose = getComputedStyle(image).transform;
+    for (const animation of image.getAnimations()) {
+        if (!(animation instanceof CSSAnimation)) animation.cancel();
     }
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
         ? image.animate({ opacity: [1, 0.6, 1] }, 280)
-        : image.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
-    const figure = button.querySelector('span')!;
+        : image.animate([
+            { transform: pose, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
+            { transform: randomItem(robotTricks), offset: 0.37, easing: 'ease-in' },
+            { transform: 'scale(1.1, 0.86)', offset: 0.68, easing: 'ease-out' },
+            { transform: 'translateY(-5%) scale(0.98, 1.03)', offset: 0.84, easing: 'ease-in-out' },
+            { transform: 'none' },
+        ], 560);
     figure.style.zIndex = '18';
     trick.onfinish = () => { figure.style.zIndex = ''; };
 }
@@ -438,8 +442,8 @@ function renderRobotPile() {
         button.style.setProperty('--lift', String(lift));
         button.style.setProperty('--size', String(size));
         button.style.setProperty('--delay', `${-Math.random() * 6}s`);
-        button.style.setProperty('--pace', `${2 + Math.random() * 1.3}s`);
-        button.style.setProperty('--interval', `${3 + Math.random() * 2}s`);
+        button.style.setProperty('--pace', `${1.65 + Math.random() * 0.8}s`);
+        button.style.setProperty('--interval', `${2.6 + Math.random() * 1.6}s`);
 
         const figure = document.createElement('span');
         figure.style.rotate = `${tilt}deg`;
@@ -458,7 +462,7 @@ function renderRobotPile() {
         }
         figure.innerHTML = mascotSvg(robot, look, { id: `pile-${robot.name}`, size: 128 });
         button.append(figure);
-        button.addEventListener('click', () => playRobotTrick(button));
+        button.addEventListener('click', () => playRobotTrick(figure));
         pile.append(button);
     }
 
