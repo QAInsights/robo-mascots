@@ -397,7 +397,8 @@ function playRobotTrick(figure: HTMLElement) {
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
         ? image.animate({ opacity: [1, 0.6, 1] }, 280)
         : image.animate([
-            { transform: pose, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
+            { transform: pose, easing: 'ease-out' },
+            { transform: pose === 'none' ? 'scale(1.04, 0.89)' : pose, offset: 0.07, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
             { transform: randomItem(robotTricks), offset: 0.37, easing: 'ease-in' },
             { transform: 'scale(1.1, 0.86)', offset: 0.68, easing: 'ease-out' },
             { transform: 'translateY(-5%) scale(0.98, 1.03)', offset: 0.84, easing: 'ease-in-out' },

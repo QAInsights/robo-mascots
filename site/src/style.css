@@ -332,8 +332,6 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    #robot-pile span { transition: transform 90ms ease-out; }
-    #robot-pile button:active span { transform: scale(1.04, 0.89); }
     #robot-pile svg { animation: bob var(--pace) ease-in-out var(--delay) infinite; }
     #robot-pile .head { --rise: -9%; }
     #robot-pile .rb-eyes {
@@ -345,7 +343,10 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     #robot-pile .walk span, #robot-pile .walk::before { animation: stroll 7s ease-in-out var(--delay) infinite; }
     #robot-pile .walk .rb-boot-l { animation: step 7s ease-in-out var(--delay) infinite; }
     #robot-pile .walk .rb-boot-r { animation: step 7s ease-in-out calc(var(--delay) - 0.24s) infinite; }
-    #robot-pile.paused button::before, #robot-pile.paused button * { animation-play-state: paused !important; }
+    /* Keep protruding hands and antennae under the pointer until release. */
+    #robot-pile button:active *, #robot-pile.paused button::before, #robot-pile.paused button * {
+        animation-play-state: paused !important;
+    }
 }
 @keyframes bob { 50% { translate: 0 var(--rise, -5%); } }
 @keyframes blink {
