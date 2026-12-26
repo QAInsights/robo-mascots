@@ -388,7 +388,7 @@ const robotTricks: PropertyIndexedKeyframes[] = [
     { translate: ['0 0', '0 -38%', '0 0'], scale: ['1', '-1 1', '1'] },
 ];
 
-function playRobotTrick(button: HTMLButtonElement, image: HTMLImageElement) {
+function playRobotTrick(button: HTMLButtonElement, image: SVGSVGElement) {
     for (const animation of image.getAnimations()) animation.cancel();
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
         ? image.animate({ opacity: [1, 0.6, 1] }, 320)
@@ -406,13 +406,10 @@ function renderRobotPile() {
         const button = document.createElement('button');
         button.type = 'button';
         button.setAttribute('aria-label', `Play a trick with ${robot.name}`);
-        button.style.setProperty('--offset', `${Math.random() * 24 - 12}%`);
-        const image = new Image();
-        image.alt = '';
-        image.loading = 'lazy';
-        image.src = `data:image/svg+xml,${encodeURIComponent(robotSvg(robot))}`;
-        image.style.transform = `rotate(${Math.random() * 150 - 75}deg) scale(${0.9 + Math.random() * 0.22})`;
-        button.append(image);
+        button.style.setProperty('--offset', `${Math.random() * 16 - 8}%`);
+        button.innerHTML = robotSvg(robot, { idPrefix: `pile-${buttons.length}` });
+        const image = button.querySelector('svg')!;
+        image.style.transform = `rotate(${Math.random() * 150 - 75}deg) scale(${0.9 + Math.random() * 0.16})`;
         button.addEventListener('click', () => playRobotTrick(button, image));
         buttons.push(button);
     }

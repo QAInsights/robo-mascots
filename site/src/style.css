@@ -274,13 +274,15 @@ footer.site { overflow: clip; }
 #robot-pile button {
     display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     width: 170%; aspect-ratio: 1; min-height: 0; border-radius: 50%;
-    translate: 0 calc(var(--offset) - 35%);
+    translate: 0 calc(var(--offset) - 40%);
 }
 #robot-pile button:nth-child(even) { z-index: 1; translate: 0 var(--offset); }
-#robot-pile img { width: 125%; height: auto; pointer-events: none; }
+/* Let protruding parts receive taps without blocking neighbours at transparent corners. */
+#robot-pile svg { width: 125%; height: auto; pointer-events: none; }
+#robot-pile svg > g { pointer-events: visiblePainted; }
 #robot-pile button:focus-visible { z-index: 3; outline-offset: -5px; }
-#robot-pile button:hover img { filter: brightness(1.15); }
-#robot-pile button:active img { filter: brightness(1.35); }
+#robot-pile button:hover svg { filter: brightness(1.15); }
+#robot-pile button:active svg { filter: brightness(1.35); }
 
 @media (width >= 980px) {
     .gallery {
