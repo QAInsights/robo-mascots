@@ -277,7 +277,7 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     --unit: 1vw;
     position: relative; isolation: isolate; height: calc(22vw + 24px);
     background: url('./grass.svg') bottom / 22vw 5vw repeat-x,
-        url('./mountains.svg') bottom / 100% 19vw no-repeat;
+        url('./mountains.webp') center bottom / 100% 22vw no-repeat;
 }
 #robot-pile button {
     --width: calc(var(--size) * var(--unit));
@@ -318,10 +318,13 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     }
 }
 @media (width <= 560px) {
+    .footer-links { display: grid; grid-template-columns: auto 1fr; }
+    #pause-robots { grid-area: 1 / 2; }
     #robot-pile {
         --unit: 1.77vw;
         height: 55vw; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-rows: 13.5vw;
-        background-size: 94vw 29vw, 100% 100%;
+        background-size: 94vw 29vw, 100% 75%;
+        background-position: center bottom, center top;
     }
     #robot-pile button { grid-column: span 2; bottom: 2.7vw; }
     #robot-pile button:is(:nth-child(8), :nth-child(15)) { --unit: 1.53vw; }

@@ -733,6 +733,7 @@ const library = initLibrary({
 });
 $('count').textContent = String(MASCOTS.length);
 initShortcuts();
+$('copyright-year').textContent = String(new Date().getFullYear());
 renderRobotPile();
 renderSnippet();
 renderAll();
