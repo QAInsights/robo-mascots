@@ -95,8 +95,11 @@ function arms(type: RobotParts['hands'], paint: string, dark: string, light: str
 
 function base(type: RobotParts['base'], paint: string, light: string) {
     switch (type) {
-        case 'Boots': return pair(rect(64, 233, 25, 45, 10, ink) + rect(68, 247, 17, 17, 5, metal)
-            + rect(49, 265, 46, 23, 8, ink) + rect(49, 261, 46, 20, 8, paint) + rect(55, 267, 19, 4, 2, light));
+        case 'Boots': {
+            const boot = rect(64, 233, 25, 45, 10, ink) + rect(68, 247, 17, 17, 5, metal)
+                + rect(49, 265, 46, 23, 8, ink) + rect(49, 261, 46, 20, 8, paint) + rect(55, 267, 19, 4, 2, light);
+            return `<g class="rb-boot-l">${boot}</g><g class="rb-boot-r">${mirror(boot)}</g>`;
+        }
         case 'Hover': return rect(67, 233, 66, 24, 10, ink) + rect(60, 249, 80, 10, 5, metal)
             + rect(66, 255, 68, 6, 3, ice) + rect(75, 269, 50, 4, 2, '#46BDF5') + rect(88, 280, 24, 3, 1.5, '#46BDF5');
     }

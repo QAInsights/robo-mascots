@@ -397,29 +397,63 @@ function playRobotTrick(button: HTMLButtonElement, image: SVGSVGElement) {
     trick.onfinish = () => { button.style.zIndex = ''; };
 }
 
+function takeRandom<T>(items: T[]): T {
+    return items.splice(Math.floor(Math.random() * items.length), 1)[0];
+}
+
 function renderRobotPile() {
     const pile = $('robot-pile');
-    const remaining = [...ROBOTS];
+    const robots = ROBOTS.filter(robot => supportsParts(robot.name));
+    const loungers = [...ANIMALS];
+    const poses: string[] = [];
     const buttons: HTMLButtonElement[] = [];
-    while (buttons.length < 20 && remaining.length) {
-        const [robot] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+    while (buttons.length < 16) {
+        // Shuffle small groups so even phone-sized footers get a mix of poses.
+        if (!poses.length) poses.push('wave', 'walk', 'hop', 'lounge');
+        const pose = takeRandom(poses);
+        const robot = takeRandom(pose === 'lounge' ? loungers : robots);
+        const id = `pile-${buttons.length}`;
         const button = document.createElement('button');
         button.type = 'button';
+        button.className = pose;
         button.setAttribute('aria-label', `Play a trick with ${robot.name}`);
-        button.style.setProperty('--offset', `${Math.random() * 16 - 8}%`);
-        button.innerHTML = robotSvg(robot, { idPrefix: `pile-${buttons.length}` });
+        button.style.setProperty('--delay', `${-Math.random() * 6}s`);
+        button.style.setProperty('--depth', `${Math.random() * 18}%`);
+        const figure = document.createElement('span');
+        if (pose === 'lounge') {
+            figure.innerHTML = robotSvg(robot, { idPrefix: id });
+            figure.style.rotate = `${randomItem([-1, 1]) * (25 + Math.random() * 40)}deg`;
+        } else {
+            figure.style.width = `${125 + Math.random() * 24}%`;
+            const parts: RobotParts = {
+                top: randomItem(partOptions.top),
+                sides: randomItem(partOptions.sides),
+                torso: randomItem(partOptions.torso),
+                hands: pose === 'wave' ? 'Wave' : randomItem(['Claws', 'Mitts'] as const),
+                base: 'Boots',
+            };
+            const look = { ...lookFor(robot), parts, backdrop: null, padding: 0, shadow: false };
+            figure.innerHTML = mascotSvg(robot, look, { id, size: 128 });
+        }
+        button.append(figure);
         const image = button.querySelector('svg')!;
-        image.style.transform = `rotate(${Math.random() * 150 - 75}deg) scale(${0.9 + Math.random() * 0.16})`;
         button.addEventListener('click', () => playRobotTrick(button, image));
         buttons.push(button);
     }
 
     // Only mount visible buttons so keyboard focus never lands outside the pile.
     new ResizeObserver(([entry]) => {
-        const count = Math.min(buttons.length, Math.max(1, Math.round(entry.contentRect.width / 64)));
+        const count = Math.min(buttons.length, Math.max(4, Math.round(entry.contentRect.width / 80)));
         while (pile.childElementCount > count) pile.lastElementChild!.remove();
         for (const button of buttons.slice(pile.childElementCount, count)) pile.append(button);
     }).observe(pile);
+
+    const pause = $('pause-robots');
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+        const stopped = pile.classList.toggle('paused');
+        pause.textContent = stopped ? 'Play robots' : 'Pause robots';
+    });
 }
 
 function renderSnippet() {

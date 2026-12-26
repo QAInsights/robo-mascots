@@ -263,26 +263,77 @@ legend + * { clear: both; }
 .faq p { color: var(--muted); max-width: 68ch; padding-bottom: 16px; overflow-wrap: anywhere; }
 
 footer.site { overflow: clip; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 24px; color: var(--muted); font-size: 13.5px; }
-.footer-links a { z-index: 4; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding-block: 16px; color: var(--muted); font-size: 13.5px; }
+.footer-links > * { z-index: 4; }
 .footer-links a:hover { color: var(--text); }
+#pause-robots { margin-left: auto; min-height: 36px; display: flex; gap: 7px; align-items: center; }
+#pause-robots:hover { color: var(--text); }
+#pause-robots::before { content: ''; width: 8px; height: 10px; border-inline: 3px solid; }
+footer:has(.paused) #pause-robots::before { background: currentColor; border: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+    #pause-robots { display: none; }
+}
 #robot-pile {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-    place-items: end center; height: max(184px, 14vw);
+    place-items: end center; height: max(184px, 13vw);
 }
-/* Tuck alternate robots behind the front layer, leaving their faces peeking out. */
 #robot-pile button {
-    display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    width: 170%; aspect-ratio: 1; min-height: 0; border-radius: 50%;
-    translate: 0 calc(var(--offset) - 40%);
+    display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+    position: relative; border-radius: 35%; translate: 0 calc(-1 * var(--depth));
 }
-#robot-pile button:nth-child(even) { z-index: 1; translate: 0 var(--offset); }
+#robot-pile button::before {
+    content: ''; position: absolute; bottom: 4%; width: 75%; height: 10%;
+    background: radial-gradient(ellipse, #000b, transparent 70%);
+}
+#robot-pile span { position: absolute; bottom: 0; pointer-events: none; }
+#robot-pile .lounge span { width: 102%; bottom: -7%; }
 /* Let protruding parts receive taps without blocking neighbours at transparent corners. */
-#robot-pile svg { width: 125%; height: auto; pointer-events: none; }
+#robot-pile svg { display: block; width: 100%; height: auto; }
 #robot-pile svg > g { pointer-events: visiblePainted; }
 #robot-pile button:focus-visible { z-index: 3; outline-offset: -5px; }
 #robot-pile button:hover svg { filter: brightness(1.15); }
 #robot-pile button:active svg { filter: brightness(1.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+    #robot-pile .wave .rb-wave { animation: hello 4s ease-in-out var(--delay) infinite; }
+    #robot-pile .hop span { animation: hop 3.4s ease-in-out var(--delay) infinite; transform-origin: 50% 92%; }
+    #robot-pile .hop::before { animation: hop-shadow 3.4s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk::before { animation: stroll 4s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk span {
+        animation: stroll 4s ease-in-out var(--delay) infinite, stride 0.6s ease-in-out var(--delay) infinite;
+    }
+    #robot-pile .walk .rb-boot-l { animation: step 0.6s ease-in-out var(--delay) infinite; }
+    #robot-pile .walk .rb-boot-r { animation: step 0.6s ease-in-out calc(var(--delay) - 0.3s) infinite; }
+    #robot-pile.paused button::before, #robot-pile.paused button * { animation-play-state: paused !important; }
+}
+@keyframes hello {
+    0%, 42%, 100% { rotate: 0deg; }
+    8%, 24% { rotate: -34deg; }
+    16%, 32% { rotate: 30deg; }
+}
+@keyframes hop {
+    0%, 38%, 100% { translate: 0 0; scale: 1; }
+    6%, 27% { translate: 0 0; scale: 1.08 0.84; }
+    16% { translate: 0 -23%; scale: 0.94 1.06; }
+    32% { translate: 0 -5%; scale: 1; }
+}
+@keyframes stroll {
+    0%, 100% { translate: -14% 0; }
+    50% { translate: 14% 0; }
+}
+@keyframes hop-shadow {
+    0%, 6%, 27%, 100% { scale: 1; opacity: 1; }
+    16% { scale: 0.6; opacity: 0.35; }
+}
+@keyframes stride {
+    0%, 100% { transform: rotate(-5deg); }
+    25%, 75% { transform: translateY(-3%); }
+    50% { transform: rotate(5deg); }
+}
+@keyframes step {
+    0%, 50%, 100% { translate: 0 0; }
+    25% { translate: 0 -22px; }
+}
 
 @media (width >= 980px) {
     .gallery {
