@@ -399,20 +399,23 @@ function playRobotTrick(button: HTMLButtonElement) {
         ? image.animate({ opacity: [1, 0.6, 1] }, 280)
         : image.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
     const figure = button.querySelector('span')!;
-    figure.style.zIndex = '12';
+    figure.style.zIndex = '18';
     trick.onfinish = () => { figure.style.zIndex = ''; };
 }
 
-// Each cluster has one upright robot (zero tilt). Shuffle the artwork without
-// changing the space left for neighbouring faces, boots and waving hands.
+// Place the toys in two uneven stacks, measured in percent of the footer width.
+// Zero tilt marks an upright robot. Shuffle the artwork within this arrangement.
 const meadowSlots: [left: number, lift: number, size: number, tilt: number][] = [
-    [4, 1.2, 5.4, -29], [8.1, 2.2, 5.8, 0], [11.3, 0.7, 4.6, 23],
-    [15.8, 1, 5.7, -16], [20, 1.1, 6.1, 0], [25.2, 1, 5.1, 34],
-    [28.3, 3.4, 4.6, -21], [32.5, 1.1, 5.3, 0], [37.5, 1.1, 6, -32],
-    [42, 1.9, 4.6, 21], [46.3, 2.4, 6, 0], [49.7, 0.85, 4.7, -28],
-    [54, 1.55, 5.9, 16], [59, 0.9, 5.4, 0], [63.8, 1.2, 5.7, -32],
-    [68, 2.8, 4.9, 29], [72.4, 2, 6.2, 0], [76, 0.92, 4.8, 35],
-    [81.5, 1.1, 5.4, -26], [86.3, 1.8, 6, 0], [90.7, 2.55, 5.5, -18], [95.3, 0.88, 5.4, 37],
+    // Left pile
+    [5.2, 1, 7.3, 0], [10.3, 6.6, 7.3, -16], [11, 0.8, 7.9, 24],
+    [15.6, 14, 7.1, 15], [16.8, 5.9, 7.5, 0], [17.4, 0.7, 7.8, -24],
+    [23.4, 1.2, 7.7, 0], [29.3, 0.9, 7.4, 23],
+    // Right pile
+    [41.6, 0.9, 7.1, 0], [47.1, 6.2, 7.4, -29], [48, 0.8, 8.1, 13],
+    [53.8, 6.6, 8.5, 18], [54.7, 1, 7.7, -23], [61, 1.2, 7.6, 0],
+    [67.6, 0.7, 8.2, 14], [68.3, 6.4, 7.5, -22], [74.3, 0.9, 7.8, -18],
+    [75.2, 6.3, 7.6, 26], [80.8, 1.1, 7.6, 0], [87.4, 0.8, 8.2, 17],
+    [88.2, 6.5, 7.3, -15], [94, 0.9, 7.5, 0],
 ];
 
 function takeRandom<T>(items: T[]): T {
