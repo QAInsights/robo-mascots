@@ -389,14 +389,15 @@ const robotTricks: PropertyIndexedKeyframes[] = [
 
 function playRobotTrick(button: HTMLButtonElement) {
     // Queue one encore on repeated taps instead of snapping back mid-jump.
-    const [active] = button.getAnimations();
+    const image = button.querySelector('svg')!;
+    const active = image.getAnimations().find(animation => !(animation instanceof CSSAnimation));
     if (active) {
         active.onfinish = () => playRobotTrick(button);
         return;
     }
     const trick = matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? button.animate({ opacity: [1, 0.6, 1] }, 280)
-        : button.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
+        ? image.animate({ opacity: [1, 0.6, 1] }, 280)
+        : image.animate({ ...randomItem(robotTricks), easing: 'ease-in-out' }, 760);
     button.style.zIndex = '3';
     trick.onfinish = () => { button.style.zIndex = ''; };
 }
