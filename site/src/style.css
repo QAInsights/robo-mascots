@@ -301,7 +301,7 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
 #robot-pile button:focus-visible { outline-offset: -2px; }
 #robot-pile button:focus-visible span { z-index: 17; }
 #robot-pile button:hover svg { filter: brightness(1.15); }
-#robot-pile button:active svg { filter: brightness(1.35); }
+#robot-pile button:is(:active, .held) svg { filter: brightness(1.35); }
 
 /* Reflow the same toys into two rows of eleven, then seven, eight and seven. */
 @media (width < 1000px) {
@@ -344,7 +344,7 @@ footer:has(.paused) #pause-robots::before { background: currentColor; border: 0;
     #robot-pile .walk .rb-boot-l { animation: step 7s ease-in-out var(--delay) infinite; }
     #robot-pile .walk .rb-boot-r { animation: step 7s ease-in-out calc(var(--delay) - 0.24s) infinite; }
     /* Keep protruding hands and antennae under the pointer until release. */
-    #robot-pile button:active *, #robot-pile.paused button::before, #robot-pile.paused button * {
+    #robot-pile button:is(:active, .held) *, #robot-pile.paused button::before, #robot-pile.paused button * {
         animation-play-state: paused !important;
     }
 }

@@ -410,16 +410,16 @@ function playRobotTrick(figure: HTMLElement) {
 
 // Place the toys in two uneven stacks, measured in percent of the footer width.
 // Zero tilt marks an upright robot. Shuffle the artwork within this arrangement.
-const meadowSlots: [left: number, lift: number, size: number, tilt: number][] = [
+const meadowSlots: [left: number, lift: number, size: number, tilt: number, kind?: 'animal'][] = [
     // Left pile
-    [5.2, 1, 7.3, 0], [10.3, 6.6, 7.3, -16], [11, 0.8, 7.9, 24],
-    [15.6, 14, 7.1, 15], [16.8, 5.9, 7.5, 0], [17.4, 0.7, 7.8, -24],
+    [5.2, 1, 7.3, 0], [10.3, 6.6, 7.3, -16], [11, 0.8, 7.9, 14, 'animal'],
+    [15.6, 14, 7.1, 15], [16.8, 5.9, 7.5, 0], [17.4, 0.7, 7.8, -16, 'animal'],
     [23.4, 1.2, 7.7, 0], [29.3, 0.9, 7.4, 23],
     // Right pile
-    [41.6, 0.9, 7.1, 0], [47.1, 6.2, 7.4, -29], [48, 0.8, 8.1, 13],
-    [53.8, 6.6, 8.5, 18], [54.7, 1, 7.7, -23], [61, 1.2, 7.6, 0],
-    [67.6, 0.7, 8.2, 14], [68.3, 6.4, 7.5, -22], [74.3, 0.9, 7.8, -18],
-    [75.2, 6.3, 7.6, 26], [80.8, 1.1, 7.6, 0], [87.4, 0.8, 8.2, 17],
+    [41.6, 0.9, 7.1, 0], [47.1, 6.2, 7.4, -12, 'animal'], [48, 0.8, 8.1, 13],
+    [53.8, 6.6, 8.5, 18], [54.7, 1, 7.7, -13, 'animal'], [61, 1.2, 7.6, 0],
+    [67.6, 0.7, 8.2, 14], [68.3, 6.4, 7.5, -22], [74.3, 0.9, 7.8, -18, 'animal'],
+    [75.2, 6.3, 7.6, 26], [80.8, 1.1, 7.6, 0], [87.4, 0.8, 8.2, 17, 'animal'],
     [88.2, 6.5, 7.3, -15], [94, 0.9, 7.5, 0],
 ];
 
@@ -430,13 +430,14 @@ function takeRandom<T>(items: T[]): T {
 function renderRobotPile() {
     const pile = $('robot-pile');
     const robots = ROBOTS.filter(robot => supportsParts(robot.name));
+    const animals = [...ANIMALS];
     const poses = ['wave', 'wave', 'hop', 'walk', 'walk', 'walk', 'walk'];
     // Cycle through the blinkable expressions so neighbours have different faces.
     const expressions = EYE_KINDS.filter(kind => kind !== 'line');
     let face = Math.floor(Math.random() * expressions.length);
 
-    for (const [left, lift, size, tilt] of meadowSlots) {
-        const robot = takeRandom(robots);
+    for (const [left, lift, size, tilt, kind] of meadowSlots) {
+        const robot = takeRandom(kind === 'animal' ? animals : robots);
         const pose = tilt === 0 ? takeRandom(poses) : 'head';
         const button = document.createElement('button');
         button.type = 'button';
@@ -453,7 +454,8 @@ function renderRobotPile() {
         figure.style.rotate = `${tilt}deg`;
         const look: Look = {
             ...lookFor(robot), backdrop: null, padding: 0, shadow: false, parts: undefined,
-            eyes: expressions[face++ % expressions.length], eyeColor: randomItem(EYE_COLORS),
+            eyes: kind === 'animal' ? robot.eyes : expressions[face++ % expressions.length],
+            eyeColor: randomItem(EYE_COLORS),
         };
         if (pose !== 'head') {
             look.parts = {
@@ -466,6 +468,13 @@ function renderRobotPile() {
         }
         figure.innerHTML = mascotSvg(robot, look, { id: `pile-${robot.name}`, size: 128 });
         button.append(figure);
+        // Touch browsers can delay :active until the finger lifts.
+        button.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'touch' || !event.isPrimary) return;
+            button.setPointerCapture(event.pointerId);
+            button.classList.add('held');
+        });
+        button.addEventListener('lostpointercapture', () => button.classList.remove('held'));
         button.addEventListener('click', () => playRobotTrick(figure));
         pile.append(button);
     }
