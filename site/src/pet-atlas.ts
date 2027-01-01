@@ -10,7 +10,8 @@ export const PET_CELL_WIDTH = 192;
 export const PET_CELL_HEIGHT = 208;
 export const PET_ATLAS_WIDTH = PET_COLUMNS * PET_CELL_WIDTH;
 export const PET_ATLAS_HEIGHT = PET_ROWS * PET_CELL_HEIGHT;
-const BASELINE_Y = 198;
+export const PET_BASELINE_Y = 198;
+const PET_SAFE_MARGIN = 4;
 
 export type PetStateKey =
     | 'IDLE'
@@ -43,6 +44,20 @@ export const PET_STATES: readonly PetStateSpec[] = [
     { key: 'RUNNING', row: 7, frames: 6, loops: true, plays: 'Working while a test runs' },
     { key: 'REVIEW', row: 8, frames: 6, loops: true, plays: 'Reviewing results' },
 ];
+
+export type PetArtBounds = {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+};
+
+type PetArtExtents = {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+};
 
 export type PetFramePose = {
     phase: number;
@@ -179,14 +194,87 @@ export function petFrameLook({ robot, look }: Job, key: PetStateKey, frame: numb
     return artLook;
 }
 
-function drawGroundShadow(context: CanvasRenderingContext2D, x: number, y: number, frame: PetFramePose, enabled: boolean) {
+function alphaBounds(context: CanvasRenderingContext2D, size: number): PetArtBounds {
+    const pixels = context.getImageData(0, 0, size, size).data;
+    let left = size;
+    let top = size;
+    let right = -1;
+    let bottom = -1;
+    for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+            if (pixels[(y * size + x) * 4 + 3] === 0) continue;
+            left = Math.min(left, x);
+            right = Math.max(right, x);
+            top = Math.min(top, y);
+            bottom = Math.max(bottom, y);
+        }
+    }
+    if (right < 0) return { left: size / 2, top: size / 2, right: size / 2 + 1, bottom: size / 2 + 1 };
+    return { left, top, right: right + 1, bottom: bottom + 1 };
+}
+
+export function transformedPetArtBounds(
+    bounds: PetArtBounds,
+    frame: PetFramePose,
+    anchorX: number,
+    anchorY: number,
+): PetArtExtents {
+    const angle = (frame.rotate * Math.PI) / 180;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const xs: number[] = [];
+    const ys: number[] = [];
+    for (const [x, y] of [
+        [bounds.left - anchorX, bounds.top - anchorY],
+        [bounds.right - anchorX, bounds.top - anchorY],
+        [bounds.left - anchorX, bounds.bottom - anchorY],
+        [bounds.right - anchorX, bounds.bottom - anchorY],
+    ] as const) {
+        const scaledX = x * frame.scaleX;
+        const scaledY = y * frame.scaleY;
+        xs.push(scaledX * cos - scaledY * sin);
+        ys.push(scaledX * sin + scaledY * cos);
+    }
+    return {
+        left: Math.min(...xs),
+        right: Math.max(...xs),
+        top: Math.min(...ys),
+        bottom: Math.max(...ys),
+    };
+}
+
+/** Uniform artwork scale that keeps every transformed frame inside its cell. */
+export function petArtScale(
+    frames: readonly { bounds: PetArtBounds; frame: PetFramePose }[],
+    anchorX: number,
+    anchorY: number,
+): number {
+    let scale = 1;
+    for (const { bounds, frame } of frames) {
+        const extents = transformedPetArtBounds(bounds, frame, anchorX, anchorY);
+        const centerX = PET_CELL_WIDTH / 2 + frame.dx;
+        const baseline = PET_BASELINE_Y + frame.dy;
+        const ratios = [
+            extents.right > 0 ? (PET_CELL_WIDTH - PET_SAFE_MARGIN - centerX) / extents.right : 1,
+            extents.left < 0 ? (centerX - PET_SAFE_MARGIN) / -extents.left : 1,
+            extents.bottom > 0 ? (PET_CELL_HEIGHT - PET_SAFE_MARGIN - baseline) / extents.bottom : 1,
+            extents.top < 0 ? (baseline - PET_SAFE_MARGIN) / -extents.top : 1,
+        ];
+        for (const ratio of ratios) {
+            if (Number.isFinite(ratio) && ratio > 0) scale = Math.min(scale, ratio);
+        }
+    }
+    return scale;
+}
+
+function drawGroundShadow(context: CanvasRenderingContext2D, x: number, y: number, frame: PetFramePose, enabled: boolean, artScale: number) {
     if (!enabled) return;
     const lift = Math.max(0, -frame.dy);
-    const width = Math.max(52, 92 - lift * 1.2);
+    const width = Math.max(52 * artScale, 92 * artScale - lift * 1.2);
     const alpha = Math.max(0.08, 0.2 - lift * 0.004);
     context.save();
-    context.translate(x, y + 4);
-    context.scale(1, 0.18);
+    context.translate(x, y + 2);
+    context.scale(1, 0.16);
     const gradient = context.createRadialGradient(0, 0, 4, 0, 0, width / 2);
     gradient.addColorStop(0, `rgba(0,0,0,${alpha})`);
     gradient.addColorStop(0.72, `rgba(0,0,0,${alpha * 0.45})`);
@@ -301,6 +389,13 @@ export async function featherWandAtlasPng(
     canvas.height = PET_ATLAS_HEIGHT;
     const context = canvas.getContext('2d')!;
     let done = 0;
+    const rasterFrames: {
+        state: PetStateSpec;
+        frameIndex: number;
+        frame: PetFramePose;
+        art: HTMLCanvasElement;
+        bounds: PetArtBounds;
+    }[] = [];
 
     for (const state of PET_STATES) {
         for (let frameIndex = 0; frameIndex < state.frames; frameIndex += 1) {
@@ -312,30 +407,43 @@ export async function featherWandAtlasPng(
                 title: `${job.robot.name} ${state.key.toLowerCase().replaceAll('_', ' ')} frame ${frameIndex + 1}`,
                 frame: frame.phase,
             });
-            const art = (await drawSvg(svg, PET_CELL_WIDTH)).canvas;
-            const cellX = frameIndex * PET_CELL_WIDTH;
-            const cellY = state.row * PET_CELL_HEIGHT;
-            const centerX = cellX + PET_CELL_WIDTH / 2 + frame.dx;
-            const baseline = cellY + BASELINE_Y + frame.dy;
-
-            context.save();
-            context.beginPath();
-            context.rect(cellX, cellY, PET_CELL_WIDTH, PET_CELL_HEIGHT);
-            context.clip();
-            drawGroundShadow(context, cellX + PET_CELL_WIDTH / 2, cellY + BASELINE_Y, frame, job.look.shadow);
-            context.save();
-            context.translate(centerX, baseline);
-            context.rotate((frame.rotate * Math.PI) / 180);
-            context.scale((frame.mirror ? -1 : 1) * frame.scaleX, frame.scaleY);
-            context.drawImage(art, -PET_CELL_WIDTH / 2, -PET_CELL_WIDTH);
-            context.restore();
-            drawOverlay(context, frame.overlay, cellX, cellY, frame, frameIndex);
-            context.restore();
-
+            const artContext = await drawSvg(svg, PET_CELL_WIDTH);
+            rasterFrames.push({
+                state,
+                frameIndex,
+                frame,
+                art: artContext.canvas,
+                bounds: alphaBounds(artContext, PET_CELL_WIDTH),
+            });
             done += 1;
             onProgress?.(done, total);
             await new Promise((resolve) => setTimeout(resolve));
         }
+    }
+
+    const anchorX = PET_CELL_WIDTH / 2;
+    const anchorY = Math.max(...rasterFrames.map(({ bounds }) => bounds.bottom));
+    const artScale = petArtScale(rasterFrames, anchorX, anchorY);
+
+    for (const { state, frameIndex, frame, art } of rasterFrames) {
+        const cellX = frameIndex * PET_CELL_WIDTH;
+        const cellY = state.row * PET_CELL_HEIGHT;
+        const centerX = cellX + PET_CELL_WIDTH / 2 + frame.dx;
+        const baseline = cellY + PET_BASELINE_Y + frame.dy;
+
+        context.save();
+        context.beginPath();
+        context.rect(cellX, cellY, PET_CELL_WIDTH, PET_CELL_HEIGHT);
+        context.clip();
+        drawGroundShadow(context, cellX + PET_CELL_WIDTH / 2, cellY + PET_BASELINE_Y, frame, job.look.shadow, artScale);
+        context.save();
+        context.translate(centerX, baseline);
+        context.rotate((frame.rotate * Math.PI) / 180);
+        context.scale((frame.mirror ? -1 : 1) * frame.scaleX * artScale, frame.scaleY * artScale);
+        context.drawImage(art, -anchorX, -anchorY);
+        context.restore();
+        drawOverlay(context, frame.overlay, cellX, cellY, frame, frameIndex);
+        context.restore();
     }
 
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));

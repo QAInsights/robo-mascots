@@ -7,14 +7,17 @@ import {
     PET_ATLAS_WIDTH,
     PET_CELL_HEIGHT,
     PET_CELL_WIDTH,
+    PET_BASELINE_Y,
     PET_COLUMNS,
     PET_ROWS,
     PET_STATES,
     featherWandManifest,
     featherWandReadme,
+    petArtScale,
     petFrameLook,
     petFramePose,
     petStateSpec,
+    transformedPetArtBounds,
 } from './pet-atlas.ts';
 import { DEFAULT_EYE_COLOR, type Look } from './render.ts';
 
@@ -81,6 +84,33 @@ describe('Feather Wand pet atlas contract', () => {
             expect(petFramePose('RUNNING_LEFT', frame).mirror).toBe(true);
             expect(petFramePose('RUNNING_RIGHT', frame).overlay).toBe('speed');
             expect(petFramePose('RUNNING_LEFT', frame).overlay).toBe('speed');
+        }
+    });
+
+    test('fit scale keeps tall and wide mascot artwork inside every frame cell', () => {
+        const mascotBounds = [
+            { left: 41, top: 10, right: 150, bottom: 175 },
+            { left: 2, top: 18, right: 190, bottom: 171 },
+        ];
+        for (const bounds of mascotBounds) {
+            const frames = PET_STATES.flatMap((state) => Array.from(
+                { length: state.frames },
+                (_, frameIndex) => ({ bounds, frame: petFramePose(state.key, frameIndex) }),
+            ));
+            const anchorX = PET_CELL_WIDTH / 2;
+            const anchorY = bounds.bottom;
+            const scale = petArtScale(frames, anchorX, anchorY);
+            expect(scale).toBeGreaterThan(0.7);
+            expect(scale).toBeLessThanOrEqual(1);
+            for (const { frame } of frames) {
+                const extents = transformedPetArtBounds(bounds, frame, anchorX, anchorY);
+                const centerX = PET_CELL_WIDTH / 2 + frame.dx;
+                const baseline = PET_BASELINE_Y + frame.dy;
+                expect(centerX + extents.left * scale).toBeGreaterThanOrEqual(4);
+                expect(centerX + extents.right * scale).toBeLessThanOrEqual(PET_CELL_WIDTH - 4);
+                expect(baseline + extents.top * scale).toBeGreaterThanOrEqual(4);
+                expect(baseline + extents.bottom * scale).toBeLessThanOrEqual(PET_CELL_HEIGHT - 4);
+            }
         }
     });
 
