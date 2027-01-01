@@ -13,6 +13,7 @@ import {
     PET_STATES,
     featherWandManifest,
     featherWandReadme,
+    applyPetPartPose,
     petArtScale,
     petFrameLook,
     petFramePose,
@@ -84,7 +85,33 @@ describe('Feather Wand pet atlas contract', () => {
             expect(petFramePose('RUNNING_LEFT', frame).mirror).toBe(true);
             expect(petFramePose('RUNNING_RIGHT', frame).overlay).toBe('speed');
             expect(petFramePose('RUNNING_LEFT', frame).overlay).toBe('speed');
+            expect(petFramePose('RUNNING_RIGHT', frame).step).toBeDefined();
+            expect(petFramePose('RUNNING_LEFT', frame).step).toBeDefined();
         }
+    });
+
+    test('stationary work is visually distinct from directional movement', () => {
+        for (let frame = 0; frame < 6; frame += 1) {
+            expect(petFramePose('RUNNING', frame).overlay).toBe('work');
+            expect(petFramePose('RUNNING', frame).step).toBeDefined();
+        }
+        expect(Math.abs(petFramePose('RUNNING', 1).step!)).toBeGreaterThan(0.5);
+        expect(Math.abs(petFramePose('RUNNING', 1).dy)).toBeGreaterThan(5);
+    });
+
+    test('success, failure and review reactions carry explicit cues', () => {
+        expect(petFramePose('WAVING', 1).overlay).toBe('celebrate');
+        expect(petFramePose('FAILED', 1).eyes).toBe('line');
+        expect(petFramePose('FAILED', 1).overlay).toBe('alert');
+        expect(petFramePose('REVIEW', 1).overlay).toBe('scan');
+    });
+
+    test('leg posing alternates full-body robot boots', () => {
+        const svg = '<svg><g class="rb-boot-l">left</g><g class="rb-boot-r">right</g></svg>';
+        const posed = applyPetPartPose(svg, { ...petFramePose('RUNNING', 1), step: 1 });
+        expect(posed).toContain('rb-boot-l" transform="translate(0 -7.00) rotate(11.00 77 235)"');
+        expect(posed).toContain('rb-boot-r" transform="translate(0 0.00) rotate(-11.00 123 235)"');
+        expect(applyPetPartPose(svg, petFramePose('IDLE', 0))).toBe(svg);
     });
 
     test('fit scale keeps tall and wide mascot artwork inside every frame cell', () => {
@@ -130,6 +157,13 @@ describe('Feather Wand pet atlas contract', () => {
 
         const waiting = petFrameLook(job, 'WAITING', 1);
         expect(waiting.eyes).toBe('sleepy');
+    });
+
+    test('a permanently raised wave arm becomes neutral outside celebration', () => {
+        const wavingMascot = { robot, look: { ...look, parts: { ...defaultParts, hands: 'Wave' as const } } };
+        expect(petFrameLook(wavingMascot, 'IDLE', 0).parts?.hands).toBe('Mitts');
+        expect(petFrameLook(wavingMascot, 'RUNNING', 1).parts?.hands).toBe('Mitts');
+        expect(petFrameLook(wavingMascot, 'WAVING', 1).parts?.hands).toBe('Wave');
     });
 
     test('a face icon stays in charge of the expression', () => {
