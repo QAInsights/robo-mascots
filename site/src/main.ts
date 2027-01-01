@@ -645,17 +645,22 @@ $('bots-cta').addEventListener('click', (event) => {
 async function download(
     jobs: Job[],
     zipName: string,
-    options: { kit?: boolean; watch?: boolean; watchMotion?: boolean; action: TelemetryAction; mascot?: string },
+    options: { kit?: boolean; pet?: boolean; watch?: boolean; watchMotion?: boolean; action: TelemetryAction; mascot?: string },
 ) {
     if (busy) return;
     busy = true;
-    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit', 'watch', 'watch-motion'].map((id) => $<HTMLButtonElement>(id));
+    const buttons = ['download', 'download-all', 'copy', 'favourites', 'kit', 'pet', 'watch', 'watch-motion'].map((id) => $<HTMLButtonElement>(id));
     buttons.forEach((button) => { button.disabled = true; });
     try {
         let files: OutFile[];
         if (options.kit) files = await websiteKit(jobs[0]!);
         else if (options.watch) files = await appleWatchKit(jobs[0]!);
-        else if (options.watchMotion) {
+        else if (options.pet) {
+            const { featherWandKit } = await import('./pet-atlas.ts');
+            files = await featherWandKit(jobs[0]!, (done, total) => {
+                $('download').textContent = `Preparing pet ${Math.round((done / total) * 100)}%`;
+            });
+        } else if (options.watchMotion) {
             const { appleWatchMotionKit } = await import('./watch-motion.ts');
             files = await appleWatchMotionKit(jobs[0]!, (done, total) => {
                 $('download').textContent = `Preparing motion ${Math.round((done / total) * 100)}%`;
@@ -678,6 +683,7 @@ async function download(
         busy = false;
         $<HTMLButtonElement>('favourites').disabled = false;
         $<HTMLButtonElement>('kit').disabled = false;
+        $<HTMLButtonElement>('pet').disabled = false;
         $<HTMLButtonElement>('watch').disabled = false;
         $<HTMLButtonElement>('watch-motion').disabled = false;
         renderDownload();
@@ -691,6 +697,10 @@ $('download').addEventListener('click', () => {
 $('kit').addEventListener('click', () => {
     const mascot = slug(stageRobot().name);
     void download([stageJob()], `${mascot}-icons`, { kit: true, action: 'kit', mascot });
+});
+$('pet').addEventListener('click', () => {
+    const mascot = slug(stageRobot().name);
+    void download([stageJob()], `${mascot}-feather-wand-pet`, { pet: true, action: 'kit', mascot });
 });
 $('watch').addEventListener('click', () => {
     const mascot = slug(stageRobot().name);
