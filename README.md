@@ -114,7 +114,7 @@ MIT
 
 ## Customizer site
 
-Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes). **Apple Watch images** downloads a zip of portrait PNGs sized for Apple Watch models, with instructions for setting one through the Photos watch face. **Apple Watch motion** downloads experimental portrait MOV loops for conversion to Live Photos before using the same watch-face flow.
+Live at [robots.dosa.dev](https://robots.dosa.dev/). `site/` is a static page for recolouring the mascots, changing eyes or putting an icon on the face, details, motion and backdrop, and downloading them as SVG, PNG, WebP, GIF or ICO (one file, or a zip of several formats and sizes). **Feather Wand pet** downloads a transparent 1536×1872 sprite atlas, a machine-readable manifest and format notes using the exact 8-column × 9-row behavior contract Feather Wand expects. **Apple Watch images** downloads a zip of portrait PNGs sized for Apple Watch models, with instructions for setting one through the Photos watch face. **Apple Watch motion** downloads experimental portrait MOV loops for conversion to Live Photos before using the same watch-face flow.
 
 The **Install on Apple Watch** guide below the download button gives step-by-step Photos setup instructions for image faces and the Live Photo conversion path for experimental motion faces.
 

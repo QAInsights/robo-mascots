@@ -3,6 +3,7 @@ import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import type { Robot } from '../../src/index.ts';
 import { supportsParts } from './full-robot.ts';
 import { hasMotion, mascotSvg, slug, type Look } from './render.ts';
+import { drawSvg } from './svg-canvas.ts';
 
 export type Format = 'svg' | 'png' | 'webp' | 'gif' | 'ico';
 export type Job = { robot: Robot; look: Look };
@@ -41,29 +42,13 @@ export function exportSvg({ robot, look }: Job): string {
     return `${mascotSvg(robot, look, { size: 200, id: `robo-${name}`, title: `${robot.name} robot`, animate: true })}\n`;
 }
 
-async function draw(svg: string, size: number): Promise<CanvasRenderingContext2D> {
-    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-    try {
-        const image = new Image();
-        image.src = url;
-        await image.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = size;
-        const context = canvas.getContext('2d', { willReadFrequently: true })!;
-        context.drawImage(image, 0, 0, size, size);
-        return context;
-    } finally {
-        URL.revokeObjectURL(url);
-    }
-}
-
 export async function faviconUrl(robot: Robot, look: Look, size = 64): Promise<string> {
-    const context = await draw(mascotSvg(robot, look, { size, id: 'fav' }), size);
+    const context = await drawSvg(mascotSvg(robot, look, { size, id: 'fav' }), size);
     return context.canvas.toDataURL('image/png');
 }
 
 async function raster(job: Job, size: number, type: 'image/png' | 'image/webp'): Promise<Uint8Array> {
-    const context = await draw(mascotSvg(job.robot, job.look, { size, id: 'x' }), size);
+    const context = await drawSvg(mascotSvg(job.robot, job.look, { size, id: 'x' }), size);
     const blob = await new Promise<Blob | null>((resolve) => context.canvas.toBlob(resolve, type, 0.92));
     if (!blob) throw new Error(`Could not encode ${type}`);
     return new Uint8Array(await blob.arrayBuffer());
@@ -78,7 +63,7 @@ export async function watchCanvas(
     const fullRobot = job.look.parts && supportsParts(job.robot.name);
     const side = Math.round(width * WATCH_FILL_WIDTH * (fullRobot ? WATCH_FULL_ROBOT_SCALE : 1));
     const artLook = { ...job.look, backdrop: null };
-    const art = await draw(mascotSvg(job.robot, artLook, { size: side, id: 'watch', frame }), side);
+    const art = await drawSvg(mascotSvg(job.robot, artLook, { size: side, id: 'watch', frame }), side);
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext('2d')!;
@@ -133,7 +118,7 @@ async function gif(job: Job, size: number): Promise<Uint8Array> {
     let transparentIndex = -1;
     for (let i = 0; i < frames; i += 1) {
         const svg = mascotSvg(job.robot, job.look, { size, id: 'x', frame: i / frames });
-        const { data } = (await draw(svg, size)).getImageData(0, 0, size, size);
+        const { data } = (await drawSvg(svg, size)).getImageData(0, 0, size, size);
         if (!palette) {
             palette = quantize(data, 256, { format: 'rgba4444', oneBitAlpha: true });
             transparentIndex = palette.findIndex((colour) => colour[3] === 0);
