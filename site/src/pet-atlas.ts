@@ -69,7 +69,7 @@ export type PetFramePose = {
     mirror: boolean;
     eyes?: Look['eyes'];
     hands?: RobotParts['hands'];
-    overlay?: 'alert' | 'celebrate' | 'sleep' | 'scan' | 'speed';
+    overlay?: 'alert' | 'celebrate' | 'sleep' | 'scan' | 'speed' | 'work';
     /** Alternating leg cycle, from -1 through 0 to 1, for full-body robots. */
     step?: number;
 };
@@ -101,12 +101,12 @@ const running = [0, 1 / 5, 2 / 5, 3 / 5, 4 / 5, 1].map((phase) => {
     const stride = Math.sin(Math.PI * 2 * phase);
     return pose(
         phase,
-        0,
-        -Math.abs(stride) * 4,
-        stride * 2.5,
+        stride * 1.2,
+        -Math.abs(stride) * 7,
+        stride * 4,
         1,
-        1 - Math.abs(stride) * 0.025,
-        { step: stride },
+        1 - Math.abs(stride) * 0.045,
+        { overlay: 'work', step: stride },
     );
 });
 
@@ -415,6 +415,29 @@ function drawScan(context: CanvasRenderingContext2D, x: number, y: number, frame
     context.restore();
 }
 
+function drawWork(context: CanvasRenderingContext2D, x: number, y: number, frameIndex: number) {
+    const cx = x + 175;
+    const cy = y + 146;
+    const radius = 11;
+    const start = (frameIndex / 6) * Math.PI * 2;
+    context.save();
+    context.lineCap = 'round';
+    context.strokeStyle = 'rgba(105,235,255,0.34)';
+    context.lineWidth = 4;
+    context.beginPath();
+    context.arc(cx, cy, radius, 0, Math.PI * 2);
+    context.stroke();
+    context.strokeStyle = 'rgba(143,232,255,0.92)';
+    context.beginPath();
+    context.arc(cx, cy, radius, start, start + Math.PI * 1.25);
+    context.stroke();
+    context.fillStyle = '#FFF4BC';
+    context.beginPath();
+    context.arc(cx + Math.cos(start) * radius, cy + Math.sin(start) * radius, 2.4, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+}
+
 function drawSpeed(context: CanvasRenderingContext2D, x: number, y: number, frame: PetFramePose) {
     const direction = frame.mirror ? 1 : -1;
     context.save();
@@ -444,6 +467,7 @@ function drawOverlay(
     if (overlay === 'sleep') drawSleep(context, cellX, cellY, frameIndex);
     if (overlay === 'scan') drawScan(context, cellX, cellY, frameIndex);
     if (overlay === 'speed') drawSpeed(context, cellX, cellY, frame);
+    if (overlay === 'work') drawWork(context, cellX, cellY, frameIndex);
 }
 
 export async function featherWandAtlasPng(

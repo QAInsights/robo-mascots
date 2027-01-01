@@ -92,10 +92,11 @@ describe('Feather Wand pet atlas contract', () => {
 
     test('stationary work is visually distinct from directional movement', () => {
         for (let frame = 0; frame < 6; frame += 1) {
-            expect(petFramePose('RUNNING', frame).overlay).toBeUndefined();
+            expect(petFramePose('RUNNING', frame).overlay).toBe('work');
             expect(petFramePose('RUNNING', frame).step).toBeDefined();
         }
         expect(Math.abs(petFramePose('RUNNING', 1).step!)).toBeGreaterThan(0.5);
+        expect(Math.abs(petFramePose('RUNNING', 1).dy)).toBeGreaterThan(5);
     });
 
     test('success, failure and review reactions carry explicit cues', () => {
