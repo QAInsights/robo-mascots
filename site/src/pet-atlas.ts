@@ -35,14 +35,14 @@ export type PetStateSpec = {
 /** Feather Wand's row order and expected frame counts. */
 export const PET_STATES: readonly PetStateSpec[] = [
     { key: 'IDLE', row: 0, frames: 6, loops: true, plays: 'Resting between runs' },
-    { key: 'RUNNING_RIGHT', row: 1, frames: 8, loops: true, plays: 'Moving right while work runs' },
-    { key: 'RUNNING_LEFT', row: 2, frames: 8, loops: true, plays: 'Moving left while work runs' },
+    { key: 'RUNNING_RIGHT', row: 1, frames: 8, loops: true, plays: 'Moving right while dragged' },
+    { key: 'RUNNING_LEFT', row: 2, frames: 8, loops: true, plays: 'Moving left while dragged' },
     { key: 'WAVING', row: 3, frames: 4, loops: false, plays: 'Celebrating a clean run' },
     { key: 'JUMPING', row: 4, frames: 5, loops: false, plays: 'Excited when work starts' },
     { key: 'FAILED', row: 5, frames: 8, loops: false, plays: 'Reacting to a sampler failure' },
     { key: 'WAITING', row: 6, frames: 6, loops: true, plays: 'Waiting for progress' },
-    { key: 'RUNNING', row: 7, frames: 6, loops: true, plays: 'Working while a test runs' },
-    { key: 'REVIEW', row: 8, frames: 6, loops: true, plays: 'Reviewing results' },
+    { key: 'RUNNING', row: 7, frames: 6, loops: true, plays: 'Working in place while a test runs' },
+    { key: 'REVIEW', row: 8, frames: 6, loops: true, plays: 'Analyzing results' },
 ];
 
 export type PetArtBounds = {
@@ -69,7 +69,9 @@ export type PetFramePose = {
     mirror: boolean;
     eyes?: Look['eyes'];
     hands?: RobotParts['hands'];
-    overlay?: 'alert' | 'sleep' | 'scan' | 'speed';
+    overlay?: 'alert' | 'celebrate' | 'sleep' | 'scan' | 'speed';
+    /** Alternating leg cycle, from -1 through 0 to 1, for full-body robots. */
+    step?: number;
 };
 
 const pose = (
@@ -91,7 +93,7 @@ const runningRight = [0, 1 / 7, 2 / 7, 3 / 7, 4 / 7, 5 / 7, 6 / 7, 1].map((phase
         3 + stride * 2,
         1,
         1 - Math.abs(stride) * 0.025,
-        { overlay: 'speed' },
+        { overlay: 'speed', step: stride },
     );
 });
 
@@ -104,7 +106,7 @@ const running = [0, 1 / 5, 2 / 5, 3 / 5, 4 / 5, 1].map((phase) => {
         stride * 2.5,
         1,
         1 - Math.abs(stride) * 0.025,
-        { overlay: 'speed' },
+        { step: stride },
     );
 });
 
@@ -120,10 +122,10 @@ const FRAME_POSES: Record<PetStateKey, readonly PetFramePose[]> = {
     RUNNING_RIGHT: runningRight,
     RUNNING_LEFT: runningRight.map((frame) => ({ ...frame, mirror: true, rotate: -frame.rotate })),
     WAVING: [
-        pose(0, 0, 0, -2, 1, 1, { eyes: 'happy', hands: 'Wave' }),
-        pose(0.125, 0, -3, 0, 1, 1.01, { eyes: 'happy', hands: 'Wave' }),
-        pose(0.25, 0, -4, 2, 1, 1.01, { eyes: 'happy', hands: 'Wave' }),
-        pose(0.375, 0, -2, 0, 1, 1.005, { eyes: 'happy', hands: 'Wave' }),
+        pose(0, 0, 0, -2, 1, 1, { eyes: 'happy', hands: 'Wave', overlay: 'celebrate' }),
+        pose(0.125, 0, -3, 0, 1, 1.01, { eyes: 'happy', hands: 'Wave', overlay: 'celebrate' }),
+        pose(0.25, 0, -4, 2, 1, 1.01, { eyes: 'happy', hands: 'Wave', overlay: 'celebrate' }),
+        pose(0.375, 0, -2, 0, 1, 1.005, { eyes: 'happy', hands: 'Wave', overlay: 'celebrate' }),
     ],
     JUMPING: [
         pose(0, 0, 6, 0, 1.08, 0.86, { eyes: 'happy' }),
@@ -139,7 +141,7 @@ const FRAME_POSES: Record<PetStateKey, readonly PetFramePose[]> = {
         dx * 0.8,
         1.01,
         0.94,
-        { eyes: 'sleepy', overlay: 'alert' },
+        { eyes: 'line', overlay: 'alert' },
     )),
     WAITING: [
         pose(0, 0, 0, -1, 1, 1, { eyes: 'sleepy', overlay: 'sleep' }),
@@ -188,10 +190,34 @@ export function petFrameLook({ robot, look }: Job, key: PetStateKey, frame: numb
         shape: 'square',
         padding: 0,
     };
-    if (framePose.hands && artLook.parts && supportsParts(robot.name)) {
-        artLook.parts = { ...artLook.parts, hands: framePose.hands };
+    if (artLook.parts && supportsParts(robot.name)) {
+        if (framePose.hands) {
+            artLook.parts = { ...artLook.parts, hands: framePose.hands };
+        } else if (artLook.parts.hands === 'Wave') {
+            artLook.parts = { ...artLook.parts, hands: 'Mitts' };
+        }
     }
     return artLook;
+}
+
+/**
+ * Poses the separable full-body parts already present in the rendered SVG.
+ * Heads, animals and hover bases simply keep their whole-body squash and tilt.
+ */
+export function applyPetPartPose(svg: string, frame: PetFramePose): string {
+    const step = frame.step ?? 0;
+    if (Math.abs(step) < 0.01) return svg;
+    const leftStep = step;
+    const rightStep = -step;
+    const boot = (cls: string, phase: number, pivotX: number) => {
+        const lift = -Math.max(0, phase) * 7;
+        const turn = phase * 11;
+        const transform = `translate(0 ${lift.toFixed(2)}) rotate(${turn.toFixed(2)} ${pivotX} 235)`;
+        return [`<g class="${cls}">`, `<g class="${cls}" transform="${transform}">`] as const;
+    };
+    const [leftOpen, leftPosed] = boot('rb-boot-l', leftStep, 77);
+    const [rightOpen, rightPosed] = boot('rb-boot-r', rightStep, 123);
+    return svg.replace(leftOpen, leftPosed).replace(rightOpen, rightPosed);
 }
 
 function alphaBounds(context: CanvasRenderingContext2D, size: number): PetArtBounds {
@@ -306,6 +332,35 @@ function drawAlert(context: CanvasRenderingContext2D, x: number, y: number, fram
     context.restore();
 }
 
+function drawSpark(context: CanvasRenderingContext2D, cx: number, cy: number, radius: number, fill: string) {
+    const inner = radius * 0.28;
+    context.beginPath();
+    context.moveTo(cx, cy - radius);
+    context.lineTo(cx + inner, cy - inner);
+    context.lineTo(cx + radius, cy);
+    context.lineTo(cx + inner, cy + inner);
+    context.lineTo(cx, cy + radius);
+    context.lineTo(cx - inner, cy + inner);
+    context.lineTo(cx - radius, cy);
+    context.lineTo(cx - inner, cy - inner);
+    context.closePath();
+    context.fillStyle = fill;
+    context.fill();
+    context.strokeStyle = 'rgba(255,255,255,0.72)';
+    context.lineWidth = 1.4;
+    context.stroke();
+}
+
+function drawCelebrate(context: CanvasRenderingContext2D, x: number, y: number, frameIndex: number) {
+    const pulse = 1 + Math.sin(frameIndex * Math.PI * 0.5) * 0.08;
+    context.save();
+    context.globalAlpha = 0.82 + Math.sin(frameIndex * Math.PI * 0.5) * 0.1;
+    drawSpark(context, x + 136, y + 45, 11 * pulse, '#FFAF39');
+    drawSpark(context, x + 50, y + 60, 8 / pulse, '#8FE8FF');
+    drawSpark(context, x + 119, y + 26, 6 * pulse, '#FFF4BC');
+    context.restore();
+}
+
 function drawSleep(context: CanvasRenderingContext2D, x: number, y: number, frameIndex: number) {
     context.save();
     context.fillStyle = '#8FE8FF';
@@ -330,18 +385,29 @@ function drawScan(context: CanvasRenderingContext2D, x: number, y: number, frame
     const scanY = y + 58 + progress * 112;
     const gradient = context.createLinearGradient(x + 38, scanY, x + 154, scanY);
     gradient.addColorStop(0, 'rgba(80,220,255,0)');
-    gradient.addColorStop(0.5, 'rgba(105,235,255,0.72)');
+    gradient.addColorStop(0.5, 'rgba(105,235,255,0.86)');
     gradient.addColorStop(1, 'rgba(80,220,255,0)');
     context.save();
-    context.strokeStyle = gradient;
-    context.lineWidth = 3;
+    context.strokeStyle = 'rgba(105,235,255,0.86)';
+    context.fillStyle = 'rgba(34,150,190,0.12)';
+    context.lineWidth = 4;
+    context.beginPath();
+    context.arc(x + 132, y + 48, 14, 0, Math.PI * 2);
+    context.fill();
+    context.stroke();
     context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(x + 142, y + 58);
+    context.lineTo(x + 153, y + 69);
+    context.stroke();
+    context.strokeStyle = gradient;
+    context.lineWidth = 4;
     context.beginPath();
     context.moveTo(x + 38, scanY);
     context.lineTo(x + 154, scanY);
     context.stroke();
-    context.globalAlpha = 0.32;
-    context.lineWidth = 8;
+    context.globalAlpha = 0.36;
+    context.lineWidth = 9;
     context.beginPath();
     context.moveTo(x + 48, scanY);
     context.lineTo(x + 144, scanY);
@@ -374,6 +440,7 @@ function drawOverlay(
     frameIndex: number,
 ) {
     if (overlay === 'alert') drawAlert(context, cellX, cellY, frameIndex);
+    if (overlay === 'celebrate') drawCelebrate(context, cellX, cellY, frameIndex);
     if (overlay === 'sleep') drawSleep(context, cellX, cellY, frameIndex);
     if (overlay === 'scan') drawScan(context, cellX, cellY, frameIndex);
     if (overlay === 'speed') drawSpeed(context, cellX, cellY, frame);
@@ -401,12 +468,12 @@ export async function featherWandAtlasPng(
         for (let frameIndex = 0; frameIndex < state.frames; frameIndex += 1) {
             const frame = petFramePose(state.key, frameIndex);
             const artLook = petFrameLook(job, state.key, frameIndex);
-            const svg = mascotSvg(job.robot, artLook, {
+            const svg = applyPetPartPose(mascotSvg(job.robot, artLook, {
                 size: PET_CELL_WIDTH,
                 id: `fw-${state.row}-${frameIndex}`,
                 title: `${job.robot.name} ${state.key.toLowerCase().replaceAll('_', ' ')} frame ${frameIndex + 1}`,
                 frame: frame.phase,
-            });
+            }), frame);
             const artContext = await drawSvg(svg, PET_CELL_WIDTH);
             rasterFrames.push({
                 state,
@@ -488,7 +555,7 @@ ${rows}
 
 atlas.json records the same contract in machine-readable form, including the editable robots.dosa.dev design key.
 
-This atlas is designed for Feather Wand's custom pet sprite format. It keeps the mascot artwork transparent and uses the exact state order and frame counts Feather Wand expects.
+This atlas is designed for Feather Wand's custom pet sprite format. It keeps the mascot artwork transparent and uses the exact state order and frame counts Feather Wand expects. Raised wave arms are reserved for celebration, directional speed cues are reserved for dragging, and test execution uses a stationary work cycle so each reaction reads distinctly.
 `;
 }
 
